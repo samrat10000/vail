@@ -1,0 +1,75 @@
+import * as T from 'three'
+import {OrbitControls} from './OrbitControls.js'
+import {GLTFLoader} from './GLTFLoader.js'
+import {moves,fighter} from './combat.js'
+import {awaken} from './veil-fx.js'
+const {chapters,catalog,next}=await (await fetch('season.json')).json()
+const $=s=>document.querySelector(s),main=$('main'),num=n=>String(n).padStart(2,'0')
+const nav={story:'Chapters',cast:'Characters',props:'Props & FX',sets:'Locations',future:'Season 2',guide:'Build notes'}
+const type=i=>i<9?'cast':i<17?'props':'sets'
+let cleanup=()=>{},version=0
+const item=id=>catalog.findIndex(a=>a[0]===id)
+const link=id=>'<a class="btn" href="#'+type(item(id))+'/'+id+'">'+catalog[item(id)][1]+' ↗</a>'
+function route(){
+ cleanup();cleanup=()=>{};version++
+ const [raw,id]=location.hash.slice(1).split('/'),page=Object.hasOwn(nav,raw)?raw:'story'
+ $('nav').innerHTML=Object.keys(nav).map(k=>'<a class="'+(page===k?'on':'')+'" href="#'+k+'">'+nav[k]+'</a>').join('')
+ if(page==='story'){
+ const i=chapters[+id-1]?+id-1:0,[title,place,assets,summary,...shots]=chapters[i],url='boards/'+num(i+1)+'.png'
+ main.innerHTML='<div class="tabs">'+chapters.map(([n],j)=>'<a title="'+n+'" class="'+(j===i?'on':'')+'" href="#story/'+(j+1)+'">'+num(j+1)+'</a>').join('')+'</div><div class="row"><div><small>SEASON 01 &nbsp; / &nbsp; CHAPTER '+num(i+1)+' &nbsp; / &nbsp; '+place+'</small><h1>'+title+'</h1></div><div class="buttons"><a class="btn" href="'+url+'" download="Veil-'+num(i+1)+'.png">Board PNG ↓</a><a class="btn primary" href="'+(i===9?'#future':'#story/'+(i+2))+'">'+(i===9?'Season 2':'Next chapter')+' →</a></div></div><p>'+summary+'</p><div class="board">'+shots.map((s,j)=>'<button class="panel" aria-label="Enlarge shot '+(j+1)+'" style="background-image:url('+url+');background-position:'+j*100/3+'% center"><b>'+num(i+1)+' / '+num(j+1)+'</b></button>').join('')+'</div><div class="notes">'+shots.map((s,j)=>'<article><small>'+['00–04','04–09','09–15','15–20'][j]+' s</small><p>'+s+'</p></article>').join('')+'</div><div class="bar"><h3>In this chapter</h3><span>20 SEC &nbsp; / &nbsp; 9:16</span></div><div class="buttons">'+assets.split(' ').map(link).join('')+'</div>'
+ document.querySelectorAll('.panel').forEach(b=>b.onclick=()=>{$('#large').style.cssText=b.style.cssText;$('dialog').showModal()})
+ $('.tabs .on').scrollIntoView({block:'nearest',inline:'nearest'})
+ }else if(page==='future'||page==='guide'){
+ const future=page==='future'
+ main.innerHTML='<small>'+(future?'Season 02 / Development':'Studio / Handoff')+'</small><h1>'+(future?'The drowned line':'Production desk')+'</h1>'+(future?'<p>Proposed story threads for the room. Season one closes at breakfast.</p>':'<p>One finished base rig, seven new humanoid studies, a static creature, eight prop studies and six location blockouts. Select any asset to see its next pass.</p><div class="links">'+['AGENTS.md','SEASON.md','ASSETS.md','ACTIONS.md','SEASON-2.md'].map(f=>'<a href="'+f+'" download>'+f+' ↓</a>').join('')+'<a href="https://github.com/samrat10000/vail">GitHub ↗</a></div>')+(future?next:catalog.map(([id,n,r,d])=>[link(id),d])).map(([n,d])=>'<div class="entry"><h3>'+n+'</h3><p>'+d+'</p></div>').join('')
+ }else{
+ const list=catalog.filter((a,i)=>type(i)===page),[key,n,role,d]=list.find(a=>a[0]===id)||list[0],rig=item(key)<8
+ main.innerHTML='<small>Asset library / '+nav[page]+'</small><div class="bar"><h3>'+list.length+' models</h3><a class="btn" download href="models/'+key+'.glb">Download GLB ↓</a></div><div class="viewer"><div class="rail">'+list.map(([k,name],i)=>'<button class="'+(key===k?'on':'')+'" data-key="'+k+'">'+num(i+1)+' &nbsp; '+name+'</button>').join('')+'</div><div class="stage"><canvas></canvas><small id="status">Loading geometry…</small></div><aside><small>'+role+'</small><h2>'+n+'</h2><p>'+d+'</p><div class="buttons"><button id="front">Front</button><button id="spin">Spin</button><button id="reset">Reset</button></div><br><div id="motion"></div><div class="links">'+chapters.map((c,i)=>c[2].split(' ').includes(key)?'<a href="#story/'+(i+1)+'">Ch '+num(i+1)+'</a>':'').join('')+'</div></aside></div>'
+ document.querySelectorAll('.rail button').forEach(b=>b.onclick=()=>location.hash=page+'/'+b.dataset.key)
+ $('.rail .on').scrollIntoView({block:'nearest',inline:'nearest'})
+ preview(key,rig,version).catch(e=>{if($('#status'))$('#status').textContent=e.message})
+ }
+ window.scrollTo(0,0)
+}
+$('#close').onclick=()=>$('dialog').close()
+window.onhashchange=route
+route()
+async function preview(key,rig,v){
+ const canvas=$('canvas'),gl=new T.WebGLRenderer({canvas,antialias:true,alpha:true}),scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.03,240)
+ gl.setPixelRatio(Math.min(devicePixelRatio,1.6))
+ const orbit=new OrbitControls(cam,canvas)
+ let f,fx,m,elapsed=0,run=true,last=0,obs
+ cleanup=()=>{gl.setAnimationLoop(null);obs?.disconnect();orbit.dispose();f?.dispose();fx?.dispose();scene.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});gl.dispose()}
+ const model=(await new GLTFLoader().loadAsync('models/'+key+'.glb')).scene
+ if(v!==version)return
+ scene.add(model,new T.HemisphereLight(0xe4efff,0x897a82,1.75))
+ for(const [x,y,z,c,p] of [[4,7,5,0xffe0b7,2.9],[-5,4,-3,0x85bcff,4],[-3,1,4,0xb6ccff,1]]){
+  const l=new T.DirectionalLight(c,p);l.position.set(x,y,z);scene.add(l)
+ }
+ const bounds=new T.Box3().setFromObject(model),focus=bounds.getCenter(new T.Vector3()),radius=bounds.getSize(new T.Vector3()).length()/2
+ function view(front=false){
+  const distance=(rig?(m?5.35:3.5):radius*1.09)/(Math.sin(.279)*Math.min(1,cam.aspect))
+  orbit.target.copy(focus);if(m)orbit.target.y+=.47
+  cam.position.set(front?0:m?.79:.38,front?0:rig?.12:.46,1).normalize().multiplyScalar(distance).add(orbit.target);orbit.update()
+ }
+ obs=new ResizeObserver(()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();view()});obs.observe(canvas)
+ $('#front').onclick=()=>{orbit.autoRotate=false;view(true)}
+ $('#reset').onclick=()=>{orbit.autoRotate=false;view()}
+ $('#spin').onclick=()=>orbit.autoRotate=!orbit.autoRotate
+ $('#status').textContent='Orbit • Drag   /   Zoom • Scroll'
+ if(rig){
+  $('#motion').innerHTML='<small>Motion / 100 actions</small><select aria-label="Action" id="act"><option value="">Neutral</option>'+[...new Set(moves.map(x=>x.group))].map(g=>'<optgroup label="'+g+'">'+moves.map((a,i)=>a.group===g?'<option value="'+i+'">'+a.name+'</option>':'').join('')+'</optgroup>').join('')+'</select><div id="transport" hidden><input aria-label="Timeline" type="range" min="0" step=".001" id="time"><div class="buttons"><button id="play">Pause</button><button id="again">Restart</button></div><select id="rate" aria-label="Speed"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select></div>'+(key==='Veil'?'<small>Power</small><select id="power" aria-label="Power"><option>Power off</option><option>Void eclipse</option><option>Crystal orbit</option><option>Chain seals</option><option>Storm surge</option><option>Ascension</option><option>Rage aura</option></select>':'')
+  const play=x=>{run=x;$('#play').textContent=run?'Pause':'Play'}
+  $('#act').onchange=e=>{f?.dispose();f=null;m=moves[parseInt(e.target.value)];elapsed=0;play(true);$('#transport').hidden=!m;if(m){f=fighter(model,scene,cam);$('#time').max=m.duration}view()}
+  $('#play').onclick=()=>play(!run);$('#again').onclick=()=>{elapsed=0;play(true)}
+  $('#time').oninput=e=>{elapsed=+e.target.value;play(false)}
+  if($('#power'))$('#power').onchange=e=>{fx?.dispose();fx=e.target.selectedIndex?awaken(scene,model,e.target.selectedIndex,cam):null}
+ }
+ let clock=0
+ gl.setAnimationLoop(ms=>{
+  const dt=Math.min(.075,(ms-last)/1000);last=ms
+  if(run){clock+=dt;if(m)elapsed=(elapsed+dt*Number($('#rate').value))%m.duration}
+  if(m){f.draw(m,elapsed,0x65caff);$('#time').value=elapsed}
+  fx?.update(clock,!m,!!m);orbit.update();gl.render(scene,cam)
+ })
+}
