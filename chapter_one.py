@@ -70,15 +70,24 @@ def kitchen():
   shell(p,wood,[(x,6.83,-2),(x,6.4,-2)],[.18,.62]);ell(p,light,(x,6.36,-2),(.37,.18,.37))
  finish('Kitchen')
 def bus():
+ global p
  sets('Bus');yellow=mat('Transit ochre','ee9b1f',.23,.43)
- bevel(p,yellow,(0,1.53,0),(4.8,1.69,13.23),.19)
+ # Full-depth opening on the boarding side, z = 0 to 4.2.
+ for z,d in [(-3.31,6.62),(5.405,2.41)]:bevel(p,yellow,(0,1.53,z),(4.8,1.69,d),.14)
+ b(yellow,2.24,1.53,2.1,.32,1.69,4.2)
+ for j in range(3):b(ash,-2.6+j*.71,1.02+.24*j,2.1,.75,.17,4.14)
+ b(iron,.89,1.5,2.1,2.82,.17,4.2)
+ for z in [-.06,4.26]:
+  b(yellow,-2.35,3.15,z,.18,4.72,.14)
+  rod(p,G,(-2.58,1.16,z),(-2.58,5.33,z),.063)
+ for j in range(3):b(light,0,5.49,1.1+j,.94,.04,.12)
  b(B,0,.845,0,4.92,.36,13.41);bevel(p,bone,(0,5.68,0),(4.91,.32,13.37),.148)
  b(glass,0,3.98,6.55,4.63,3.1,.125);b(B,0,4,6.67,.08,3.11,.07)
  b(iron,0,5.12,6.68,3.69,.54,.12)
  for j in range(14):b(light,-1.485+j*.212,5.12,6.752,.074,.12+(j%3)*.057,.022)
  for j in range(6):b(iron,0,1.11+j*.146,6.648,2.29,.077,.067)
  for s in [-1,1]:
-  for z in [-4.33,4.33]:
+  for z in [-4.33,5.24]:
    x=s*2.39
    for m,r,w in [(void,.867,.11),(ash,.504,.21),(iron,.338,.25)]:
     shell(p,m,[(x-.25*s,.872,z),(x+s*w,.872,z)],[r,r],32)
@@ -86,20 +95,26 @@ def bus():
    for j in range(8):riv(p,S,(x+.31*s,.872+.271*cos(j*pi/4),z+.271*sin(j*pi/4)),.044)
   for j in range(8):
    z=-5.71+j*1.64
+   if s<0 and j in [4,5,6]:continue
    b(glass,s*2.35,3.991,z,.119,3.15,1.56)
    b(yellow,s*2.41,3.991,z-.8,.132,3.24,.106)
    b(S,s*2.44,4.7,z,.066,.044,1.56)
    b(iron,s*1.45,3.07,z,.98,1.69,.18)
-  for y in [2.26,2.47,5.48]:b(iron,s*2.435,y,0,.086,.093,13.15)
+  for y in [2.26,2.47,5.48]:
+   for z,d in ([(-3.3,6.6),(5.4,2.4)] if s<0 and y<5 else [(0,13.15)]):b(iron,s*2.435,y,z,.086,.093,d)
   b(B,s*2.4,4.02,6.47,.14,3.21,.28)
   rod(p,B,(s*.13,2.52,6.7),(s*1.97,3.28,6.7),.047)
   b(iron,s*2.69,4.55,6.72,.67,.083,.11);b(B,s*2.98,4.19,6.7,.35,.81,.22)
   for x in [1.44,1.98]:ell(p,light,(s*x,1.63,6.645),(.217,.216,.081))
  b(glass,0,3.95,-6.53,4.77,3.13,.154)
- for s in [-1,1]:
-  b(B,s*2.486,3.29,2.22,.13,4.29,1.94)
-  for z in [1.78,2.66]:b(glass,s*2.558,3.56,z,.053,3.64,.791)
-  b(yellow,s*2.64,1,2.22,.48,.13,1.95)
+ root=p
+ for s,label in [(-1,'A'),(1,'B')]:
+  p=node('Door_'+label,root,(-2.5,0,2.1+1.05*s))
+  b(B,0,3.24,0,.13,4.43,2.09)
+  b(glass,-.08,3.58,0,.06,3.38,1.82)
+  b(yellow,-.11,1.51,0,.03,.46,1.83)
+  b(light,-.12,3.25,-s*.98,.035,4.22,.038)
+ p=root
  finish('Bus')
 def avenue():
  sets('Street');road=mat('Wet road','252932',.27,.21);concrete=mat('Cement','575767');red=mat('Brick','733e32')
@@ -126,5 +141,5 @@ def avenue():
   b(concrete,s*7.8,10.81,0,3.93,1,48)
   for x in [6.6,8.9]:b(S,s*x,11.45,0,.11,.21,48)
  finish('Street')
-kitchen();bus();avenue()
+if __name__=='__main__':kitchen();bus();avenue()
 

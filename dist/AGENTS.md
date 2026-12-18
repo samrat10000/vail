@@ -21,6 +21,8 @@ The boards are concept images. The viewer animates rigid GLB nodes in JavaScript
 
 ## Next Claude task
 
-Open #stage/1 through #stage/4 for the Chapter 1 layout tests. Review contact between the thread and Mira, the bus boarding step and weapon grip. Replace the static poses with timed action. The snarl uses Jaw, Skull, Spine and Tail. Preserve those names. Fore_L, Fore_R, Rear_L, Rear_R and the matching Hock nodes are ready for gait animation. Keep these tests distinct from the final film.
+Use #stage/1 for the Chapter 1 portrait animatic. The four entry points are 0, 4, 9 and 15 seconds. Scrub to check the two short pulls and long pull, portal, hound charge, sliding doors, blade and seal. Sound is optional synthesized timing cues. dist/red-thread.js computes absolute poses from time. dist/stage.js handles playback and orbit. Door_A and Door_B are children of the bus. Blade sits on the Regent's Arm_L. Keep powered Veil immutable.
+
+Run node test-chapter.mjs and python -B check-assets.py. The chapter test samples 481 time points, approximate wrist and strike distances and doorway clearance. Add --proof for a rough, untextured contact sheet in ../proof.ppm. Review the live portrait camera separately. Next check precise foot and hand contact, the full blade sweep, and the cut to the empty crossing. Add crowd layers, wet reflections, rain audio and recorded dialogue before final film approval.
 
 For silhouette review run node inspect.mjs Regent Hound Aurelius from the root. The output rig.ppm is a flat geometry proof with neutral stand-ins for fabric textures. For final approval check actual PBR materials, motion and shadow contact in the browser as well.
