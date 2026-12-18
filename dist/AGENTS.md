@@ -8,7 +8,7 @@ Read dist/SEASON.md, dist/ASSETS.md and dist/SEASON-2.md, then dist/ACTIONS.md f
 
 Use Python with numpy and Pillow and a current Node runtime. Run commands from this directory. No network needed after dependencies are installed.
 
-1. python -B forge.py builds seven new humanoids. python -B world.py builds the hound, props and set studies. Keep the supplied dist/models/Veil.glb. To regenerate it from the legacy generator run python -B veil.py and compare dist/Veil.glb before deliberately replacing the master.
+1. Run python -B refine.py for the seven supporting bipeds and hound, python -B relics.py for eight props, then python -B chapter_one.py for the kitchen, street and evacuation bus. Keep the original Veil.glb immutable. craft.py batches geometry by socket and material. The archived forge.py and world.py are legacy dependencies. Running them directly will restore the simpler studies. To rebuild every set from scratch run world.py FIRST and rerun all three detail generators after it.
 2. node test-combat.mjs samples all 100 actions on the eight biped files. Add new rig paths without the extension to dist/references.json. A passing test checks transforms, not collisions or story quality.
 3. python package.py validates paths and writes dist/Veil-Kit.zip. This generated file is delivered on the hosted site. Rebuild it locally for the download button in a Git checkout.
 4. python -m http.server 8245 --bind 127.0.0.1 --directory dist. Check the story, enlarged panels, model changes, action, powers, download and phone layout. Keep dist/season.json and Markdown in sync.
@@ -21,4 +21,6 @@ The boards are concept images. The viewer animates rigid GLB nodes in JavaScript
 
 ## Next Claude task
 
-Start with 01.01. Dress the kitchen, refine Mira and Before, tie a separate thread and animate the two short pulls and one long pull. Compare to boards/01.png in dist. Deliver an orbit, macro crop and four-second camera test. Then block the bus attack and match its final overhead camera to the altar. Do not overwrite approved files until reviewed.
+Open #stage/1 through #stage/4 for the Chapter 1 layout tests. Review contact between the thread and Mira, the bus boarding step and weapon grip. Replace the static poses with timed action. The snarl uses Jaw, Skull, Spine and Tail. Preserve those names. Fore_L, Fore_R, Rear_L, Rear_R and the matching Hock nodes are ready for gait animation. Keep these tests distinct from the final film.
+
+For silhouette review run node inspect.mjs Regent Hound Aurelius from the root. The output rig.ppm is a flat geometry proof with neutral stand-ins for fabric textures. For final approval check actual PBR materials, motion and shadow contact in the browser as well.

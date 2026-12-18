@@ -1,3 +1,4 @@
+import {stage} from './stage.js'
 import * as T from 'three'
 import {OrbitControls} from './OrbitControls.js'
 import {GLTFLoader} from './GLTFLoader.js'
@@ -14,14 +15,15 @@ function route(){
  cleanup();cleanup=()=>{};version++
  const [raw,id]=location.hash.slice(1).split('/'),page=Object.hasOwn(nav,raw)?raw:'story'
  $('nav').innerHTML=Object.keys(nav).map(k=>'<a class="'+(page===k?'on':'')+'" href="#'+k+'">'+nav[k]+'</a>').join('')
- if(page==='story'){
+ if(raw==='stage'){cleanup=stage(main,id)}else if(page==='story'){
  const i=chapters[+id-1]?+id-1:0,[title,place,assets,summary,...shots]=chapters[i],url='boards/'+num(i+1)+'.png'
  main.innerHTML='<div class="tabs">'+chapters.map(([n],j)=>'<a title="'+n+'" class="'+(j===i?'on':'')+'" href="#story/'+(j+1)+'">'+num(j+1)+'</a>').join('')+'</div><div class="row"><div><small>SEASON 01 &nbsp; / &nbsp; CHAPTER '+num(i+1)+' &nbsp; / &nbsp; '+place+'</small><h1>'+title+'</h1></div><div class="buttons"><a class="btn" href="'+url+'" download="Veil-'+num(i+1)+'.png">Board PNG ↓</a><a class="btn primary" href="'+(i===9?'#future':'#story/'+(i+2))+'">'+(i===9?'Season 2':'Next chapter')+' →</a></div></div><p>'+summary+'</p><div class="board">'+shots.map((s,j)=>'<button class="panel" aria-label="Enlarge shot '+(j+1)+'" style="background-image:url('+url+');background-position:'+j*100/3+'% center"><b>'+num(i+1)+' / '+num(j+1)+'</b></button>').join('')+'</div><div class="notes">'+shots.map((s,j)=>'<article><small>'+['00–04','04–09','09–15','15–20'][j]+' s</small><p>'+s+'</p></article>').join('')+'</div><div class="bar"><h3>In this chapter</h3><span>20 SEC &nbsp; / &nbsp; 9:16</span></div><div class="buttons">'+assets.split(' ').map(link).join('')+'</div>'
+ if(!i)main.querySelector('.buttons').insertAdjacentHTML('afterbegin','<a class="btn primary" href="#stage/1">View 3D shots</a>')
  document.querySelectorAll('.panel').forEach(b=>b.onclick=()=>{$('#large').style.cssText=b.style.cssText;$('dialog').showModal()})
  $('.tabs .on').scrollIntoView({block:'nearest',inline:'nearest'})
  }else if(page==='future'||page==='guide'){
  const future=page==='future'
- main.innerHTML='<small>'+(future?'Season 02 / Development':'Studio / Handoff')+'</small><h1>'+(future?'The drowned line':'Production desk')+'</h1>'+(future?'<p>Proposed story threads for the room. Season one closes at breakfast.</p>':'<p>One finished base rig, seven new humanoid studies, a static creature, eight prop studies and six location blockouts. Select any asset to see its next pass.</p><div class="links">'+['AGENTS.md','SEASON.md','ASSETS.md','ACTIONS.md','SEASON-2.md'].map(f=>'<a href="'+f+'" download>'+f+' ↓</a>').join('')+'<a href="https://github.com/samrat10000/vail">GitHub ↗</a></div>')+(future?next:catalog.map(([id,n,r,d])=>[link(id),d])).map(([n,d])=>'<div class="entry"><h3>'+n+'</h3><p>'+d+'</p></div>').join('')
+ main.innerHTML='<small>'+(future?'Season 02 / Development':'Studio / Handoff')+'</small><h1>'+(future?'The drowned line':'Production desk')+'</h1>'+(future?'<p>Proposed story threads for the room. Season one closes at breakfast.</p>':'<p>One finished base rig, seven revised humanoid rigs, an articulated creature study, eight revised props and seven set or vehicle studies. Select any asset to see its next pass.</p><div class="links">'+['AGENTS.md','SEASON.md','ASSETS.md','ACTIONS.md','SEASON-2.md'].map(f=>'<a href="'+f+'" download>'+f+' ↓</a>').join('')+'<a href="https://github.com/samrat10000/vail">GitHub ↗</a></div>')+(future?next:catalog.map(([id,n,r,d])=>[link(id),d])).map(([n,d])=>'<div class="entry"><h3>'+n+'</h3><p>'+d+'</p></div>').join('')
  }else{
  const list=catalog.filter((a,i)=>type(i)===page),[key,n,role,d]=list.find(a=>a[0]===id)||list[0],rig=item(key)<8
  main.innerHTML='<small>Asset library / '+nav[page]+'</small><div class="bar"><h3>'+list.length+' models</h3><a class="btn" download href="models/'+key+'.glb">Download GLB ↓</a></div><div class="viewer"><div class="rail">'+list.map(([k,name],i)=>'<button class="'+(key===k?'on':'')+'" data-key="'+k+'">'+num(i+1)+' &nbsp; '+name+'</button>').join('')+'</div><div class="stage"><canvas></canvas><small id="status">Loading geometry…</small></div><aside><small>'+role+'</small><h2>'+n+'</h2><p>'+d+'</p><div class="buttons"><button id="front">Front</button><button id="spin">Spin</button><button id="reset">Reset</button></div><br><div id="motion"></div><div class="links">'+chapters.map((c,i)=>c[2].split(' ').includes(key)?'<a href="#story/'+(i+1)+'">Ch '+num(i+1)+'</a>':'').join('')+'</div></aside></div>'
@@ -46,11 +48,26 @@ async function preview(key,rig,v){
  for(const [x,y,z,c,p] of [[4,7,5,0xffe0b7,2.9],[-5,4,-3,0x85bcff,4],[-3,1,4,0xb6ccff,1]]){
   const l=new T.DirectionalLight(c,p);l.position.set(x,y,z);scene.add(l)
  }
+ const keyLight=new T.DirectionalLight(0xffddbd,1.35)
+ keyLight.position.set(-4,9,5);scene.add(keyLight)
+ gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap
+ keyLight.castShadow=true;keyLight.shadow.normalBias=.023
+ keyLight.shadow.mapSize.set(1024,1024)
+ scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}})
  const bounds=new T.Box3().setFromObject(model),focus=bounds.getCenter(new T.Vector3()),radius=bounds.getSize(new T.Vector3()).length()/2
+ let snarl=true
+ if(rig||key==='Hound'){
+  const floor=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.39}))
+  floor.position.y=bounds.min.y-.02;floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor)
+ }
+ if(key==='Hound'){
+  $('#motion').innerHTML='<button id="growl">Pause snarl</button>'
+  $('#growl').onclick=e=>{snarl=!snarl;e.target.textContent=snarl?'Pause snarl':'Play snarl'}
+ }
  function view(front=false){
   const distance=(rig?(m?5.35:3.5):radius*1.09)/(Math.sin(.279)*Math.min(1,cam.aspect))
   orbit.target.copy(focus);if(m)orbit.target.y+=.47
-  cam.position.set(front?0:m?.79:.38,front?0:rig?.12:.46,1).normalize().multiplyScalar(distance).add(orbit.target);orbit.update()
+  cam.position.set(front?0:m?.79:key==='Hound'?.96:.38,front?0:rig?.12:.46,1).normalize().multiplyScalar(distance).add(orbit.target);orbit.update()
  }
  obs=new ResizeObserver(()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();view()});obs.observe(canvas)
  $('#front').onclick=()=>{orbit.autoRotate=false;view(true)}
@@ -70,6 +87,12 @@ async function preview(key,rig,v){
   const dt=Math.min(.075,(ms-last)/1000);last=ms
   if(run){clock+=dt;if(m)elapsed=(elapsed+dt*Number($('#rate').value))%m.duration}
   if(m){f.draw(m,elapsed,0x65caff);$('#time').value=elapsed}
+  if(key==='Hound'&&snarl){
+   model.getObjectByName('Jaw').rotation.x=.13+.13*Math.sin(clock*4)
+   model.getObjectByName('Skull').rotation.y=.15*Math.sin(clock*1.7)
+   model.getObjectByName('Spine').position.y=1.76+.022*Math.sin(clock*3)
+   model.getObjectByName('Tail').rotation.y=.18*Math.cos(clock*2)
+  }
   fx?.update(clock,!m,!!m);orbit.update();gl.render(scene,cam)
  })
 }

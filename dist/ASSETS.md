@@ -12,103 +12,103 @@ Existing hero rig. Add red thread, glowing core, breakaway cuffs and hood-down b
 
 [Before.glb](models/Before.glb) — New motion-ready geometry study. Used in 1, 2.
 
-Match Veil’s silhouette, add cropped fringe, work badge, zip teeth and wet denim. Match bracelet wrist across reverse angles.
+Layered black fringe, braided wrist cord, metal zip teeth and work patch. Next pass needs cloth wetness and a hand-tied knot.
 
 ## Mira · Younger sister
 
 [Mira.glb](models/Mira.glb) — New motion-ready geometry study. Used in 1, 6, 9, 10.
 
-Shorten silhouette in scene to 78%. Finish knit ribs, bob ends, sunflower petal shapes and matching bracelet knot.
+Sunflower petals, cable knit relief and layered bob. Check wrist contact at child scale in the kitchen.
 
 ## Dr. Elara · Order physician
 
 [Elara.glb](models/Elara.glb) — New motion-ready geometry study. Used in 2, 3, 5, 7, 9.
 
-Add coat vents, stethoscope, medical slate, embroidered ID and tucked hair.
+Scrubs under split coat panels, stethoscope and ID. Add a medical slate and articulated coat tails.
 
 ## Ishan · Bridge recruit
 
 [Ishan.glb](models/Ishan.glb) — New motion-ready geometry study. Used in 4, 5, 7, 9.
 
-Add transferable sun badge, loose braid and removable officer cap. Wet and scuffed uniform pass.
+Asymmetric fringe, officer braid and rank bars. The badge needs a removable clasp for chapter five.
 
 ## Royal guard · Army base
 
 [Sentinel.glb](models/Sentinel.glb) — New motion-ready geometry study. Used in 3, 4.
 
-Instance in bands with alternate helmets, shoulders and ranks. Finish spear grip, leather and boot tread.
+Faceted mask, visor, chevrons, shoulder plates and peaked cap. Create crowd LODs before instancing.
 
 ## Aurelius · Billionaire king
 
 [Aurelius.glb](models/Aurelius.glb) — New motion-ready geometry study. Used in 2, 7, 9, 10.
 
-Replace fringe with swept silver locks. Fit removable signet, circlet, cufflinks and burgundy silk tie.
+Swept silver locks, faceted circlet, garnet signet, chain and tie. Check signet clearance in the command pose.
 
 ## The Regent · Dungeon King
 
 [Regent.glb](models/Regent.glb) — New motion-ready geometry study. Used in 1, 7, 8, 10.
 
-Scale 9x in scene. Add split helm, fractured armor, molten veins, crown damage, articulated gold restraints and cape.
+Fractured mask, furnace crown, slate armor, chains and a pleated mantle. Match hand to sword in the bus shot and simulate the cape.
 
 ## Vault hound · Creature
 
-[Hound.glb](models/Hound.glb) — Static creature study. Used in 5, 6.
+[Hound.glb](models/Hound.glb) — Articulated creature study. Used in 5, 6.
 
-Static anatomy study. Rig four legs, jaw and tail. Add porcelain wear, emissive cracks and identification plate.
+Porcelain muzzle, separate jaw, plated spine, articulated limbs and snarl preview. Needs run cycle, leap and collision tests.
 
 ## Red thread · Keepsake
 
 [Thread.glb](models/Thread.glb) — Static prop study. Used in 1, 3, 6, 9, 10.
 
-Braid two short strands and one long tail. Simulate tension and fraying. Keep the knot readable in macro shots.
+Interwoven silk strands, wrapped ends and radial charm. Add a pull simulation.
 
 ## Release key · Brass
 
 [Key.glb](models/Key.glb) — Static prop study. Used in 3.
 
-Model one working notch and worn grip. Match the pin profile to the shackle.
+Double bow, sun crest, pin cuts and collars. Test against cuff.
 
 ## Prison chain · Iron
 
 [Cuff.glb](models/Cuff.glb) — Static prop study. Used in 2, 3, 4, 5, 6, 8, 9, 10.
 
-Split hinge, lock and links into rigid bodies. Add runes, soot and tension states. Replace guide lines in the chapel.
+Split shell with engraved bands, lock plate and nine separate links. Rigid-body constraints remain.
 
 ## Command ring · Gold
 
 [Signet.glb](models/Signet.glb) — Static prop study. Used in 2, 9, 10.
 
-Fit to Aurelius. Engrave eight rays and build the inward turn that triggers chapter nine.
+Layered gold band, onyx face and garnet. Animate the turn in the command shot.
 
 ## Sun lance · Guard weapon
 
 [Spear.glb](models/Spear.glb) — Static prop study. Used in 3, 4.
 
-Add leather binding and magnetic brass collar. Keep the point clear of heads during the disarm.
+Etched collar, metallic ridge and grip bands. Rig to palm.
 
 ## Cinder blade · Regent weapon
 
 [Blade.glb](models/Blade.glb) — Static prop study. Used in 1, 8.
 
-Shape a chipped black fuller and molten edge. Add heat distortion as a separate effect.
+Molten fissures, tapered fuller and hot edge. Add heat haze.
 
 ## Star core · Power source
 
 [Heart.glb](models/Heart.glb) — Static prop study. Used in 2, 7, 8.
 
-Add clear shell, pulse controller and sockets for chains. Pulse to the character’s heartbeat.
+Bearing rings, studs and emissive spokes. Add timed pulse.
 
 ## Sky breach · Portal
 
 [Rift.glb](models/Rift.glb) — Static prop study. Used in 1, 7, 10.
 
-Static rim study. Animate parallax depth, cloud distortion, migrating embers and blue closure stitches.
+Layered molten rim, dark throat and branching filaments. Add cloud occlusion and a separate blue closure state.
 
 ## Family kitchen · Home
 
 [Kitchen.glb](models/Kitchen.glb) — Set blockout. Used in 1, 6, 10.
 
-Add marigolds, tableware, rain glass, tile, stools and bowls. Reuse the opening camera for breakfast.
+Wood grain, tea, plates, marigolds and window skyline. Refine hand contact, steam and window reflections.
 
 ## Sun bridge · Castle exterior
 
@@ -138,11 +138,15 @@ Instance heart racks. Add engraved names, containment glass, terminal and emerge
 
 [Street.glb](models/Street.glb) — Set blockout. Used in 1, 6.
 
-Add crossing, evacuation bus, markets, puddles, viaduct, traffic, tower and home facade.
+Wet crossing, market awnings, viaduct and lit facades. Add commuters, traffic and city signage.
+
+## Evacuation bus
+
+[Bus.glb](models/Bus.glb) - Chapter one vehicle study with tires, mirrors, side doors and lamps. Articulate the doors and add seats before filming.
 
 ## Additional shot requirements
 
-- 01–03. Marigold stall, repair kit, bus door and CCTV plate, bridge traffic, overhead magic circle, masked robes, surgical array, control booth, cuff key animation, iron debris.
+- 01–03. Repair kit, animated doors, CCTV plate, bridge traffic, overhead magic circle, masked robes, surgical array, control booth, cuff key animation, iron debris.
 - 04–05. Bridge collapse, crowd formations, castle shell, badge lock, maintenance stairs, crystal cavern, reflection portal, moving train shell and restrained hound.
 - 06–07. Kitchen night continuity, radio, phone, rain passes, contact projection, shelters, tower lobby, LED facade, files and core labels.
 - 08–10. Elevated track, stranded carriage, cracked helm, gold chain rig, flooded plaza, cloak simulation, blue stitch effect, breakfast dressing, glass office, underwater eye and drowned skyline.
