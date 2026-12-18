@@ -48,6 +48,80 @@ def regent():
  surface(cape,'Torn wool',cloak,fold,82,18)
  for u in [.018,.043,.956,.982]:stroke(cape,G,[fold(u,v) for v in np.linspace(0,1,18)],.013)
  finish('Regent')
+# Fringe, temple and nape lengths, followed by the sweep of each cut.
+haircuts = {
+ 'Before': (2.02, 2.49, 2.76, .78),
+ 'Mira': (2.04, 3.06, 3.05, .20),
+ 'Elara': (1.91, 3.0, 2.84, -.57),
+ 'Ishan': (2.06, 2.24, 2.43, .93),
+ 'Aurelius': (1.82, 2.27, 2.71, -.83),
+}
+
+
+def sculpt_hair(head, name, colors):
+ fringe, temple, nape, sweep = haircuts[name]
+ base, shadow, mid, highlight = [
+  mat('Hair ' + layer, color, 0, roughness)
+  for layer, color, roughness in zip(
+   ('foundation', 'shadow', 'body', 'highlight'), colors, (.68, .65, .6, .57))
+ ]
+
+ def hairline(a):
+  front = max(0, cos(a))
+  back = max(0, -cos(a))
+  return (temple + (fringe-temple)*front**2 + (nape-temple)*back
+          + .065*sin(a)*front + .025*sin(7*a))
+
+ def contour(a, t, lift=0):
+  # The cylindrical sides wrap the block head beneath the rounded crown.
+  radius = sin(min(t, pi/2)) * (.816 - .062*max(0, t-1.72))
+  height = .94 + .718*cos(min(t, pi))
+  if name == 'Before':
+   height += .082*sin(3*a+.45)*sin(min(t, pi))*max(0, cos(t))
+  height -= .56*max(0, t-2.75)
+  return V((radius+lift)*sin(a), height+lift*cos(min(t, pi/2)),
+           (radius+lift)*.982*cos(a))
+
+ surface(head, 'Continuous hair foundation', base,
+         lambda u,v: contour(2*pi*u, .001+v*(hairline(2*pi*u)-.001)),
+         72, 24)
+
+ # Broad rolling locks follow the scalp. Rounded ridges taper down into the
+ # preceding row, with the tips carrying the silhouette at the hairline.
+ layers = [(16, .78, 1, .081), (13, .46, .8, .108), (10, .19, .59, .109),
+           (7, .025, .34, .093)]
+ if name == 'Mira':
+  layers = [(24, .18, 1, .042), (14, .035, .43, .038)]
+ for row, (count, start, length, volume) in enumerate(layers):
+  for i in range(count):
+   angle = 2*pi*(i+.39*row)/count
+   if row == 0:
+    end = hairline(angle) + (.041 if name == 'Mira' else .19+.075*sin(i*4.7))
+   else:
+    end = hairline(angle)*length + .11*sin(2.38*i+row)
+   width = pi/count*(1.53+.18*cos(i*3.2))
+   turn = sweep*(.82+.24*sin(i*2.9))
+   material = (mid, mid, shadow, mid, highlight, mid)[(i+2*row)%6]
+
+   def lock_surface(u, v):
+    edge = (2*u-1)
+    tip_amount = .24 if name == 'Mira' else .70
+    breadth = .78 + .36*sin(pi*v) - tip_amount*v**3
+    a = angle + turn*(v-1) + width*breadth*edge
+    t = start + (end-start)*v - .08*edge*edge*v
+    ridge = max(0, 1-edge*edge)**1.25
+    strands = 1 - .21*sin(3*pi*u+.85*v)**2
+    lift = (.024 + volume*ridge*strands*(.40+.60*sin(pi*v))
+            + .020*v**4)
+    if name == 'Before' and row in (2, 3):
+     lift += (.04+.10*max(0, sin(2.4*i+row))**3)*ridge*v**4
+    elif name == 'Ishan' and row > 0:
+     lift += .029*ridge*v**4
+    return contour(a, t, lift)
+
+   surface(head, 'Swept hair lock', material, lock_surface, 10, 14)
+
+
 def person(name,col,hair):
  r,t,h,pairs=rig()
  girl=name=='Mira';king=name=='Aurelius';doc=name=='Elara';guard=name in ['Sentinel','Ishan'];worker=name=='Before'
@@ -134,7 +208,6 @@ def person(name,col,hair):
     for j in range(3):bevel(t,[G,R,S][j],(-.713+j*.14,.175,.577),(.12,.157,.06))
  surface(h,'Face',skin,lambda u,v:V(.72*sin(2*pi*u),.04+1.23*v,.717*cos(2*pi*u)),48,9)
  ell(h,skin,(0,.084,0),(.72,.12,.717))
- hairm=[mat('Strands',c,0,.55) for c in hair]
  if name=='Sentinel':
   ell(h,void,(0,.678,0),(.78,.73,.745))
   for s in [-1,1]:
@@ -144,43 +217,19 @@ def person(name,col,hair):
   for y in [.986,1.08]:ring(h,G,(0,y,0),(.85,.826),.024,2)
   ell(h,B,(0,.96,.555),(.836,.073,.6));crest(h,G,0,1.19,.906,.222)
  else:
-  ell(h,hairm[0],(0,1.076,-.024),(.818,.583,.794))
-  for i in range(38):
-   a=i*pi/19;x=sin(a);z=cos(a);side=1 if x>0 else -1
-   if king:
-    lock(h,random.choice(hairm),(.72*x,.83+.06*z,.708*z),(.52*x+.4,1.48+.21*z,.66*z-.32),.172)
-   else:
-    y=(.458+random.uniform(-.041,.042) if girl else random.uniform(.188,.546)) if z>.64 else (-.16 if girl or doc else .078)
-    if doc:y+=.29*x
-    lock(h,random.choice(hairm),(.11*x,1.51,.21*z),(.827*x-(.15 if doc else .065),y,.829*z),.167)
-    if not girl:
-     lock(h,random.choice(hairm),(.09*x,1.58,.16*z),(.923*x+.123,random.uniform(.68,1),.876*z),.141)
-  # Secondary swept tips and flyaways soften the former hemispherical cap.
-  for k in range(29):
-   a=k*2*pi/29;u=sin(a);v=cos(a);m=hairm[(2*k+1)%3]
-   if king:
-    lock(h,m,(u*.42,1.26,v*.44),(.89*u,.72-.4*max(0,-v) if v<.53 else 1.01,.82*v),.106)
-    lock(h,m,(u*.71,1.13,v*.72),(.46*u+.34,1.62+.16*v+.084*sin(7*a),v*.64-.33),.129)
-   else:
-    end=.66 if girl else .49+.24*sin(k*1.59)
-    if name=='Ishan':end+=.22*u
-    lock(h,m,(.26*u-.16,1.51,.24*v),(.889*u-.034,end,.903*v),.094)
-    if not girl:lock(h,m,(u*.419,1.46,v*.32),(.96*u,1.16+.27*sin(a*4+k),.9*v-.07),.103)
+  sculpt_hair(h,name,hair)
   if king:
    ring(h,G,(0,1.134,0),(.93,.935),.034,2)
    stroke(h,gilt,[(-.71,1.18,.67),(0,.919,.978),(.71,1.18,.67)],.042)
    plate(h,G,[(0,1.29,1),(.128,1.13,1),(0,.899,1),(-.128,1.13,1)],.068,.064)
    riv(h,R,(0,1.105,1.07),.061)
-  if girl or doc:
-   for s in [-1,1]:
-    ell(h,hairm[1],(s*.688,.57,-.081),(.226,.74,.61))
-   if girl:
-    for i in range(14):
-     a=i*pi/7
-     spike(h,gilt,(.606,.883,.817),(.606+.219*cos(a),.883+.219*sin(a),.822),.057)
-    riv(h,T,(.606,.883,.849),.101)
+  if girl:
+   for i in range(14):
+    a=i*pi/7
+    spike(h,gilt,(.606,.883,.817),(.606+.219*cos(a),.883+.219*sin(a),.822),.057)
+   riv(h,T,(.606,.883,.849),.101)
  finish(name)
-people={'Before':([55,56,62],['191820','27242a','141318']),'Mira':([231,156,37],['20151a','301e21','231619']),'Elara':([226,225,219],['682e20','873e29','53281e']),'Aurelius':([33,35,46],['736e75','bbb8ba','898491']),'Sentinel':([25,33,48],[]),'Ishan':([38,43,56],['16151c','25232c','312c33'])}
+people={'Before':([55,56,62],('171517','1b1819','252121','2e2827')),'Mira':([231,156,37],('1b1314','201416','302023','3c2929')),'Elara':([226,225,219],('47251f','552a21','683526','784230')),'Aurelius':([33,35,46],('625c61','777174','958c8e','a49c9e')),'Sentinel':([25,33,48],[]),'Ishan':([38,43,56],('18161b','1f1d24','2c2931','37323b'))}
 if __name__=='__main__':
  for n in sys.argv[1:] or ['Regent','Hound',*people]:
   if n=='Regent':regent()
