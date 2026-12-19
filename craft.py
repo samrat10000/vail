@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 exec(Path('forge.py').read_text().split('def cast(')[0])
 from collections import defaultdict
+exec(Path('surfaces.py').read_text())
 rawmesh=mesh
 # Group surfaces per socket and material. Keep joints, remove per-stud draw calls.
 def mesh(parent,name,m,p,faces,uv=None,smooth=True):
@@ -31,6 +32,7 @@ def finish(name):
    elif 'baseColorTexture' in materials[m]['pbrMetallicRoughness']:
     U.extend([(a%1,b%1) for a,b,c in pts])
   rawmesh(parent,materials[m]['name'],m,P,I,U or None,sm)
+ weather(name)
  save(name)
 def riv(p,m,c,r=.04):
  surface(p,'Stud',m,lambda s,t:V(*c)+r*V(sin(2*pi*s)*sin(pi*t),cos(pi*t),cos(2*pi*s)*sin(pi*t)),7,4)

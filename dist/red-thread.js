@@ -1,5 +1,6 @@
 import * as T from './three.module.min.js'
-export const cuts=[0,4,9,15], titles=['The promise','The breach','Last bus','Recovery']
+import {edit} from './edit.js'
+export const cuts=[0,10,20,32], titles=['The promise','The breach','Last bus','Recovery']
 export const names='Kitchen Street Before Mira Thread Bus Regent Blade Rift Hound'.split(' ')
 const {sin,cos,PI}=Math, V=(...a)=>new T.Vector3(...a)
 const ease=(x,a,b)=>T.MathUtils.smoothstep(x,a,b)
@@ -50,11 +51,17 @@ export function direct(scene,A){
   }
   o.position.y+=.12*f*Math.abs(cos(u))
  }
- return function frame(t){
-  const i=t<4?0:t<9?1:t<15?2:3,u=t-cuts[i],home=i===0,impact=ease(t,13.38,14.64)
+ return function frame(seconds){
+  const shot=edit(seconds),t=shot.pose
+  const i=t<4?0:t<9?1:t<15?2:3,u=t-[0,4,9,15][i],home=i===0,impact=ease(t,13.38,14.64)
   let eye,target,fov=54,white=0,caption=''
   Kitchen.visible=home;Street.visible=rain.visible=!home
-  rain.position.y=-(t*15%5);rain.material.opacity=i===3?.095:.21
+  const drops=rainGeo.attributes.position
+  for(let j=0;j<drops.count;j+=2){
+   const h=24*((j*.309017+100-seconds*(.55+.13*sin(j)))%1)
+   drops.setY(j,h);drops.setY(j+1,h-.29-.14*cos(j))
+  }
+  drops.needsUpdate=true;rain.material.opacity=i===3?.095:.18
   Bus.visible=k.visible=i===2;Rift.visible=shards.visible=i===1||i===2
   seal.visible=dust.visible=i===3;v.visible=true;m.visible=i!==3
   for(const h of pack)h.visible=i===1
@@ -73,7 +80,7 @@ export function direct(scene,A){
    arm.rotation.x=-1.16-.064*pull
    part(m,'Arm_R').rotation.x=-1.59+.14*pull
    part(m,'Arm_L').rotation.x=-.62+.38*back
-   part(m,'Head').rotation.x=.12-.4*back;head.rotation.x=.36-.21*back
+   part(m,'Head').rotation.x=.12-.4*back;head.rotation.x=.36-.21*back+.046*sin(seconds*2.1);head.rotation.y=-.08*sin(seconds*.87)
    Thread.scale.setScalar(1.09-.07*pull-.06*ease(t,2,2.5))
    eye=[-.12+back*.24,4.95+back*.24,8.24+back*6.5];target=[-.01+.01*back,3.29+.45*back,5-back*1.4]
    if(t>2.12)caption='“Now you have to come back.”'
@@ -103,7 +110,7 @@ export function direct(scene,A){
       const q=sin(g)*(n==='Fore_L'||n==='Rear_R'?1:-1)
       part(h,n).rotation.x=q*.56;part(h,n+'Hock').rotation.x=-.42*Math.max(q,0)
      }
-     part(h,'Jaw').rotation.x=.29+.23*sin(g);part(h,'Tail').rotation.x=.26*cos(g)
+     part(h,'Spine').rotation.x=.1*cos(g);part(h,'Skull').rotation.x=-.09*cos(g);part(h,'Jaw').rotation.x=.29+.23*sin(g);part(h,'Tail').rotation.x=.26*cos(g)
     })
     eye=[.6-u*.15,3.6-1.45*lift,14.6-2.3*stop];target=[0,3.5+3.26*lift,-3]
     fov=56+9*lift
@@ -116,7 +123,7 @@ export function direct(scene,A){
     pose(Bus,4.2,.04,-1.4+1.7*ease(u,5.25,6))
     part(Bus,'Door_A').position.z=1.05-2.14*door;part(Bus,'Door_B').position.z=3.15+2.14*door
     pose(m,-.04+4.53*board,.06+1.06*ease(board,.12,.4)+.46*ease(board,.42,.8),.7,PI/2,.71)
-    stride(m,u*8,.46*sin(PI*board));part(m,'Head').rotation.y=-1.19*ease(u,3.31,4.33)
+    stride(m,u*8,.46*sin(PI*board));part(m,'Head').rotation.y=-1.49*ease(u,2.82,3.67);m.rotation.y-=1.38*ease(u,2.89,3.75)
     pose(v,-2.38+1.29*reach,.05,.62,PI/2-.46*impact)
     stride(v,u*6,.27*sin(PI*reach));arm.rotation.x=-.26-1.03*push+.9*impact
     head.rotation.y=1.25*ease(u,3.34,4.62)
@@ -153,7 +160,13 @@ export function direct(scene,A){
    white=Math.max(1-ease(u,0,.39),ease(u,2.8,3.04)*(1-ease(u,3.12,3.46)))
    eye=[0,10.81+1.3*u,.12];target=[0,0,0]
   }
-  return {i,eye,target,fov,white,caption}
+  for(const [actor,phase] of [[v,.5],[m,1.2]]){
+   const blink=Math.pow(Math.max(0,cos(seconds*1.89+phase)),180)
+   part(actor,'Mouth').scale.y=i===0?1:i===3?.15:-1.35
+   part(actor,'Eyelids').scale.y=(i===3&&actor===v)?.075:1-.93*blink
+   part(actor,'Expression').position.y=.68+(i===0?.014:.074)+.012*sin(phase+seconds*3)
+  }
+  return {...shot,i,white,caption:seconds>=5.48&&seconds<8.3?'“Now you have to come back.”':''}
  }
 }
 

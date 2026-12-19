@@ -50,8 +50,8 @@ def regent():
  finish('Regent')
 # Fringe, temple and nape lengths, followed by the sweep of each cut.
 haircuts = {
- 'Before': (2.02, 2.49, 2.76, .78),
- 'Mira': (2.04, 3.06, 3.05, .20),
+ 'Before': (1.65, 2.49, 2.76, .78),
+ 'Mira': (1.61, 3.06, 3.05, .20),
  'Elara': (1.91, 3.0, 2.84, -.57),
  'Ishan': (2.06, 2.24, 2.43, .93),
  'Aurelius': (1.82, 2.27, 2.71, -.83),
@@ -218,6 +218,15 @@ def person(name,col,hair):
   ell(h,B,(0,.96,.555),(.836,.073,.6));crest(h,G,0,1.19,.906,.222)
  else:
   sculpt_hair(h,name,hair)
+  if worker or girl:
+   eyes=node('Eyelids',h,(0,.492,.0))
+   brows=node('Expression',h,(0,.69,0))
+   for s in [-1,1]:
+    x=.262*s
+    ell(eyes,void,(x,0,.667),(.063,.106 if girl else .089,.034))
+    riv(eyes,ivory,(x-.017,.034,.704),.017)
+    stroke(brows,void,[(s*.14,0,.716),(s*.286,.032,.668),(s*.379,.015,.616)],.021)
+   mouth=node('Mouth',h,(0,.26,0));stroke(mouth,void,[(x,(1.25 if girl else .45)*x*x,.73-.75*x*x) for x in np.linspace(-.124,.124,11)],.014)
   if king:
    ring(h,G,(0,1.134,0),(.93,.935),.034,2)
    stroke(h,gilt,[(-.71,1.18,.67),(0,.919,.978),(.71,1.18,.67)],.042)

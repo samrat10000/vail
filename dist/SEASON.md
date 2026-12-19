@@ -1,6 +1,6 @@
 # Veil — The Unbound | Season one
 
-A proposed 200-second vertical season in ten twenty-second chapters. Each row of four portrait panels is one dramatic unit. Allow extra handles for editing. The dialogue and timings are working scripts. The PNGs are visual development, not animation.
+Chapter 1 runs 42 seconds. Chapters 2–10 retain their 20-second planning boards. Each row of four portrait panels is one dramatic unit. Allow extra handles for editing. The dialogue and timings are working scripts. The PNGs are visual development, not animation.
 
 Mumbai, 2026. Aurelius runs both the city's emergency network and a secret castle beyond the transit gates. Each recovered body receives a star core. Gold controls an unwilling body. Blue links carry voluntary intent. The thread is ordinary cotton. It reminds Veil of a choice the king cannot make for him.
 
@@ -10,13 +10,13 @@ Mumbai, 2026  ·  Mira makes her older brother promise to come back before break
 
 [Four-shot board](boards/01.png)  ·  Before Mira Thread Rift Street Kitchen Regent Blade
 
-**1.1 · 00–04s**  Veil, an ordinary metro repairman, is late for night duty. Mira ties a red thread around his wrist with two short pulls and one long one. “Now you have to come back.” Follow the knot into the rain.
+**1.1 · 00–10s**  Veil, an ordinary metro repairman, is late for night duty. Mira ties a red thread around his wrist with two short pulls and one long one. “Now you have to come back.” Follow the knot into the rain.
 
-**1.2 · 04–09s**  Track behind the siblings. A cut opens above the viaduct. An endless tide of creatures spills out. Through the sirens Veil hears the familiar warning chime of a closing bus door.
+**1.2 · 10–20s**  Track behind the siblings. A cut opens above the viaduct. An endless tide of creatures spills out. Through the sirens Veil hears the familiar warning chime of a closing bus door.
 
-**1.3 · 09–15s**  He wedges it open for Mira. A crowned giant swings a blade at the escaping bus. Veil shoves her inside just in time. White flash. All sound cuts except the chime.
+**1.3 · 20–32s**  He wedges it open for Mira. A crowned giant swings a blade at the escaping bus. Veil shoves her inside just in time. White flash. All sound cuts except the chime.
 
-**1.4 · 15–20s**  Overhead, Veil lies still in the crossing. An Order recovery seal lights up under him. The bus camera records an empty road where his body was. Hold the circle for the cut.
+**1.4 · 32–42s**  Overhead, Veil lies still in the crossing. An Order recovery seal lights up under him. The bus camera records an empty road where his body was. Hold the circle for the cut.
 
 Motion reference — Manual blocking and a matched overhead plate
 

@@ -10,7 +10,7 @@ Use Python with numpy and Pillow and a current Node runtime. Run commands from t
 
 1. Run python -B refine.py for the seven supporting bipeds and hound, python -B relics.py for eight props, then python -B chapter_one.py for the kitchen, street and evacuation bus. Keep the original Veil.glb immutable. craft.py batches geometry by socket and material. The archived forge.py and world.py are legacy dependencies. Running them directly will restore the simpler studies. To rebuild every set from scratch run world.py FIRST and rerun all three detail generators after it.
 2. node test-combat.mjs samples all 100 actions on the eight biped files. Add new rig paths without the extension to dist/references.json. A passing test checks transforms, not collisions or story quality.
-3. python package.py validates paths and writes dist/Veil-Kit.zip. This generated file is delivered on the hosted site. Rebuild it locally for the download button in a Git checkout.
+3. python package.py validates paths and writes dist/Veil-Kit.zip. The hosted source kit links to GitHub main.
 4. python -m http.server 8245 --bind 127.0.0.1 --directory dist. Check the story, enlarged panels, model changes, action, powers, download and phone layout. Keep dist/season.json and Markdown in sync.
 
 ## Art contract
@@ -19,10 +19,12 @@ Use the original four-panel PNGs as composition guides. Each panel is portrait 9
 
 The boards are concept images. The viewer animates rigid GLB nodes in JavaScript. Exporting GLB alone does not export the action system. Roblox Studio requires a separate rig and animation import pass. Preserve camera, scale and lighting references for each approved shot. List errors instead of claiming a study is final.
 
-## Next Claude task
+## Chapter 1, The red thread
 
-Use #stage/1 for the Chapter 1 portrait animatic. The four entry points are 0, 4, 9 and 15 seconds. Scrub to check the two short pulls and long pull, portal, hound charge, sliding doors, blade and seal. Sound is optional synthesized timing cues. dist/red-thread.js computes absolute poses from time. dist/stage.js handles playback and orbit. Door_A and Door_B are children of the bus. Blade sits on the Regent's Arm_L. Keep powered Veil immutable.
+The 42-second film opens at #stage/1. Beats start at 0, 10, 20 and 32 seconds. dist/edit.js contains the camera paths, dramatic purpose and time remapping. dist/red-thread.js maps those times to the original rig poses. Keep them together. The first and last close-ups on the red thread are continuity anchors. The chime carries across the impact. The 19 markers include the final hold on the empty crossing.
 
-Run node test-chapter.mjs and python -B check-assets.py. The chapter test samples 481 time points, approximate wrist and strike distances and doorway clearance. Add --proof for a rough, untextured contact sheet in ../proof.ppm. Review the live portrait camera separately. Next check precise foot and hand contact, the full blade sweep, and the cut to the empty crossing. Add crowd layers, wet reflections, rain audio and recorded dialogue before final film approval.
+Keep the one GLB per asset in dist/models. Both modes and the asset download links load modelURL from dist/models.js. Run python sync-models.py after exports, then python sync-models.py --check, python check-assets.py, node test-chapter.mjs and node test-combat.mjs. The chapter test samples 1,009 poses including the end point. Check actual renders too. Test the portal, bus steps, return glance and impact from both ends of each shot. Powered Veil stays untouched.
 
-For silhouette review run node inspect.mjs Regent Hound Aurelius from the root. The output rig.ppm is a flat geometry proof with neutral stand-ins for fabric textures. For final approval check actual PBR materials, motion and shadow contact in the browser as well.
+For the offline film use Linux with Node 22, Python with Pillow, NumPy and SciPy, GCC with OpenMP, ffmpeg with libx264 and drawtext, and DejaVu Sans. Run bash render/build.sh then bash render/encode.sh at the repository root. Use an isolated workspace with a free ../frames directory, about 2 GB scratch space and a free ../cut path. This rerenders the MP4 from the GLBs and camera tracks. Never ship a new model with a stale MP4. The software film renderer has its own shading, depth blur, rain, contact shadows and grading. Live WebGL uses physical material maps, reflected puddles and steam. Compare framing and motion across both. They have different lighting.
+
+The storyboard remains the original concept. Outstanding production work includes detailed crowd choreography, an additional pass on fingerless wrist contact and step planting, recorded dialogue and a higher-resolution master. Keep the current synthesized audio and subtitle available.

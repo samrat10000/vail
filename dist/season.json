@@ -154,7 +154,7 @@
       "Hound",
       "Vault hound",
       "Creature",
-      "Porcelain muzzle, separate jaw, plated spine, articulated limbs and snarl preview. Needs run cycle, leap and collision tests."
+      "Porcelain muzzle, separate jaw, plated spine, articulated limbs and snarl preview. The pack runs in Chapter 1. Full collision testing is pending."
     ],
     [
       "Thread",
@@ -208,7 +208,7 @@
       "Kitchen",
       "Family kitchen",
       "Home",
-      "Wood grain, tea, plates, marigolds and window skyline. Refine hand contact, steam and window reflections."
+      "Two cups of chai, gold rims, a steel kettle and breakfast plates under the monsoon window. Steam is a live viewer effect."
     ],
     [
       "Bridge",
@@ -238,13 +238,13 @@
       "Street",
       "Monsoon street",
       "City",
-      "Wet crossing, market awnings, viaduct and lit facades. Add commuters, traffic and city signage."
+      "Wet crossing, curb stones, drains, cables, route signs and market awnings. Moving reflections are added by the viewer."
     ],
     [
       "Bus",
       "Evacuation bus",
       "City transit",
-      "Chapter one vehicle study with tires, mirrors, side doors and lamps. Articulate the doors and add seats before filming."
+      "Route 27 to Central. Inspect the sliding doors, boarding steps, blue seats, hanging straps, tread and roof vents."
     ]
   ],
   "next": [
