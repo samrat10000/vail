@@ -19,8 +19,8 @@ function route(){
  $('nav').innerHTML=Object.keys(nav).map(k=>'<a class="'+(page===k?'on':'')+'" href="#'+k+'">'+nav[k]+'</a>').join('')
  if(raw==='stage'){cleanup=stage(main,id)}else if(page==='story'){
  const i=chapters[+id-1]?+id-1:0,[title,place,assets,summary,...shots]=chapters[i],url='boards/'+num(i+1)+'.png'
- main.innerHTML='<div class="tabs">'+chapters.map(([n],j)=>'<a title="'+n+'" class="'+(j===i?'on':'')+'" href="#story/'+(j+1)+'">'+num(j+1)+'</a>').join('')+'</div><div class="row"><div><small>SEASON 01 &nbsp; / &nbsp; CHAPTER '+num(i+1)+' &nbsp; / &nbsp; '+place+'</small><h1>'+title+'</h1></div><div class="buttons"><a class="btn" href="'+url+'" download="Veil-'+num(i+1)+'.png">Board PNG ↓</a><a class="btn primary" href="'+(i===9?'#future':'#story/'+(i+2))+'">'+(i===9?'Season 2':'Next chapter')+' →</a></div></div><p>'+summary+'</p><div class="board">'+shots.map((s,j)=>'<button class="panel" aria-label="Enlarge shot '+(j+1)+'" style="background-image:url('+url+');background-position:'+j*100/3+'% center"><b>'+num(i+1)+' / '+num(j+1)+'</b></button>').join('')+'</div><div class="notes">'+shots.map((s,j)=>'<article><small>'+(i?['00–04','04–09','09–15','15–20']:['00–10','10–20','20–32','32–42'])[j]+' s</small><p>'+s+'</p></article>').join('')+'</div><div class="bar"><h3>In this chapter</h3><span>'+(i?20:42)+' SEC &nbsp; / &nbsp; 9:16</span></div><div class="buttons">'+assets.split(' ').map(link).join('')+'</div>'
- if(!i)main.querySelector('.buttons').insertAdjacentHTML('afterbegin','<a class="btn primary" href="#stage/1">Watch Chapter 1 · 42s</a>')
+ main.innerHTML='<div class="tabs">'+chapters.map(([n],j)=>'<a title="'+n+'" class="'+(j===i?'on':'')+'" href="#story/'+(j+1)+'">'+num(j+1)+'</a>').join('')+'</div><div class="row"><div><small>SEASON 01 &nbsp; / &nbsp; CHAPTER '+num(i+1)+' &nbsp; / &nbsp; '+place+'</small><h1>'+title+'</h1></div><div class="buttons"><a class="btn" href="'+url+'" download="Veil-'+num(i+1)+'.png">Board PNG ↓</a><a class="btn primary" href="'+(i===9?'#future':'#story/'+(i+2))+'">'+(i===9?'Season 2':'Next chapter')+' →</a></div></div><p>'+summary+'</p><div class="board">'+shots.map((s,j)=>'<button class="panel" aria-label="Enlarge shot '+(j+1)+'" style="background-image:url('+url+');background-position:'+j*100/3+'% center"><b>'+num(i+1)+' / '+num(j+1)+'</b></button>').join('')+'</div><div class="notes">'+shots.map((s,j)=>'<article><small>'+(i?['00–04','04–09','09–15','15–20']:['00–14','14–31','31–48','48–60'])[j]+' s</small><p>'+s+'</p></article>').join('')+'</div><div class="bar"><h3>In this chapter</h3><span>'+(i?20:60)+' SEC &nbsp; / &nbsp; 9:16</span></div><div class="buttons">'+assets.split(' ').map(link).join('')+'</div>'
+ if(!i)main.querySelector('.buttons').insertAdjacentHTML('afterbegin','<a class="btn primary" href="#stage/1">Watch Chapter 1 · 60s</a>')
  document.querySelectorAll('.panel').forEach(b=>b.onclick=()=>{$('#large').style.cssText=b.style.cssText;$('dialog').showModal()})
  $('.tabs .on').scrollIntoView({block:'nearest',inline:'nearest'})
  }else if(page==='future'||page==='guide'){
@@ -42,7 +42,7 @@ async function preview(key,rig,v){
  const canvas=$('canvas')
  const context=canvas.getContext('webgl2',{antialias:true,alpha:true})
  if(!context){
-  const at={Before:6.5,Mira:27.54,Bus:20.28,Kitchen:1.12,Street:13.75,Blade:30.22,Regent:29.21,Hound:18.32,Rift:16.18,Thread:3.21}[key]
+  const at={Before:10.52,Mira:38.85,Bus:31.28,Kitchen:1.12,Street:18.75,Blade:43.52,Regent:42.12,Hound:24.23,Rift:21.65,Thread:3.21}[key]
   for(const id of ['front','spin','reset'])$('#'+id).hidden=true
   $('#status').textContent='3D orbit needs WebGL 2. The GLB is available above.'
   if(at!=null){
@@ -50,7 +50,7 @@ async function preview(key,rig,v){
    video.playsInline=true;video.muted=true;video.controls=true;video.preload='auto'
    video.style='width:100%;height:calc(100% - 48px);position:absolute;object-fit:contain'
    video.onloadedmetadata=()=>video.currentTime=at
-   video.src='Red-Thread.mp4'
+   video.src='Red-Thread.mp4?v=cut60'
    canvas.replaceWith(video)
    $('#motion').textContent='Chapter 1 film preview'
    cleanup=()=>video.pause()

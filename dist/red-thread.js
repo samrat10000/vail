@@ -1,6 +1,6 @@
 import * as T from './three.module.min.js'
 import {edit} from './edit.js'
-export const cuts=[0,10,20,32], titles=['The promise','The breach','Last bus','Recovery']
+export const cuts=[0,14,31,48], titles=['The promise','The breach','Last bus','Recovery']
 export const names='Kitchen Street Before Mira Thread Bus Regent Blade Rift Hound'.split(' ')
 const {sin,cos,PI}=Math, V=(...a)=>new T.Vector3(...a)
 const ease=(x,a,b)=>T.MathUtils.smoothstep(x,a,b)
@@ -53,8 +53,8 @@ export function direct(scene,A){
  }
  return function frame(seconds){
   const shot=edit(seconds),t=shot.pose
-  const i=t<4?0:t<9?1:t<15?2:3,u=t-[0,4,9,15][i],home=i===0,impact=ease(t,13.38,14.64)
-  let eye,target,fov=54,white=0,caption=''
+  const i=t<4?0:t<9?1:t<15?2:3,u=t-[0,4,9,15][i],home=i===0,impact=ease(seconds,45.6,47.36)
+  let white=0
   Kitchen.visible=home;Street.visible=rain.visible=!home
   const drops=rainGeo.attributes.position
   for(let j=0;j<drops.count;j+=2){
@@ -81,9 +81,10 @@ export function direct(scene,A){
    part(m,'Arm_R').rotation.x=-1.59+.14*pull
    part(m,'Arm_L').rotation.x=-.62+.38*back
    part(m,'Head').rotation.x=.12-.4*back;head.rotation.x=.36-.21*back+.046*sin(seconds*2.1);head.rotation.y=-.08*sin(seconds*.87)
+   head.rotation.x-=.18*ease(seconds,7,9.75);head.rotation.x+=.13*sin(PI*ease(seconds,10.1,11.31))
+   head.rotation.y-=.21*ease(seconds,7.1,9.7)
+   part(m,'Head').rotation.y=.22*ease(seconds,6.8,7.65)
    Thread.scale.setScalar(1.09-.07*pull-.06*ease(t,2,2.5))
-   eye=[-.12+back*.24,4.95+back*.24,8.24+back*6.5];target=[-.01+.01*back,3.29+.45*back,5-back*1.4]
-   if(t>2.12)caption='“Now you have to come back.”'
   }else if(i<3){
    const open=ease(t,4.49,6.59),wave=.03*sin(t*6)
    pose(Rift,0,11.4,-16,0,2.87);Rift.rotation.z=-.23
@@ -102,21 +103,30 @@ export function direct(scene,A){
     pose(v,-1.57,.05,4-2*stop,PI);pose(m,1.67,.05,4.14-2*stop,PI,.78)
     stride(v,u*6,.34*(1-stop));stride(m,u*7,.45*(1-stop))
     head.rotation.x=-.53*lift;part(m,'Head').rotation.x=-.64*lift
+    const turn=ease(seconds,25.65,27.2),run=ease(seconds,26.33,31)
+    if(seconds>25.65){
+     const stridePhase=(seconds-26.33)*8.8,pace=sin(PI*run)**.46
+     v.rotation.y=PI-PI*turn+PI*.5*ease(seconds,29.6,31)
+     m.rotation.y=PI-PI*ease(seconds,26,27.38)+PI*.5*ease(seconds,29.6,31)
+     v.position.z+=8.62*run;m.position.z+=8.56*run
+     v.position.x-=.81*run;m.position.x-=1.71*run
+     stride(v,stridePhase,.57*pace);stride(m,stridePhase*1.16,.66*pace)
+     head.rotation.x=-.53*(1-turn)+.14*pace
+     head.rotation.y=-.68*sin(PI*turn)
+     part(m,'Head').rotation.x=-.64*(1-turn)+.17*pace
+     Bus.visible=true;pose(Bus,4.2,.04,8.6)
+     part(Bus,'Door_A').position.z=-1.09;part(Bus,'Door_B').position.z=5.29
+    }
     pack.forEach((h,j)=>{
      const a=u-1.13-.34*j,g=a*10+j
      h.visible=a>0
-     pose(h,[-.5,3.55,-4.4,1.65,-2.3][j],.06+7*(1-ease(a,0,.91))+.12*Math.abs(sin(g)),-15.6+3.5*a,0,.68)
+     pose(h,[-.5,3.55,-4.4,1.65,-2.3][j],.06+7*(1-ease(a,0,.91))+.12*Math.abs(sin(g)),-15.6+3.5*a+5.8*run,0,.68)
      for(const n of ['Fore_L','Rear_R','Rear_L','Fore_R']){
       const q=sin(g)*(n==='Fore_L'||n==='Rear_R'?1:-1)
       part(h,n).rotation.x=q*.56;part(h,n+'Hock').rotation.x=-.42*Math.max(q,0)
      }
      part(h,'Spine').rotation.x=.1*cos(g);part(h,'Skull').rotation.x=-.09*cos(g);part(h,'Jaw').rotation.x=.29+.23*sin(g);part(h,'Tail').rotation.x=.26*cos(g)
     })
-    eye=[.6-u*.15,3.6-1.45*lift,14.6-2.3*stop];target=[0,3.5+3.26*lift,-3]
-    fov=56+9*lift
-    if(u>=3.73){
-     eye=[.23,1.13,.3+1.55*(u-3.73)];target=[-.45,1.68,-6];fov=57
-    }
    }else{
     const board=ease(u,1.22,4.38),door=1-.42*ease(u,0,.84)+.42*ease(u,.84,1.54)-ease(u,4.41,5.56)
     const push=ease(u,.7,1.7),reach=ease(u,1.2,2.63)
@@ -125,8 +135,8 @@ export function direct(scene,A){
     pose(m,-.04+4.53*board,.06+1.06*ease(board,.12,.4)+.46*ease(board,.42,.8),.7,PI/2,.71)
     stride(m,u*8,.46*sin(PI*board));part(m,'Head').rotation.y=-1.49*ease(u,2.82,3.67);m.rotation.y-=1.38*ease(u,2.89,3.75)
     pose(v,-2.38+1.29*reach,.05,.62,PI/2-.46*impact)
-    stride(v,u*6,.27*sin(PI*reach));arm.rotation.x=-.26-1.03*push+.9*impact
-    head.rotation.y=1.25*ease(u,3.34,4.62)
+    stride(v,u*6,.27*sin(PI*reach));arm.rotation.x=-.11-.74*push+.57*impact
+    head.rotation.y=.04+1.19*ease(u,4.12,4.85)
     pose(k,.07,.04,-11+2.6*ease(u,0,4.1),0,2.22)
     hand.rotation.x=-1.46-1.05*ease(u,.2,3.84)+1.19*impact
     // Inverse-transform the strike target into the rotating grip.
@@ -136,12 +146,7 @@ export function direct(scene,A){
     Blade.quaternion.slerp(raised,1-impact)
     Blade.scale.set(.92,.656,.92)
     part(k,'Head').rotation.x=.32
-    const wide=ease(u,1.67,4.09)
-    eye=[-4.92+3*wide,3.29-1.29*wide,7.6+4.56*wide];target=[.14-1.11*wide,2.74+2.65*wide,.6-3*wide]
-    fov=55+10*wide;white=ease(u,5.68,5.88)
-    if(u>=3.89&&u<5.07){
-     eye=[-1.62,4.64,-.36-(u-3.89)*.94];target=[-.08,10.1,-8.4];fov=57
-    }
+    white=ease(seconds,47.42,47.73)
    }
   }else{
    const pulse=ease(u,.4,1.93),lift=ease(u,2.31,3.19)
@@ -158,15 +163,19 @@ export function direct(scene,A){
    dust.frustumCulled=false;dust.instanceMatrix.needsUpdate=true
    flare.color.set(0x73dfff);flare.position.set(0,3,0);flare.intensity=18+line.opacity*(82+lift*319)
    white=Math.max(1-ease(u,0,.39),ease(u,2.8,3.04)*(1-ease(u,3.12,3.46)))
-   eye=[0,10.81+1.3*u,.12];target=[0,0,0]
   }
   for(const [actor,phase] of [[v,.5],[m,1.2]]){
    const blink=Math.pow(Math.max(0,cos(seconds*1.89+phase)),180)
    part(actor,'Mouth').scale.y=i===0?1:i===3?.15:-1.35
+   if(shot.caption&&actor===(seconds<10?m:v))part(actor,'Mouth').scale.y=1.1+1.5*sin(seconds*16)
    part(actor,'Eyelids').scale.y=(i===3&&actor===v)?.075:1-.93*blink
    part(actor,'Expression').position.y=.68+(i===0?.014:.074)+.012*sin(phase+seconds*3)
   }
-  return {...shot,i,white,caption:seconds>=5.48&&seconds<8.3?'“Now you have to come back.”':''}
+  if(seconds>=58){
+   Kitchen.visible=true;Street.visible=seal.visible=dust.visible=rain.visible=false
+   fill.color.set(0x5384cd);flare.intensity=22
+  }
+  return {...shot,i,white}
  }
 }
 

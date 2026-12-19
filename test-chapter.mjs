@@ -30,9 +30,16 @@ function set(t){
  cam.position.set(...a.eye);cam.lookAt(...a.target);cam.fov=a.fov;cam.updateProjectionMatrix();cam.updateMatrixWorld();scene.updateMatrixWorld()
  return a
 }
-for(let i=0;i<=1008;i++){
+const markers=new Set()
+for(let i=0;i<=1440;i++){
  const t=i/24,a=set(t)
- assert.equal(a.i,t<10?0:t<20?1:t<32?2:3)
+ markers.add(a.idx)
+ assert([...a.eye,...a.target,a.fov,a.pose].every(Number.isFinite))
+ assert(a.fov>25&&a.fov<75)
+ assert(a.pose>=0&&a.pose<=20)
+ if(t>=58)assert(assets.Kitchen.visible&&!assets.Street.visible)
+ if(t>=27&&t<31)assert(assets.Bus.visible&&assets.Mira.visible&&assets.Before.visible)
+ assert.equal(a.i,t<14?0:t<31?1:t<48?2:3)
  for(let o of Object.values(assets))assert(o.matrixWorld.elements.every(Number.isFinite))
  if(a.i===2){
   let z=assets.Mira.position.z-assets.Bus.position.z
@@ -42,8 +49,9 @@ for(let i=0;i<=1008;i++){
   }
  }
 }
+assert.equal(markers.size,sequence.length-1)
 assert.equal(assets.Before.visible,false)
-set(31.52)
+set(47.36)
 const tip=assets.Blade.localToWorld(new T.Vector3(0,4.91,0))
 const miss=tip.distanceTo(new T.Vector3(-1.12,3.45,.64))
 console.log('Tip distance from intended strike',miss)
@@ -54,9 +62,9 @@ for(const time of [2.75,3.58,4.7]){
  const hand=assets.Mira.getObjectByName('Arm_R').localToWorld(new T.Vector3(0,-1.85,0))
  assert(wrist.distanceTo(hand)<.84)
 }
-console.log('1009 frames checked at 24 fps')
+console.log('1441 frames checked at 24 fps')
 if(process.argv.includes('--proof')){
- const W=162,H=288,out=Buffer.alloc(W*H*24*3,42)
+ const W=162,H=288,out=Buffer.alloc(W*H*30*3,42)
  const V=T.Vector3
  ;sequence.slice(0,-1).map(([t],j)=>(t+sequence[j+1][0])/2).forEach((t,slot)=>{
   set(t)
@@ -86,5 +94,5 @@ if(process.argv.includes('--proof')){
    }
   })
  })
- fs.writeFileSync('../proof.ppm',Buffer.concat([Buffer.from('P6\n'+W*6+' '+H*4+'\n255\n'),out]))
+ fs.writeFileSync('../proof.ppm',Buffer.concat([Buffer.from('P6\n'+W*6+' '+H*5+'\n255\n'),out]))
 }

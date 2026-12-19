@@ -50,7 +50,7 @@ scene.traverse(o=>{
 })
 fs.closeSync(fd);fs.writeFileSync(dir+'images.json',JSON.stringify(imgs))
 const mat=new T.Matrix4()
-for(let i=0;i<1008;i++){
+for(let i=0;i<1440;i++){
  const t=i/24,r=set(t),rows=[...cam.matrixWorldInverse.elements,cam.projectionMatrix.elements[5],...r.eye,r.white,r.i,t,cam.position.distanceTo(new T.Vector3(...r.target))]
  scene.traverseVisible(o=>{
   if(!o.isMesh||o.material.opacity<.035)return

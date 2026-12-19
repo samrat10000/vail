@@ -23,7 +23,7 @@ using B=unsigned char;
 vector<B> readfile(string file){
  ifstream in("../frames/"+file,ios::binary|ios::ate);assert(in);vector<B> d(in.tellg());in.seekg(0);in.read((char*)d.data(),d.size());return d;
 }
-const int W=540,H=960,S=896;
+const int W=720,H=1280,S=1024;
 V sun=V{-.49,1,.52}.unit();
 V light(V p){return{(p.x+.49f*p.y)*30+S/2,(p.z-.52f*p.y)*30+S/2,p.y};}
 float rnd(int i){unsigned k=i*2654435761u;k^=k>>16;k*=2246822519u;k^=k>>13;return (k&65535)/65535.f;}
@@ -35,13 +35,13 @@ int main(int argc,char**argv){
   g.p=(V*)r;r+=g.n*3;g.norm=(V*)r;r+=g.n*3;g.uv=r;r+=2*g.n;g.ix=r;r+=g.f;gs.push_back(g);
  }
  vector<int> jobs;
- if(argc==1)for(int i=0;i<1008;i++)jobs.push_back(i);
+ if(argc==1)for(int i=0;i<1440;i++)jobs.push_back(i);
  else for(int j=1;j<argc;j++)jobs.push_back(atoi(argv[j]));
  #pragma omp parallel for schedule(dynamic)
  for(int fr:jobs){
   auto data=readfile(to_string(fr)+".bin");
   float*c=(float*)data.data(),f=c[16]*H*.5,flash=c[20],t=c[22],focus=c[23];
-  V eye{c[17],c[18],c[19]};int beat=c[21];bool home=!beat;
+  V eye{c[17],c[18],c[19]};int beat=c[21];bool home=!beat||t>=58;
   vector<Pixel> pix(W*H);vector<float> shadow(S*S,-100);
   vector<V> rgb(W*H),temp(W*H),blur(W*H);
   vector<Vertex> vs;
@@ -122,18 +122,33 @@ int main(int argc,char**argv){
    };
    lit(sun,(home?V{1.64,1.09,.62}:V{.78,.99,1.58})*sh);
    auto point=[&](V a,V col){V b=a-p;lit(b.unit(),col*(1/(1+b.dot(b))));};
-   if(home){point({3,5,4},{12,7.5,4.3});point({0,5,-4},{6,7,13});}
+   if(t>=58){color=color*V{.22,.32,.47};point({0,5,-4},{2,5,10});}
+   else if(home){point({3,5,4},{12,7.5,4.3});point({0,5,-4},{6,7,13});}
    else{
     point({3,6,5},{10,17,29});
-    if(beat==3)point({0,3,0},V{4,13,26}*(1+3*sat(t-35)*(1-sat(t-38.8))));
+    if(beat==3)point({0,3,0},V{4,13,26}*(1+3*sat(t-51)*(1-sat(t-55.3))));
     else{
-     point({0,7,-5},V{131,28,6}*(sat(t-11.63f)*(.9+.14*sin(t*5))));
+     point({0,7,-5},V{131,28,6}*(sat(t-15.63f)*(.9+.14*sin(t*5))));
      if(beat==2)point({2,5,1},{5,2.1,.83});
     }
    }
    color=color*ao+m.e*2.4f+V{.15,.21,.32}*(fres*(m.metal+.095));
    float fogMix=1-expf(-sq((home?.018f:.029f)/a.inv));
    rgb[i]=mix(color,fog,fogMix);
+  }
+  // Wisps over the cup, occluded by the actual rim. The last shot is cold.
+  if(t<2.4){
+   for(int k=0;k<3;k++)for(int j=0;j<92;j++){
+    float a=j/92.f,phase=6*a-2*t+2.1*k;
+    V center=transform(c,V{1.19f+.088f*sinf(phase),2.881f+a*.92f,.87f+.065f*cosf(phase)});
+    int x=W*.5-f*center.x/center.z,y=H*.5+f*center.y/center.z;
+    float radius=18+28*a;
+    for(int r=max(0,y-int(radius));r<min(H,y+int(radius));r++)for(int b=max(0,x-int(radius));b<min(W,x+int(radius));b++){
+     int i=r*W+b;if(pix[i].inv> -1/center.z)continue;
+     float w=sat(1-(sq(b-x)+sq(r-y))/sq(radius));
+     rgb[i]=mix(rgb[i],V{1.1,.95,.83},.013f*w*w*(1-a));
+    }
+   }
   }
   if(!home){
    for(int y=H-1;y>=0;y--)for(int x=0;x<W;x++){
@@ -142,7 +157,7 @@ int main(int argc,char**argv){
     int yy=horizon*2-y+int((rnd(y)*2-1)*13);
     if(yy>0&&yy<H)rgb[i]=mix(rgb[i],rgb[yy*W+x],.19*sat(1-p.n.dot((eye-p.p).unit())));
    }
-   for(int j=0;j<1050;j++){
+   for(int j=0;j<1370;j++){
     int x=rnd(j*3)*W,y=fmodf(rnd(j+89)+t*(.66+.71*rnd(j+7)),1)*H;
     for(int k=0;k<5+12*rnd(j*31);k++){
      int a=(y+k)*W+x-k/6;
@@ -172,7 +187,7 @@ int main(int argc,char**argv){
    auto tone=[&](float x){
     x=max(0.f,x*vignette);
     float s=sqrtf(sat(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14)));
-    return B(255*sat((s*(1-flash)+flash+.023*(rnd(i+fr*183)-.5))*sat((42-t)*1.32)));
+    return B(255*sat((s*(1-flash)+flash+.015*(rnd(i+fr*183)-.5))*sat((60-t)*1.32)*sat(1.75f*abs(t-58)+.06f)));
    };
    out[i*3]=tone(c.x);out[i*3+1]=tone(c.y);out[i*3+2]=tone(c.z);
   }
