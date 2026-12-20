@@ -76,7 +76,7 @@ def plastic(name, col, rough, grain=0., gscale=900):
 
 def rubber(name, col, rough, dusty=True, sipe=0.):
     k = N(name); n1 = k.noise(80, 4, .6); c = k.mix(k.ramp(n1, .4, .7), col, tuple(x*1.25 for x in col))
-    if dusty: c, f = k.dust(c, .10, .55, (.13, .12, .105))
+    if dusty: c, f = k.dust(c, .05, .55, (.085, .080, .070))       # only a little road dust: the bike in 04 is clean
     k.l(c, k.B['Base Color']); k.l(k.ramp(n1, .3, .7, rough-.05, rough+.04), k.B['Roughness']); k.set(**{'Specular IOR Level': .38, 'Sheen Weight': .05})
     k.l(k.bump(k.noise(600, 2, .5), .06, .0002, k.bump(n1, .05, .001)), k.B['Normal']); return k.m
 

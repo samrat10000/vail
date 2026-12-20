@@ -70,14 +70,14 @@ for u in (-.040, .040): bolt(g, cal+tang*u+Vector((.030, 0, 0))-o_dir*.012, (1, 
 g.make('Front caliper bolts', M['blackbolt'], 'Fork_Lower', sharp=40)
 # front hugger: close over the tyre, long rear flap, two brackets to the guards
 R2 = []
-for a in np.linspace(radians(-20), radians(104), 48):
+for a in np.linspace(radians(-20), radians(110), 56):
     d = Vector((0, sin(a), cos(a))); r = .380 if a < radians(60) else .380-.025*(a-radians(60)); c = AF+d*r
-    hw = .064 if a < radians(80) else .064-.02*(a-radians(80))/radians(24); row = []
-    for u in np.linspace(-1, 1, 13): row.append(c+Vector((u*hw, 0, 0))-d*.012*(u*u))
+    hw = .076 if a < radians(80) else .076-.02*(a-radians(80))/radians(30); row = []
+    for u in np.linspace(-1, 1, 17): row.append(c+Vector((u*hw*(1-.12*u*u), 0, 0))-d*(.010*u*u+.026*u**8))   # a channel: the side walls turn down toward the tyre
     R2.append(row)
 V, F = grid(R2, False, False); o = mesh('Front hugger', V, F, M['satin'], 'Fork_Lower', sharp=0); m = o.modifiers.new('Solid', 'SOLIDIFY'); m.thickness = .0035
 for s in (-1, 1):
-    pa = AF+Vector((s*.058, .38*sin(radians(20)), .38*cos(radians(20))-.002)); pb = L(.39, s*(FX-.030))
+    pa = AF+Vector((s*.058, .38*sin(radians(20)), .38*cos(radians(20))-.0095)); pb = L(.39, s*(FX-.030))
     V, F = tube([pa, pa.lerp(pb, .5)+Vector((s*.008, 0, 0)), pb], .0045, 8, prof=[(1.6, .6), (-1.6, .6), (-1.6, -.6), (1.6, -.6)]); mesh('Hugger bracket', V, F, M['steel'], 'Fork_Lower')
     g = Geo(); bolt(g, pa+Vector((0, 0, .004)), (0, 0, 1), .004, .003); g.make('Hugger bolt', M['blackbolt'], 'Fork_Lower', sharp=40)
 
