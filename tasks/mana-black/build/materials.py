@@ -122,8 +122,8 @@ def disc_mat(name, c):
     """brake disc: bright where the pads rub, concentric marks, darker heat ring"""
     k = N(name); g = k.n('NewGeometry'); d = k.n('VectorMath', operation='DISTANCE'); k.l(g.outputs['Position'], d.inputs[0]); d.inputs[1].default_value = c
     r = d.outputs['Value']; w = k.n('TexWave', wave_type='RINGS'); w.inputs['Scale'].default_value = 1; s_ = k.n('Mapping'); s_.inputs['Scale'].default_value = (900, 900, 900); k.l(r, s_.inputs['Vector']) if False else None
-    rings = k.math('SINE', k.math('MULTIPLY', r, 2600)); rr = k.ramp(rings, -.2, 1., .22, .38)
-    k.l(k.mix(k.ramp(r, .12, .135), (.40, .40, .41), (.60, .60, .61)), k.B['Base Color']); k.set(Metallic=1.); k.l(rr, k.B['Roughness'])
+    rings = k.math('SINE', k.math('MULTIPLY', r, 2600)); rr = k.ramp(rings, -.2, 1., .34, .52)
+    k.l(k.mix(k.ramp(r, .12, .135), (.11, .11, .115), (.19, .19, .195)), k.B['Base Color'])   # dark steel, the pad track a little brighter; k.set(Metallic=1.); k.l(rr, k.B['Roughness'])
     k.l(k.bump(rings, .02, .0001), k.B['Normal']); return k.m
 
 CAMO = None                                                                            # filled in by parts/surfaces.py before the tank is painted
@@ -139,9 +139,9 @@ M = dict(
     alu=casting('Cast aluminium black'),
     raw=metal('Machined aluminium', (.62, .62, .63), .26, .4, (1, 1, 40), 0),
     brushed=metal('Brushed steel silencer', (.56, .56, .57), .30, .6, (1, 30, 6)),
-    bolt=metal('Machined bolt', (.50, .50, .51), .32),
+    bolt=metal('Machined bolt', (.40, .40, .41), .36),
     blackbolt=metal('Black bolt', (.035, .035, .036), .34, 0, None, .5),
-    screen=glass('Clear screen', (.80, .82, .83), .02, .95),
+    screen=glass('Smoked screen', (.42, .43, .44), .03, .92),        # light smoke tint, as in 04
     lens=glass('Lens', (.96, .96, .97), .01, 1., 1.5),
     orange=glass('Orange reflector', (.95, .38, .05), .12, .55, 1.55),
     red=glass('Red lamp', (.70, .02, .015), .10, .7, 1.55),
@@ -154,6 +154,6 @@ M = dict(
     cable=plastic('Cable sleeve', (.010, .010, .011), .45),
     radiator=metal('Radiator core', (.06, .06, .062), .45),
     glow=glass('LED', (1, 1, 1), .2, 0.),
-    camo=plastic('Camo grey', (.115, .12, .128), .38),
+    camo=plastic('Camo grey', (.19, .195, .205), .42),
 )
 M['disc'] = disc_mat('Disc steel', (0, -.755, .3435)); MATS['Disc steel rear'] = disc_mat('Disc steel rear', (0, .755, .324)); M['disc_r'] = MATS['Disc steel rear']

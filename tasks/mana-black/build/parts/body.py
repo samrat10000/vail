@@ -58,15 +58,28 @@ V, F = grid(R2, True, False, True); o = mesh('Tail', V, F, M['satin'], sharp=35)
 V, F = slab(phs([(136, 296), (300, 296), (300, 303), (136, 303)]), -.07, .07); o = mesh('Luggage plate', V, F, M['grain'], sharp=35); bevel(o, .004, 2)
 pan = phs([(150, 310), (300, 316), (400, 330), (455, 345), (470, 352), (468, 372), (430, 392), (398, 412), (380, 422), (356, 427), (320, 423), (291, 414), (260, 392), (226, 365), (190, 340), (160, 322)])
 ins = phs([(206, 344), (258, 341), (323, 368), (334, 404), (292, 408), (247, 382)])
+ptop = [(150, 310), (300, 316), (400, 330), (455, 345), (470, 352)]
+pbot = [(150, 318), (160, 322), (190, 340), (226, 365), (260, 392), (291, 414), (320, 423), (356, 427), (380, 422), (398, 412), (430, 392), (468, 372), (470, 360)]
+def crease(px): return 332+(398-332)*(px-205)/(450-205)
+def panel_x(px, py):
+    """outer face of the side panel: the upper part bulges out and ends in a crisp crease (photo 04), the lower part steps in around the grey inset"""
+    zt, zb = it(ptop, px), it(pbot, px); c = min(max(crease(px), zt+4), zb-2)
+    if py <= c: u = (py-zt)/max(1, c-zt); return .121+.021*sin(pi*min(1, u*.9+.1))**.6
+    u = (py-c)/max(1, zb-c); return .124+.004*(1-u)-.010*u*u
 gb = Geo()
 for s in (-1, 1):
-    V, F = slab(pan, s*.085, s*.135); o = mesh('Side panel', V, F, M['satin'], sharp=35); bevel(o, .014, 4)
-    V, F = slab(ins, s*.126, s*.131); o = mesh('Side panel inset', V, F, M['camo'], sharp=35); bevel(o, .0015, 1)
+    R2 = []
+    for px in np.linspace(150, 470, 70):
+        zt, zb = it(ptop, px), it(pbot, px); c = min(max(crease(px), zt+4), zb-2)
+        col = [zt+(c-zt)*k/14 for k in range(14)]+[c+.6]+[c+.6+(zb-c-.6)*k/10 for k in range(1, 11)]
+        R2.append([Vector((s*panel_x(px, py), *ph(px, py))) for py in col])
+    V, F = grid(R2, False, False); o = mesh('Side panel', V, F, M['satin'], sharp=28); m = o.modifiers.new('Solid', 'SOLIDIFY'); m.thickness = .030; m.offset = -1
+    V, F = slab(ins, s*.1215, s*.1265); o = mesh('Side panel inset', V, F, M['camo'], sharp=35); bevel(o, .0015, 1)
     c_ = sum((Vector(p) for p in ins), Vector((0, 0)))/len(ins); lip = [tuple(c_+(Vector(p)-c_)*1.10) for p in ins]
-    V, F = flat([tuple(p) for p in lip], [[tuple(p) for p in ins]], s*.129, s*.1375, lambda u, v, w: Vector((w, u, v))); o = mesh('Inset frame', V, F, M['satin'], sharp=35); bevel(o, .002, 1)
+    V, F = flat([tuple(p) for p in lip], [[tuple(p) for p in ins]], s*.120, s*.1295, lambda u, v, w: Vector((w, u, v))); o = mesh('Inset frame', V, F, M['satin'], sharp=35); bevel(o, .002, 1)
     V, F = slab(phs([(462, 392), (520, 386), (562, 386), (576, 398), (560, 416), (480, 422)]), s*.10, s*.145); o = mesh('Under seat panel', V, F, M['paint'], sharp=35); bevel(o, .008, 2)
-    for px, py, r in ((216, 323, .0095), (320, 340, .0095), (374, 404, .0085)):
-        c = P3(px, py, s*.135); V, F = revolve([(.001, 0), (r*1.6, 0), (r*1.6, .003), (r, .004), (r, .009), (r*.7, .011), (.001, .011)], 24, c, (s, 0, 0), False, True); gb.add(V, F)
+    for px, py, r in ((318, 316, .0095), (216, 323, .0080), (372, 402, .0085)):
+        c = P3(px, py, s*(panel_x(px, py)-.001)); V, F = revolve([(.001, 0), (r*1.6, 0), (r*1.6, .003), (r, .004), (r, .009), (r*.7, .011), (.001, .011)], 24, c, (s, 0, 0), False, True); gb.add(V, F)
 gb.make('Side panel bolts', M['blackbolt'], sharp=40)
 V, F = slab(phs([(140, 310), (128, 312), (118, 326), (104, 336), (96, 342), (100, 348), (112, 342), (126, 332), (142, 322)]), -.030, .030); o = mesh('Plate holder', V, F, M['satin'], sharp=35); bevel(o, .004, 2)
 pc = P3(82, 373); V, F = box(pc, (.19, .005, .16)); V = [(Matrix.Rotation(radians(24), 3, 'X') @ (Vector(v)-pc))+pc for v in V]; o = mesh('Number plate', V, F, M['satin'], sharp=35); bevel(o, .003, 2)

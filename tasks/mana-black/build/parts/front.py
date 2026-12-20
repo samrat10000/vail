@@ -26,8 +26,8 @@ for x in (-FX, FX):
         V, F = tube([L(t, x)+Vector((s*.010, 0, 0))-BX*.018, L(t, x)+Vector((s*.010, 0, 0))-BX*.036], .0055, 10); gb.add(V, F)
         bolt(gb, L(t, x)+Vector((s*.010, 0, 0))-BX*.037, -BX, .0045, .0035)
     gb.make('Guard bolts', M['blackbolt'], 'Fork_Lower', sharp=40)
-    rc = L(.25, x)-BX*.0405+Vector((s*.010, 0, 0)); R3 = Matrix.Rotation(-RAKE, 3, 'X')
-    V, F = box(rc, (.008, .014, .044), R3); o = mesh('Fork reflector', V, F, M['orange'], 'Fork_Lower'); bevel(o, .0035, 3, 20)
+    w_ = 1+.25*(.20-.07)/.275; rc = L(.20, x)+((-BX)*cos(.18*pi)+Vector((s, 0, 0))*sin(.18*pi))*(.0345*w_+.0055); R3 = Matrix.Rotation(-RAKE, 3, 'X') @ Matrix.Rotation(s*.18*pi, 3, 'Z')   # big orange reflector on the outer front face (photo 04/10)
+    V, F = box(rc, (.006, .026, .072), R3); o = mesh('Fork reflector', V, F, M['orange'], 'Fork_Lower'); bevel(o, .0035, 3, 20)
 gi.make('Fork inner tubes', M['slider'], 'Fork_Lower', sharp=0); gf.make('Fork feet', M['alu'], 'Fork_Lower', sharp=40)
 go.make('Fork outer tubes', M['steel'], 'Steer', sharp=50); gc.make('Fork seals', M['grip'], 'Steer', sharp=40)
 # clamps: bottom clamp under the head tube, top clamp with the bar risers, steering stem and nut
@@ -131,8 +131,8 @@ for s in (-1, 1):
 g.make('Beak bolts', M['blackbolt'], sharp=40)
 V, F = tube([Vector((0, ph(897, 0)[0], ph(0, 330)[1])), hc+Vector((0, -.010, -.086))], .014, 10); mesh('Beak mount', V, F, M['steel'])
 # dash: round TFT pod above the headlight (photo 04: px 830-867, py 157-210), facing the rider, on a bracket from the top clamp; it turns with the bars
-dc = Vector((0, -.512, 1.158)); dn = Vector((0, .55, .83)).normalized()
-V, F = revolve([(.001, -.010), (.040, -.010), (.052, -.006), (.058, .002), (.059, .010), (.059, .014), (.057, .019), (.001, .019)], 72, dc, dn, False, True); mesh('Dash', V, F, M['satin'], 'Steer', sharp=30)
+dc = Vector((0, -.512, 1.158)); dn = Vector((0, .72, .69)).normalized()
+V, F = revolve([(.001, -.040), (.030, -.040), (.046, -.034), (.055, -.020), (.059, -.004), (.059, .014), (.057, .019), (.001, .019)], 72, dc, dn, False, True); mesh('Dash', V, F, M['satin'], 'Steer', sharp=30)
 _u = Vector((0, -dn.z, dn.y)); _w = dn.cross(_u); R2 = []                                # sun hood over the top two thirds of the dash, deepest at the top
 for a in np.linspace(-.35*pi, 1.35*pi, 60):
     dep = .010+.024*max(0, sin(a))**.7; rd = _u*sin(a)+_w*cos(a)
@@ -141,6 +141,6 @@ V, F = grid(R2, True, False, True); mesh('Dash visor', V, F, M['satin'], 'Steer'
 V, F = revolve([(.001, .0185), (.051, .0185), (.051, .0195), (.001, .0195)], 72, dc, dn, False, True); mesh('Dash glass', V, F, M['lens'], 'Steer', sharp=30)
 V, F = revolve([(.0505, .0180), (.0535, .0180), (.0535, .0215), (.0505, .0215)], 72, dc, dn, True); mesh('Dash bezel', V, F, M['raw'], 'Steer', sharp=30)
 g = Geo()
-for k in range(4): a = 2*pi*k/4+pi/4; u = dn.orthogonal().normalized(); w = dn.cross(u); bolt(g, dc-dn*.010+(u*cos(a)+w*sin(a))*.030, -dn, .0035, .003)
+for k in range(4): a = 2*pi*k/4+pi/4; u = dn.orthogonal().normalized(); w = dn.cross(u); bolt(g, dc-dn*.040+(u*cos(a)+w*sin(a))*.020, -dn, .0035, .003)
 g.make('Dash screws', M['blackbolt'], 'Steer', sharp=40)
-V, F = tube(smooth_path([dc-dn*.008, dc-dn*.04+Vector((0, .04, -.03)), BC+Vector((0, -.02, -.01))], 4), .009, 10); mesh('Dash bracket', V, F, M['steel'], 'Steer')
+V, F = tube(smooth_path([dc-dn*.036, dc-dn*.06+Vector((0, .03, -.03)), BC+Vector((0, -.02, -.01))], 4), .009, 10); mesh('Dash bracket', V, F, M['steel'], 'Steer')

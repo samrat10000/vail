@@ -1,15 +1,19 @@
 # ---- engine: Sherpa 450 single, upright cylinder with fins, round covers with bolts, radiator with fan, hoses with clamps
 RX = lambda y, z: (y, z)
 # crankcase core and the right-hand outer cover, traced from photo 04/11
+def loop(P, n=6):
+    """a closed outline made smooth (Catmull-Rom through the traced points)"""
+    Q = [Vector((0, y, z)) for y, z in P]; S_ = smooth_path(Q[-1:]+Q+Q[:2], n); return [(p.y, p.z) for p in S_[n:-n-1]]
 case = phs([(462, 505), (495, 482), (540, 468), (590, 462), (640, 466), (680, 480), (698, 505), (702, 545), (695, 585), (676, 608), (630, 618), (560, 618), (505, 611), (472, 590), (458, 548)])
-V, F = slab(case, -.128, .096); o = mesh('Crankcase', V, F, M['alu'], sharp=35); bevel(o, .016, 3)
+V, F = slab(loop(case), -.128, .096); o = mesh('Crankcase', V, F, M['alu'], sharp=35); bevel(o, .016, 3)
 rcov = phs([(522, 505), (540, 489), (572, 480), (610, 483), (640, 495), (661, 514), (670, 545), (666, 575), (652, 596), (616, 607), (572, 607), (536, 597), (519, 570), (514, 537)])
-V, F = slab(rcov, -.126, -.150); o = mesh('Right engine cover', V, F, M['alu'], sharp=35); bevel(o, .012, 4)
+V, F = slab(loop(rcov), -.126, -.150); o = mesh('Right engine cover', V, F, M['alu'], sharp=35); bevel(o, .012, 4)
 # the cover sits on a lower step of the case: a second, larger outline only a few millimetres proud, as in photo 11
 rstep = phs([(505, 502), (530, 482), (575, 474), (622, 477), (655, 491), (675, 515), (682, 548), (676, 582), (659, 603), (615, 612), (566, 612), (522, 603), (503, 574), (498, 535)])
-V, F = slab(rstep, -.122, -.134); o = mesh('Right case step', V, F, M['alu'], sharp=35); bevel(o, .006, 3)
+P_ = [Vector((-.1505, y, z)) for y, z in loop(rcov)]; c_ = sum(P_, Vector())/len(P_)
+V, F = tube([p+(c_-p).normalized()*.004 for p in P_+[P_[0]]], .0028, 8, False); mesh('Cover rim', V, F, M['alu'], sharp=0)          # raised rim round the cover edge
 lcov = phs([(520, 478), (600, 462), (660, 470), (700, 500), (705, 560), (680, 600), (600, 612), (530, 596)])
-V, F = slab(lcov, .094, .118); o = mesh('Left engine cover', V, F, M['alu'], sharp=35); bevel(o, .008, 3)
+V, F = slab(loop(lcov), .094, .118); o = mesh('Left engine cover', V, F, M['alu'], sharp=35); bevel(o, .008, 3)
 gb = Geo()
 def cover_bolts(poly, x, s, n, inset=.010):
     P = [Vector((0, y, z)) for y, z in poly]; per = sum(((P[(i+1) % len(P)]-P[i]).length for i in range(len(P))))
@@ -20,7 +24,7 @@ cover_bolts(lcov, .118, 1, 12)
 for px_, py_b, xx in [(575, 483, -.152), (545, 493, -.152), (528, 520, -.152), (518, 549, -.152), (540, 573, -.152), (578, 596, -.152), (608, 592, -.152), (632, 577, -.152),
                       (647, 548, -.152), (626, 504, -.152), (648, 519, -.152), (605, 493, -.152), (656, 548, -.136), (673, 531, -.136), (680, 555, -.136), (668, 582, -.136),
                       (658, 593, -.136), (641, 577, -.152), (615, 484, -.152)]:
-    yb, zb = ph(px_, py_b); bolt(gb, Vector((xx, yb, zb)), (-1, 0, 0), .0052, .0045)
+    yb, zb = ph(px_, py_b); bolt(gb, Vector((xx, yb, zb)), (-1, 0, 0), .0046, .0042)
 # clutch cover (big round), water pump cover (small round), on the right
 cy, cz = ph(573, 528)
 V, F = revolve([(.001, -.150), (.060, -.150), (.060, -.156), (.058, -.160), (.055, -.1625), (.050, -.1655), (.040, -.1675), (.025, -.1685), (.001, -.169)], 96, (0, cy, cz), (1, 0, 0), False, True); mesh('Clutch cover', V, F, M['alu'], sharp=25)

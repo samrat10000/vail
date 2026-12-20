@@ -51,15 +51,15 @@ for s in (-1, 1):
     V, F = text_geo('HIMALAYAN', .012, .0003, 1.1); y0, z0 = ph(275, 309)
     mesh('Seat lettering', [Vector((s*(.0905+.0003+tz), y0+s*tx, z0+ty)) for tx, ty, tz in V], F, M['print_grey'], sharp=30)
     V, F = text_geo('450', .010, .0002, 1.0); y1, z1 = ph(305, 398)
-    mesh('Panel mark', [Vector((s*(.1315+tz), y1+s*tx, z1+ty)) for tx, ty, tz in V], F, M['print'], sharp=30)
+    mesh('Panel mark', [Vector((s*(.1263+tz), y1+s*tx, z1+ty)) for tx, ty, tz in V], F, M['print'], sharp=30)
 # raised size and TUBELESS lettering on both sidewalls of both tyres
-for tag, A, rb, R, txts, par, bw in (('F', AF, .2667, .3475, ('90/90-21', 'TUBELESS'), 'Wheel_F', .029), ('R', AR, .2159, .328, ('140/80-17', 'TUBELESS'), 'Wheel_R', .039)):
-    g = Geo(); rt = rb+.30*(R-rb)
+for tag, A, rb, R, txts, par, bw in (('F', AF, .2667, .3475, (('90/90-21', .012, .30, .25), ('TUBELESS', .012, .30, 1.15), ('CEAT', .030, .52, .62), ('CEAT', .030, .52, 1.62), ('GRIPP F', .019, .70, 1.95), ('GRIPP F', .019, .70, .95)), 'Wheel_F', .029),
+                                      ('R', AR, .2159, .328, (('140/80-17', .012, .30, .25), ('TUBELESS', .012, .30, 1.15), ('CEAT', .034, .50, .62), ('CEAT', .034, .50, 1.62), ('GRIPP R', .021, .72, 1.95), ('GRIPP R', .021, .72, .95)), 'Wheel_R', .039)):
+    g = Geo()
     def sw(r): t = (r-rb)/(.5*(R-rb)); return bw+((.0405 if tag == 'F' else .0642)-bw)*sin(pi/2*min(1, max(0, t)))**.8
     for s in (-1, 1):
-        for k, txt in enumerate(txts):
-            V, F = text_geo(txt, .016, .0006, 1.15); a0 = pi*(.25+.9*k)
-            for (tx, ty, tz) in V: pass
+        for txt, size, rf, ang in txts:                                                   # brand and pattern name large, size and TUBELESS small, raised from the wall
+            V, F = text_geo(txt, size, .0007, 1.15); a0 = pi*ang; rt = rb+rf*(R-rb)
             V2 = []
             for tx, ty, tz in V:
                 r = rt+ty; a = a0+s*tx/r; V2.append(A+Vector((s*(sw(r)+.0002+tz), r*sin(a), r*cos(a))))

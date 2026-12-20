@@ -46,8 +46,8 @@ def tyre(name, A, R, rb, hw, bw, depth, nb, blocks, parent, nseg=720):
 
 BL_F = [(0, .60, .41, .59, .7), (.06, .76, .04, .37, .5), (.56, 1.26, .63, .96, -.5)]
 BL_R = [(.00, .58, .35, .49, .7), (.50, 1.08, .51, .65, -.7), (.18, .90, .03, .32, .45), (.68, 1.40, .68, .97, -.45)]
-tf = tyre('Tyre_F', AF, .3475, .2667, .0405, .029, .0055, 44, BL_F, 'Wheel_F')
-tr = tyre('Tyre_R', AR, .3280, .2159, .0642, .039, .0065, 38, BL_R, 'Wheel_R')
+tf = tyre('Tyre_F', AF, .3475, .2667, .0405, .029, .0050, 58, BL_F, 'Wheel_F')
+tr = tyre('Tyre_R', AR, .3280, .2159, .0642, .039, .0060, 50, BL_R, 'Wheel_R')
 
 def wheel(tag, A, rb, hw, w, rf, n, parent, disc_x, d_ro, d_ri, d_rows, carrier, ring_x):
     rr = rb-.018
