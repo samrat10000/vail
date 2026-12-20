@@ -1,6 +1,6 @@
 # Starter prompt
 
-Copy everything inside the block. Attach the six reference pictures with it.
+Copy everything inside the block. The reference pictures are already in the repository.
 
 ```text
 You are the 3D artist on the repository samrat10000/vail. Build two film-quality models in Blender: (1) ME, Sam, as a Roblox-style character, and (2) my motorcycle, the Royal Enfield Himalayan 450 MANA BLACK. The world is Roblox-inspired, but the bike must look exactly like the real machine: real proportions, real parts, real materials. Only the character is blocky.
@@ -12,8 +12,8 @@ START
    skills/vail/SKILL.md, skills/vail/references/model-upgrade.md, skills/vail/references/mistakes.md
    showcase/villains/gaoler/film/gaoler.py, gaoler_gear.py, look.py and cell.py   (our newest character: how parts, materials and pictures are made in code)
    showcase/lastbow/film/joints.py   (how elbows and knees bend)
-3. Put my six attached pictures in tasks/mana-black/refs/ with the names listed in TASK.md. If they are already there, use those. If you cannot see all six pictures, stop and ask me. Do not work from memory.
-4. Do not commit the pictures in refs/. The repository is public. The folder is already in .gitignore.
+3. All my photos are already in the repository, in tasks/mana-black/refs/ (01 to 11). I do not need to send you anything. Open every one and look at it at full size. 04-mana-black-right-TRUTH.png is the truth for the bike, 01-sam-avatar.png is me. Do not work from memory.
+4. If the refs folder is missing, you are on the wrong branch or an old copy: run `git fetch origin && git checkout codex/moonfall-assets && git pull`.
 
 HOW TO WORK
 - Build in code (Blender Python), so every part can be rebuilt. No downloaded models, no AI mesh generators, no textures copied from the photos.

@@ -11,7 +11,7 @@ Passing test for the bike: an owner of this bike sees the side picture and takes
 
 ## References
 
-Sam attaches these to the prompt. Save them in `refs/` under these names. They stay out of git, because the repository is public and the pictures include other people's photographs and a number plate.
+All pictures are in `refs/`. Open every one at full size before you start.
 
 | File | Shows | Use it for |
 |---|---|---|
@@ -21,6 +21,9 @@ Sam attaches these to the prompt. Save them in `refs/` under these names. They s
 | `04-mana-black-right-TRUTH.png` | Right side, studio, standard Mana Black | **The truth for shape, parts and colour** |
 | `05-bike-right-engine.png` | Right side, a plain black bike | Engine, exhaust, spokes |
 | `06-bike-right-rally.png` | Right side, rally bike | Frame, radiator, screen |
+| `07-overlay-example.png` | Output of `overlay.py` with a plain test dummy | How a correct wheel match looks. The box shapes are only the dummy |
+| `08-sam-avatar-zoom.png` | 01, enlarged | Face, jacket letters, chains, shoes |
+| `09`, `10`, `11` `-mana-black-…-zoom.png` | 04, enlarged: rear, front, engine | Small parts |
 
 When pictures disagree, 04 wins. **Do not copy from 05 and 06:** red subframe, white panels, Acerbis and other sponsor stickers, the round aftermarket exhaust, knobbly rally tyres, the large black skid plate. **Do not copy from 02 and 03 in V1:** bags, tank bag, phone, helmet. Pictures 02 and 03 are drawn, so trust them for where parts sit and not for small mechanical detail. Leave the number plate blank.
 
