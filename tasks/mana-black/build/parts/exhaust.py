@@ -22,14 +22,15 @@ for i in range(i0+8, i1, 28):
     p = HP[i]; d = (HP[i+1]-HP[i-1]).normalized(); torus(g, p, d, .0215, .0025, 24, 6)
 g.make('Shield clips', M['raw'], sharp=40)
 # silencer: flattened body, angled rear end with a dark end cap and the outlet, raised heat shield on its face
-S0 = Vector((-.166, *ph(255, 514))); S1 = Vector((-.166, *ph(400, 571))); sa = (S1-S0).normalized(); sup = Vector((0, -sa.z, sa.y))
+S0 = Vector((-.200, *ph(255, 514))); S1 = Vector((-.201, *ph(400, 571))); sa = (S1-S0).normalized(); sup = Vector((0, -sa.z, sa.y))
 if sup.z < 0: sup = -sup
-def sil_sec(t, hw, hh, e=4.):
+def sil_sec(t, hw, hh, e=7.):                                                      # flat sides, as the angular silencer in 04
     c = S0.lerp(S1, t); return [c+Vector((x, 0, 0))+sup*z for x, z in superring(0, 0, hw, hh, hh, 40, e)]
 R2 = []
 for t in np.linspace(0, 1, 24):
-    hh = .060-.006*t if t < .80 else .054-(t-.80)/.20*.024; hw = .052 if t < .8 else .052-(t-.8)/.2*.020
-    sec = sil_sec(t, hw, hh); cut = .035*(1-t*4) if t < .25 else 0
+    hh = .064-.004*t if t < .80 else .061-(t-.80)/.20*.028; hw = .052 if t < .8 else .052-(t-.8)/.2*.020
+    drop = .016*min(1, max(0, (t-.15)/.45))                                           # the belly drops toward the front, as in 04
+    sec = [p-sup*drop for p in sil_sec(t, hw, hh+drop*.5)]; cut = .035*(1-t*4) if t < .25 else 0
     sec = [p-sa*(.04*max(0, (p-S0).dot(sup))/.06*(1-t)*(t < .06)) for p in sec]; R2.append(sec)
 V, F = grid(R2, True, False, False); o = mesh('Silencer', V, F, M['brushed'], sharp=30)
 rear = R2[0]; c = sum(rear, Vector())/len(rear)
@@ -39,12 +40,11 @@ g = Geo()
 for k in range(6): a = 2*pi*k/6; bolt(g, c+(rear[int(k*len(rear)/6)]-c)*.90-sa*.010, -sa, .0032, .003, washer=False)
 g.make('End cap rivets', M['raw'], sharp=40)
 hs = []
-for t in np.linspace(.18, .70, 14):
-    cc = S0.lerp(S1, t)+Vector((-.054, 0, 0)); hs.append([cc+sup*z+Vector((-.003*(1-(z/.045)**2), 0, 0)) for z in np.linspace(-.045, .045, 9)])
+for t in np.linspace(.12, .86, 20):                                                   # a big raised shield over the upper side, its lower edge cut on a diagonal
+    cc = S0.lerp(S1, t)+Vector((-.0545, 0, 0)); zlo = -.050+.075*t; hs.append([cc+sup*z+Vector((-.004*(1-((z-(zlo+.054)/2)/((.054-zlo)/2))**2), 0, 0)) for z in np.linspace(zlo, .054, 11)])
 V, F = grid(hs, False, False); o = mesh('Silencer heat shield', V, F, M['brushed'], sharp=0); m = o.modifiers.new('Solid', 'SOLIDIFY'); m.thickness = .002
 g = Geo()
-for t in (.25, .63):
-    for z in (-.035, .035): bolt(g, S0.lerp(S1, t)+Vector((-.058, 0, 0))+sup*z, (-1, 0, 0), .0035, .003)
+for t, z in ((.22, .030), (.62, .035), (.80, .040)): bolt(g, S0.lerp(S1, t)+Vector((-.0585, 0, 0))+sup*z, (-1, 0, 0), .0042, .0035)
 g.make('Heat shield screws', M['raw'], sharp=40)
 # link pipe from the header into the silencer cone, with a ribbed shield and two band clamps
 LP = smooth_path([HP[-1], S1+sa*.04+Vector((.02, 0, -.004)), S1-sa*.01], 8)
@@ -53,11 +53,11 @@ g = Geo()
 for p, q in ((HP[-12], HP[-10]), (LP[3], LP[5])): d = (q-p).normalized(); torus(g, p, d, .0225, .003, 24, 6); bolt(g, p+Vector((-.026, 0, 0)), (-1, 0, 0), .0035, .006, washer=False)
 g.make('Exhaust clamps', M['raw'], sharp=40)
 R2 = []
-for i, p in enumerate(HP[-30:]+LP[1:5]):
-    j = HP[-30:]+LP[1:5]; k = min(len(j)-1, i+1); d = (j[k]-j[max(0, i-1)]).normalized(); side = Vector((-1, 0, 0)); up = d.cross(side).normalized()
+for i, p in enumerate(HP[-30:]+LP[1:-2]):
+    j = HP[-30:]+LP[1:-2]; k = min(len(j)-1, i+1); d = (j[k]-j[max(0, i-1)]).normalized(); side = Vector((-1, 0, 0)); up = d.cross(side).normalized()
     if up.z < 0: up = -up
     rib = .0025*(1+np.sign(sin(i*1.15)))
-    R2.append([p+(side*cos(a)+up*sin(a))*(.027+rib) for a in np.linspace(-.9, 1.6, 12)])
+    R2.append([p+(side*cos(a)+up*sin(a))*(.027+rib) for a in np.linspace(-1.5, 1.9, 16)])
 V, F = grid(R2, False, False); o = mesh('Link heat shield', V, F, M['brushed'], sharp=30); m = o.modifiers.new('Solid', 'SOLIDIFY'); m.thickness = .0015
-V, F = tube([S0.lerp(S1, .45)+sup*.055+Vector((.02, 0, 0)), Vector((-.10, .62, .80))], .008, 10); mesh('Silencer hanger', V, F, M['steel'])
-g = Geo(); bolt(g, Vector((-.112, .62, .80)), (-1, 0, 0), .006, .005); g.make('Silencer hanger bolt', M['bolt'], sharp=40)
+V, F = tube(smooth_path([S0.lerp(S1, .52)+sup*.055, S0.lerp(S1, .52)+sup*.075+Vector((.02, -.01, 0)), Vector((-.152, .43, .56))], 6), .009, 10); mesh('Silencer hanger', V, F, M['steel'])   # to the pillion peg hanger, as on the real bike
+g = Geo(); bolt(g, Vector((-.166, .43, .56)), (-1, 0, 0), .006, .005); g.make('Silencer hanger bolt', M['bolt'], sharp=40)
