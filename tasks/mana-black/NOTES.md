@@ -63,19 +63,33 @@ Five biggest differences after the first stage 3 render, fixed:
 5. The front disc and rear disc shared one material; each now has its own wear ring centred on its axle.
 
 ### Stage 4: Sam
-Built in code from `build/sam.py` (materials in `build/sam_materials.py`, parts in `build/sam_parts/`): open boxy jacket with ribbed hem and cuffs and zip teeth, white shirt with a black ROCKSTAR print, bead necklace in a V, block head with printed eyes, high neck mask with folds and a front seam, about 400 flat tapered hair clumps plus fine strands, loose trousers with drape folds, skate shoes with two pale stripes, real closed chain links (waist loop with three charms and a cross, one at the side). The graffiti letters are my own spiky strokes with drips (no font), RO on the left-of-picture sleeve, CK and ST on the jacket fronts, AR on the other sleeve.
+Built in code from `build/sam.py`: materials in `build/sam_materials.py` (self-contained, so the bike's `materials.py` can change freely), parts in `build/sam_parts/` (body, hair, letters, chains), studio pictures from `build/sam_look.py`, checks in `build/sam_check.py`.
 
 ```bash
-blender -b --factory-startup --python tasks/mana-black/build/sam.py -- tasks/mana-black/models/Sam.blend
-blender -b --factory-startup --python tasks/mana-black/build/look.py -- tasks/mana-black/models/Sam.blend tasks/mana-black/out 1 48 sam_front sam_back sam_34 sam_face
+blender -b --factory-startup --python tasks/mana-black/build/sam.py -- tasks/mana-black/models/Sam.blend --glb tasks/mana-black/models/Sam.glb
+blender -b --factory-startup --python tasks/mana-black/build/sam_check.py -- tasks/mana-black/models/Sam.blend
+blender -b --factory-startup --python tasks/mana-black/build/sam_look.py -- tasks/mana-black/models/Sam.blend tasks/mana-black/out 1 40 front back 34 face legs chest
 ```
+`letters.py` needs the `shapely` module next to `bpy` (`pip install shapely`).
 
-Five biggest differences after the first Sam render, fixed:
-1. The hair read grey and spiky, like quills. It is now darker and less shiny, built from wide flat clumps that rise, fall and flick out, with back and side layers down to the mask and a fringe that parts just off the middle.
-2. The eyes were small black balls. They are now printed on the face as in 01: large near-black irises, white at the outer corners, a heavy upper lash line that makes them look calm and a little tired, a catchlight.
-3. The mask let the head corners show through and shone grey. It is bigger and squarer now, and matte.
-4. The trousers had even horizontal rings, which looked like a toy. They now fall in vertical folds, with creases stacked only at the knee and the hem.
-5. The graffiti strokes were thin. They are bolder now, with pointed ends and drips.
+The first Sam (bike thread, commit 0720b77) was rebuilt in its own thread. What changed, judged at full size next to photo 08:
+- **Head:** 10 % larger than the stock block (0.60 x 0.59, top at 5.19), as in photo 08, where the face is about a third of the shoulder width. Pivots stay as TASK.md gives them.
+- **Hair:** 199 tapered locks plus 184 fine strands, lens-shaped blades with a ridge (the Gaoler's method), in layers: nape and sides, middle, top, crown, 40 side flicks that make the mop wide at eye level, a parted fringe of 18 locks and 16 thin ones that ends at the eyes with gaps, one lock between the eyes. Fibres run root to tip in the material; a matte dark scalp sits under the locks. No point is inside the head.
+- **Eyes:** printed as one shaded piece each (iris, dark rim, pupil, lid shadow, catchlight), white only at the corners, heavy upper lash line with a small wing, short brows mostly under the fringe.
+- **Mask:** a jersey gaiter pulled up under the eyes, standing forward over the nose, bunched in irregular folds that grow toward the shoulders, with a seam down the front that catches the light.
+- **Jacket:** zipped to mid chest with a V open above, as in photo 08; facings along the V, open zip halves above and closed teeth below, slider and pull, side and yoke seams, ribbed hem and cuffs. Washed black twill that fades on high points and edges.
+- **Letters:** ROCKSTAR as tall gothic blades with long pointed feet and thorns, merged and clipped to the cloth, laid on the curved sleeves and fronts in narrow strips, cracked screen print. RO on the right sleeve in the picture, CK and ST on the fronts (cut by the V), AR on the left sleeve.
+- **Trousers and shoes:** loose legs that flare from the thigh, drape folds, a crease at the knee and folds stacked at the ankle, side seams, pocket lines, waistband and belt loops; high skate shoes with a white sole, pale toe, laces through grommets and a black collar with two pale stripes.
+- **Chains:** a pressed curb chain from the left belt loop to a clip right of the fly, a fine chain from its low point to a dagger and a cross, a thin chain with a buckle charm on the right, a side chain on the left hip, clips on the loops. Every link is a closed ring of tube (the checker counts them).
+
+Five biggest differences after the first full-size render of the rebuild, fixed:
+1. The fringe ended in a straight line over a dark band (the scalp hung over the forehead), like a bowl cut. The scalp now stops above the hairline and the fringe ends at different lengths with gaps.
+2. The mask folds were even horizontal rings. They now come from six crossing waves with their own angles and strengths.
+3. The top of the trousers showed through the white shirt hem as black blobs. The legs and waistband now end under the hem.
+4. The hair was about half as wide as the reference mop. The shell is wider and 40 side locks flick out at eye level.
+5. The black cloth looked beige where the rim light grazed it (too much sheen). Sheen is lower and the rims sit further behind.
+
+`sam_check.py` result: PASS (nodes and pivots, sides, 25 materials, 199 locks, no hair in the head, 42 closed links, no floating parts, both elbows and knees bend with `joints.py`, 4.4 MB).
 
 ### Stage 5: together (work in progress, handed to the Sam thread)
 - Fixed in `build/sam.py`: `node()` takes a location in the parent's frame, so Head is (0, 0, 1) under Torso and the arms are (±1.52, 0, .92). Before this the pivots sat 3 units too high (the meshes were right, the joints were not).
@@ -91,5 +105,7 @@ Five biggest differences after the first Sam render, fixed:
 - Shock linkage: hidden in every picture. Built as a plain rocker under the swingarm with two dog-bones to the frame.
 - Radiator fan and the inside of the headlight tower: hidden. Plain seven-blade fan in a round shroud; a flat plate behind the lamp.
 - Cable routes at the headstock: hidden behind the screen and headlight. All bar cables run down in one bundle just ahead of the steering axis, inside the fork's sweep, which is how such bikes are usually routed.
-- Sam's back: no picture shows it. The jacket back is plain black with the ribbed hem, no print.
+- Sam's back: no picture shows it. The jacket back is plain black with a yoke seam and the ribbed hem, no print. The hair at the back hangs to the top of the mask.
 - Sam's hands: block hands in skin colour under the cuffs, as in 01; the photo hides the fingers, so there are none.
+- Sam's shoes from behind and the soles: hidden in 01. Built as plain high skate shoes.
+- The letters: photo 08 shows them only blurred and partly hidden. Their shapes are mine, traced by eye; the order across the four panels (RO, CK, ST, AR) follows TASK.md.
