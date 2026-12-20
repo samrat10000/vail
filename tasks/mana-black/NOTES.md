@@ -36,8 +36,26 @@ Also removed: front frame downtubes I had assumed. No photo shows one; the engin
 
 Still a blockout. Known weak points to fix in stage 2 and 3: engine and cylinder are rounded slabs (no fins, covers or bolts yet), fork guard and headlight tower are rough, the tyre tread is a displaced pattern on the tyre surface rather than separate blocks, the tank front lobes and rails are approximate, the side panel grey inset is a plain slab, the floor in the studio pictures is brighter than photo 04's.
 
+### Stage 2: mechanics
+Checker: PASS (325 parts, 527k triangles). Overlay: tail within 12 px, seat 7, tank 4, beak 5, front tyre 7, rear tyre top 13.
+`build/motion_check.py` turns both wheels 37 deg, the bars 25 deg each way and pushes the fork up 8 cm, and lists any part that starts to cut into another. All five moves are clean.
+
+Built: dual-sport tyres with separate tread blocks that wrap over the shoulder, rim protector line and sidewall ribs; tubeless rims with the spokes in bosses on the outer flanges, 36 spokes each, crossed three times, every spoke with a nipple and a head in the hub flange; drilled discs (front 320 mm on the left with a black carrier and twelve rivets, rear 270 mm on the right), slotted ABS rings and both sensors; upside-down fork (inner tube, outer tube, seals, axle feet with pinch bolts, guards with the orange reflector); clamps, stem, risers; two-piston front caliper over the disc edge; engine with crankcase, right and left covers, clutch and pump covers, stator and sprocket covers, bolts round every cover, finned cylinder, head and ribbed cam cover, throttle body, injector, air box; radiator with 76 fins and 18 tubes, side tanks, cap, seven-blade fan and shroud, hoses with band clamps; steel frame with weld beads, pivot plates and engine mounts; box swingarm with chain adjusters, chain slider and guard; shock with spring, seats, rocker and dog-bones; a 520 chain of real links (figure-eight plates, rollers, pins) on 15 and 45 tooth sprockets; exhaust header with flange and studs, the pressed shield under the engine, the ribbed link-pipe shield, clamps, silencer with angled end cap, outlet and heat shield; tapered bar, ribbed grips, levers on perches with pivot bolts, switch blocks, master cylinder and reservoir, hand guards, mirrors; pegs with rubber, folded pillion pegs, brake pedal with the rear master cylinder, gear lever with the shift rod, side stand with foot and spring; brake lines, ABS wires, clutch cable, two throttle cables, switch wiring and the main loom, each with a fitting at both ends and held by clips.
+
+Lines that cross a moving joint (bars to frame, fork to bars, frame to swingarm) carry a hook to the moving side, so they bend with it instead of breaking or staying behind.
+
+Five biggest differences after the first stage 2 render, fixed:
+1. The tread was knobbly like a rally tyre. Now shallower dual-sport blocks with narrow grooves, as on the stock tyres.
+2. Moving the bars hit the headlight tower, beak, tank lobes and tank-rail braces. The headlight now hangs on two arms out round the fork's sweep to the front of the tank rails; the lobes moved outward; the braces end on the frame spars.
+3. The swingarm arms hit the sprocket nuts and the disc rivets hit the caliper when the wheels turned. The arms now splay from inside the pivot plates to outside the sprocket; the caliper is two halves over the disc edge.
+4. The rear side panel, tail and number plate did not match photo 04: the panel outline is now traced from the enlarged rear view (09), with the grey inset in a framed recess, the plate hangs from a short holder, the indicators point back from the tail.
+5. The cylinder fins were few and thick, like an air-cooled engine. Now nine thin fins and two vertical bosses as in photo 11; the clutch housing is smaller.
+
 ## Parts I was unsure of
 - Footpeg position: hidden by the brake pedal and hanger in photo 04. Placed under the front of the seat, 0.44 m up, the usual place for this kind of bike. Check against a real photo in stage 2.
 - Rear shock: only a little of the spring shows in photo 04 behind the frame tubes. Built as a near-upright shock above a link on the swingarm.
 - Front sprocket position: hidden in every picture. Placed just ahead of and below the swingarm pivot.
 - Side stand: folded, on the left, pivot under the engine. Hidden in photo 04.
+- Shock linkage: hidden in every picture. Built as a plain rocker under the swingarm with two dog-bones to the frame.
+- Radiator fan and the inside of the headlight tower: hidden. Plain seven-blade fan in a round shroud; a flat plate behind the lamp.
+- Cable routes at the headstock: hidden behind the screen and headlight. All bar cables run down in one bundle just ahead of the steering axis, inside the fork's sweep, which is how such bikes are usually routed.

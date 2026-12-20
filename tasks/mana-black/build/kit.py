@@ -108,3 +108,72 @@ def mat(name, col, rough, metal=0., **k):
 
 def axis_pt(A, a, b, t, o=0.):
     return Vector(A)+Vector(a)*t+Vector(b)*o
+
+# ---------------------------------------------------------------- more helpers (stage 2)
+import mathutils
+def flat(outer, holes, z0, z1, frame):
+    """a flat plate with holes. outer, holes: 2D loops (u, v). frame(u, v, w) -> 3D point. Extruded from w=z0 to w=z1"""
+    loops = [outer]+list(holes); tri = mathutils.geometry.tessellate_polygon([[Vector((u, v, 0)) for u, v in L] for L in loops])
+    pts = [p for L in loops for p in L]; n = len(pts); V = [frame(u, v, z0) for u, v in pts]+[frame(u, v, z1) for u, v in pts]; F = []
+    for a, b, c in tri: F += [(a, b, c), (n+c, n+b, n+a)]
+    o = 0
+    for L in loops:
+        m = len(L)
+        for i in range(m): j = (i+1) % m; F.append((o+i, o+j, n+o+j, n+o+i))
+        o += m
+    return V, F
+
+def circle2(c, r, n=16, a0=0.): return [(c[0]+r*cos(a0+2*pi*i/n), c[1]+r*sin(a0+2*pi*i/n)) for i in range(n)]
+
+def disc_frame(c, axis):
+    """(u, v, w) on a plane through c with normal axis -> 3D"""
+    A = Vector(axis).normalized(); U = A.orthogonal().normalized(); W = A.cross(U); c = Vector(c)
+    return lambda u, v, w: c+U*u+W*v+A*w
+
+def bolt(g, c, axis, r=.006, h=.005, hexa=True, washer=True):
+    """hex or socket bolt head on a surface, pointing along axis"""
+    A = Vector(axis).normalized(); c = Vector(c)
+    if washer: V, F = revolve([(.001, -.0005), (r*1.55, -.0005), (r*1.55, .0012), (.001, .0012)], 16, c, A, False, True); g.add(V, F)
+    n = 6 if hexa else 20
+    V, F = revolve([(.001, .0012), (r, .0012), (r, h), (r*.75, h+.0012), (.001, h+.0012)], n, c, A, False, True); g.add(V, F)
+
+def torus(g, c, axis, R, r, nu=24, nv=8):
+    A = Vector(axis).normalized(); U = A.orthogonal().normalized(); W = A.cross(U); c = Vector(c)
+    rows = []
+    for i in range(nu):
+        a = 2*pi*i/nu; d = U*cos(a)+W*sin(a); rows.append([c+d*(R+r*cos(b))+A*r*sin(b) for b in [2*pi*j/nv for j in range(nv)]])
+    V, F = grid(rows, True, True); g.add(V, F)
+
+def weld(g, path, r=.004, n=6):
+    """a weld bead: a lumpy small tube along the seam"""
+    P = [Vector(p) for p in path]; rr = [r*(1+.25*sin(i*2.7)) for i in range(len(P))]
+    V, F = tube(P, rr, n, True); g.add(V, F)
+
+def ring_path(c, axis, R, n=24, a0=0, a1=2*pi):
+    A = Vector(axis).normalized(); U = A.orthogonal().normalized(); W = A.cross(U); c = Vector(c)
+    return [c+(U*cos(a)+W*sin(a))*R for a in np.linspace(a0, a1, n)]
+
+def smooth_path(P, n=8):
+    P = [Vector(p) for p in P]; out = []
+    for i in range(len(P)-1):
+        p0, p1 = P[max(i-1, 0)], P[i]; p2, p3 = P[i+1], P[min(i+2, len(P)-1)]
+        for t in np.linspace(0, 1, n, endpoint=False):
+            t2, t3 = t*t, t*t*t; out.append(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3))
+    return out+[P[-1]]
+
+def resample(P, step):
+    P = [Vector(p) for p in P]; D = [0.]
+    for a, b in zip(P, P[1:]): D.append(D[-1]+(b-a).length)
+    n = max(2, int(D[-1]/step)+1); out = []
+    for s in np.linspace(0, D[-1], n):
+        i = min(max(0, int(np.searchsorted(D, s, 'right'))-1), len(P)-2); t = (s-D[i])/max(1e-9, D[i+1]-D[i]); out.append(P[i].lerp(P[i+1], t))
+    return out
+
+def hook(o, target, weights, n_per_row):
+    """let part of a flexible line follow another node: weights per path point (rows of the tube), 1 = follows target"""
+    vg = o.vertex_groups.new(name='follow'); T = NODES[target]
+    for i in range(len(o.data.vertices)):
+        w = float(weights[min(i//n_per_row, len(weights)-1)])
+        if w > 0: vg.add([i], w, 'REPLACE')
+    bpy.context.view_layer.update(); m = o.modifiers.new('Follow '+target, 'HOOK'); m.object = T; m.vertex_group = 'follow'; m.falloff_type = 'NONE'
+    m.matrix_inverse = T.matrix_world.inverted() @ o.matrix_world; return m
