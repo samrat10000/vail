@@ -49,24 +49,26 @@ def cyl_box(name, h0, h1, w0, w1, xw, mat, bev=.006):
 H = (ct-cb).length
 cyl_box('Cylinder barrel', -.02, .118, -.072, .066, .070, M['alu'])
 g = Geo()
-for k in range(9):
-    h = .016+.0115*k; V = [cyl_pt(hh, w, x) for x in (-.079, .079) for w in (-.080, .075) for hh in (h, h+.0030)]; F = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]; g.add(V, F)
-o = g.make('Cylinder fins', M['alu'], sharp=40); bevel(o, .0015, 1)
+for k in range(2):                                                                    # water-cooled barrel: only a few shallow grooves (photo 11)
+    h = .008+.020*k; V = [cyl_pt(hh, w, x) for x in (-.0745, .0745) for w in (-.076, .071) for hh in (h, h+.0040)]; F = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]; g.add(V, F)
+o = g.make('Cylinder fins', M['alu'], sharp=40); bevel(o, .0012, 1)
 cyl_box('Cylinder head', .118, .160, -.088, .082, .086, M['alu'], .010)
 cyl_box('Cam cover', .160, H-.004, -.078, .070, .078, M['alu'], .012)
 g = Geo()
-for x in (-.081, .081):
-    for wc in (-.030, .012): V, F = tube([cyl_pt(.006, wc, x), cyl_pt(.168, wc, x)], .0085, 12); g.add(V, F)
-g.make('Cylinder bosses', M['alu'], sharp=50)
-g = Geo()
-for x in (-.042, -.016, .016, .042):
-    for wc in (-.035, .030):
-        P0, P1 = cyl_pt(.163, wc, x), cyl_pt(H-.006, wc, x); V, F = tube([P0, P1], .0065, 10); g.add(V, F)
+for x in (-.081, .081):                                                               # the two hairpin ribs on each side of the cam cover
+    for wc in (-.040, .014):
+        P = [cyl_pt(.062, wc, x*1.06)]+[cyl_pt(H-.026+.012*sin(a), wc+.011-.011*cos(a), x*1.06) for a in np.linspace(0, pi, 9)]+[cyl_pt(.062, wc+.022, x*1.06)]
+        V, F = tube(smooth_path(P, 4), .0085, 12); g.add(V, F)
 g.make('Cam cover ribs', M['alu'], sharp=50)
+g = Geo()
+for x in (-.0905, .0905): V, F = box(cyl_pt(.139, -.010, x), (.006, .060, .014), Matrix.Rotation(atan2(ca.y, ca.z), 3, 'X')); g.add(V, F)    # the parting line between head and barrel
+for x in (-.0755, .0755): V, F = box(cyl_pt(.022, -.020, x), (.004, .030, .012), Matrix.Rotation(atan2(ca.y, ca.z), 3, 'X')); g.add(V, F)  # small slot cover low on the barrel
+g.make('Cylinder details', M['satin'], sharp=40)
 g = Geo()
 for x in (-.070, .070):
     for wc in (-.065, .060): bolt(g, cyl_pt(H-.004, wc, x*.85), ca, .0045, .004)
 for wc in (-.08, -.04, 0, .04, .075): bolt(g, cyl_pt(.139, wc, -.087), (-1, 0, 0), .0045, .004)
+bolt(g, cyl_pt(H-.050, -.002, -.079), (-1, 0, 0), .0050, .004)
 g.make('Head bolts', M['bolt'], sharp=45)
 V, F = tube([cyl_pt(.125, -.083, -.03), cyl_pt(.130, -.110, -.03)], .022, 18); mesh('Exhaust port', V, F, M['alu'])
 V, F = tube([cyl_pt(.128, .075, .0), cyl_pt(.128, .125, .01)], .026, 18); mesh('Intake boot', V, F, M['grip'])
