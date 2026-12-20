@@ -1,16 +1,16 @@
 # ---- rear caliper; brake lines, clutch and throttle cables, wiring, ABS sensors.
 # Every line starts and ends on a fitting. A line that crosses a moving joint follows both sides with a hook, so it bends instead of breaking.
-cr = AR+Vector((-.086, .052, -.112))
+cr = AR+Vector((-.080, -.045, .108))         # on top of the disc, ahead of the axle and under the silencer: photo 04 shows nothing below the axle
 g = Geo()
-for x0, x1 in ((-.069, -.0835), (-.0885, -.103)):
-    V, F = flat([(-.038, -.020), (.038, -.020), (.040, .016), (-.040, .016)], [], x0, x1, lambda u, v, w: cr+Vector((w-cr.x, 0, 0))+Vector((0, cos(radians(25))*u, -sin(radians(25))*u))+Vector((0, sin(radians(25))*v, cos(radians(25))*v))); g.add(V, F)
-V, F = box(cr+Vector((0, -.008, -.026)), (.036, .070, .012), Matrix.Rotation(radians(-25), 3, 'X')); g.add(V, F)
+for x0, x1 in ((-.064, -.0755), (-.0845, -.1036)):        # two halves either side of the disc (disc x -.0775 to -.0825)
+    V, F = flat([(-.038, -.020), (.038, -.020), (.040, .016), (-.040, .016)], [], x0, x1, lambda u, v, w: cr+Vector((w-cr.x, 0, 0))+Vector((0, cos(radians(157))*u, -sin(radians(157))*u))+Vector((0, sin(radians(157))*v, cos(radians(157))*v))); g.add(V, F)
+V, F = box(cr+Vector((0, -.012, .030)), (.036, .070, .012), Matrix.Rotation(radians(-157), 3, 'X')); g.add(V, F)
 o = g.make('Rear caliper', M['alu'], 'Swingarm', sharp=35); bevel(o, .004, 2)
-V, F = slab([(AR.y-.03, AR.z+.03), (AR.y+.03, AR.z+.03), (cr.y+.03, cr.z+.02), (cr.y-.02, cr.z-.01)], -.103, -.113); o = mesh('Rear caliper bracket', V, F, M['alu'], 'Swingarm', sharp=35); bevel(o, .003, 2)
+V, F = slab([(AR.y+.03, AR.z-.01), (AR.y-.02, AR.z-.02), (cr.y-.03, cr.z-.005), (cr.y+.025, cr.z+.01)], -.1035, -.1105); o = mesh('Rear caliper bracket', V, F, M['alu'], 'Swingarm', sharp=35); bevel(o, .003, 2)
 g = Geo()
-for p in (cr+Vector((-.0175, .02, .010)), cr+Vector((-.0175, -.022, -.008))): bolt(g, Vector((-.113, p.y, p.z)), (-1, 0, 0), .005, .004)
+for p in (cr+Vector((-.0175, -.02, -.006)), cr+Vector((-.0175, .022, .004))): bolt(g, Vector((-.1105, p.y, p.z)), (-1, 0, 0), .005, .003)
 g.make('Rear caliper bolts', M['blackbolt'], 'Swingarm', sharp=40)
-V, F = tube([Vector((-.110, AR.y-.025, AR.z+.032)), PIV.lerp(AR, .80)+Vector((-ARMX(.8), 0, .0))], .006, 8); mesh('Caliper torque arm', V, F, M['steel'], 'Swingarm')
+V, F = tube([Vector((-.110, AR.y-.020, AR.z+.004)), PIV.lerp(AR, .80)+Vector((-ARMX(.8)+.012, 0, -.02))], .006, 8); mesh('Caliper torque arm', V, F, M['steel'], 'Swingarm')
 
 def ramp(u, a, b): return float(np.clip((u-a)/(b-a), 0, 1)) if b != a else float(u >= a)
 def line(name, pts, r, mat, parent='Bike', hk=None, ends=('Bike', 'Bike'), clips=(), n=10, smooth=8):

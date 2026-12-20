@@ -101,8 +101,8 @@ def wheel(tag, A, rb, hw, w, rf, n, parent, disc_x, d_ro, d_ri, d_rows, carrier,
     V, F = revolve([(.036, -sr*.010), (.051, -sr*.010), (.051, 0), (.036, 0)], 48, rp, (1, 0, 0)); ab.add(V, F)
     ab.make('ABS ring_'+tag, M['steel'], parent, sharp=50)
 
-wheel('F', AF, .2667, .031, .052, .050, 36, 'Wheel_F', .066, .160, .118, [(.127, 24, 0), (.138, 24, .5), (.149, 24, .25)], True, -.068)
-wheel('R', AR, .2159, .043, .064, .058, 36, 'Wheel_R', -.080, .135, .095, [(.104, 20, 0), (.114, 20, .5), (.124, 20, .25)], False, -.090)
+wheel('F', AF, .2667, .031, .052, .050, 36, 'Wheel_F', .066, .160, .118, [(.139, 30, 0), (.150, 30, .5)], True, -.068)
+wheel('R', AR, .2159, .043, .064, .058, 36, 'Wheel_R', -.080, .135, .095, [(.124, 30, 0)], False, -.090)
 V, F = revolve([(.0105, -.128), (.0105, .128)], 16, AF, (1, 0, 0), False, True); mesh('Axle_F', V, F, M['bolt'], 'Fork_Lower')
 V, F = revolve([(.012, -.172), (.012, .172)], 16, AR, (1, 0, 0), False, True); mesh('Axle_R', V, F, M['bolt'], 'Swingarm')
 g = Geo()
