@@ -54,7 +54,7 @@ def ao_crease(k, d, lo, hi):
     """1 deep in folds and under things that touch, 0 in the open"""
     n = k.n('AmbientOcclusion'); n.samples = 8; n.inputs['Distance'].default_value = d; return k.math('SUBTRACT', 1, k.ramp(n.outputs['AO'], lo, hi))
 
-def cloth(name, col, lite, rough, twill=260, crumple=.18, sheen=.25, sheen_r=.5, fade=.5, speck=.35, fuzz=.0):
+def cloth(name, col, lite, rough, twill=260, crumple=.18, sheen=.25, sheen_r=.5, fade=.5, speck=.35, fuzz=.0, scuff=0.):
     """woven cloth. col: the dye; lite: where it has faded (high points, edges, worn patches); twill: thread lines per unit;
     crumple: soft creases you see in the light; speck: light fibres caught in the weave"""
     k = N(name); B = k.B
@@ -65,6 +65,7 @@ def cloth(name, col, lite, rough, twill=260, crumple=.18, sheen=.25, sheen_r=.5,
     c = k.mix(k.math('MINIMUM', f, 1.), col, lite)
     c = k.mix(k.math('MULTIPLY', k.ramp(sp, .66, .76), speck), c, tuple(min(1, x*1.9+.02) for x in lite))      # specks of lighter fibre
     c = k.mix(k.math('MULTIPLY', cr, .6), c, tuple(x*.45 for x in col))                                          # folds sit in their own shadow
+    if scuff: c = k.mix(k.math('MULTIPLY', k.ramp(k.noise(16, 7, .72, None, .6), .66, .74), scuff), c, lite)                        # scuffed, washed-out patches
     k.l(c, B['Base Color']); k.l(k.ramp(mid, .3, .75, rough-.06, rough+.05), B['Roughness'])
     k.set(**{'Sheen Weight': sheen, 'Sheen Roughness': sheen_r, 'Specular IOR Level': .32})
     if fuzz: k.set(**{'Coat Weight': 0.})
@@ -152,7 +153,7 @@ def plain(name, col, rough, spec=.4):
     k = N(name); n1 = k.noise(30, 3, .5); k.l(k.mix(k.ramp(n1, .3, .7), tuple(x*.9 for x in col), col), k.B['Base Color']); k.l(k.ramp(n1, .3, .7, rough-.04, rough+.04), k.B['Roughness']); k.set(**{'Specular IOR Level': spec}); return k.m
 
 S_ = dict(
-    jacket=cloth('Jacket washed twill', (.016, .016, .018), (.050, .049, .052), .74, twill=230, crumple=.22, sheen=.07, fade=.40, speck=.35),
+    jacket=cloth('Jacket washed twill', (.016, .016, .018), (.050, .049, .052), .74, twill=230, crumple=.22, sheen=.07, fade=.40, speck=.35, scuff=.55),
     seam=cloth('Jacket seam', (.012, .012, .013), (.045, .044, .047), .70, twill=230, crumple=.1, sheen=.25, fade=.6, speck=.2),
     rib=knit('Rib knit', (.012, .012, .013), .86, ribs=0., sheen=.5),
     mask=knit('Mask jersey', (.0075, .0075, .0082), .70, sheen=.07),
@@ -168,7 +169,7 @@ S_ = dict(
     hair=hair_mat('Hair'),
     scalp=plain('Scalp', (.006, .004, .0035), .85, .2),
     chain=metal('Chain silver', (.80, .80, .82), .16, .6),
-    pendant=metal('Pendant silver', (.78, .78, .80), .34, .5),
+    pendant=metal('Pendant silver', (.80, .80, .82), .48, .5),
     bead=metal('Bead hematite', (.045, .045, .050), .22),
     canvas=cloth('Shoe canvas', (.013, .013, .014), (.05, .05, .052), .78, twill=400, crumple=.05, sheen=.2, fade=.4),
     toe=leather('Shoe leather', (.50, .50, .48), .48),

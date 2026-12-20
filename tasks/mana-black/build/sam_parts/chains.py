@@ -18,13 +18,13 @@ def chain(g, path, pitch=.075, wid=.05, r=.011, flat_=1., twist=0.):
 YC = -.545                                                                                # chains hang just in front of the trousers (front at y -.50 plus folds)
 g = Geo()
 # the curb chain: from the left front belt loop down to about mid thigh, back up to a clip right of the fly (photo 08)
-LOOP_L, LOOP_R = Vector((-.615, -.530, 1.78)), Vector((.115, -.530, 1.78))
+LOOP_L, LOOP_R = Vector((-.615, -.530, 1.74)), Vector((.115, -.530, 1.74))
 CURB = [LOOP_L, (-.63, -.56, 1.66), (-.53, -.58, 1.44), (-.36, -.585, 1.33), (-.18, -.585, 1.31), (-.03, -.58, 1.42), (.08, -.565, 1.62), LOOP_R]
 chain(g, CURB, .078, .060, .0135, .62, .35)
 # thin side chain on the left hip, front loop to back loop
-chain(g, [(-.995, -.36, 1.78), (-1.025, -.28, 1.58), (-1.035, -.05, 1.42), (-1.025, .22, 1.52), (-.995, .38, 1.78)], .060, .040, .008)
+chain(g, [(-.995, -.36, 1.74), (-1.025, -.28, 1.58), (-1.035, -.05, 1.42), (-1.025, .22, 1.52), (-.995, .38, 1.74)], .060, .040, .008)
 # thin chain on the right with a buckle charm near the top (photo 08)
-chain(g, [(.30, -.530, 1.78), (.315, -.555, 1.68), (.32, -.56, 1.60)], .050, .032, .0065)
+chain(g, [(.30, -.530, 1.74), (.315, -.555, 1.68), (.32, -.56, 1.60)], .050, .032, .0065)
 g.make('Waist chains', S_['chain'], 'Root', sharp=0)
 gp = Geo()                                                                                 # from the low point: a fine chain, a dagger, a ring, a cross
 low = Vector((-.20, -.59, 1.305))
@@ -40,7 +40,7 @@ for c, s in ((ct+Vector((0, 0, -.045)), (.026, .016, .13)), (ct+Vector((0, 0, -.
     V, F = box(c, s); gp.add(V, F)
 gp.make('Cross pendant', S_['pendant'], 'Root', sharp=40)
 gc = Geo()                                                                                  # clips on the belt loops, and the charms
-for c in (LOOP_L, LOOP_R, Vector((.30, -.530, 1.78)), Vector((-.995, -.36, 1.78)), Vector((-.995, .38, 1.78))):
+for c in (LOOP_L, LOOP_R, Vector((.30, -.530, 1.74)), Vector((-.995, -.36, 1.74)), Vector((-.995, .38, 1.74))):
     torus(gc, c+Vector((0, -.004, 0)), (1, 0, 0), .030, .0075, 20, 8)
 bk = Vector((.32, -.565, 1.56))                                                             # buckle charm: a rectangle frame with a bar
 for c, s in ((bk+Vector((0, 0, .05)), (.08, .014, .014)), (bk+Vector((0, 0, -.05)), (.08, .014, .014)), (bk+Vector((-.033, 0, 0)), (.014, .014, .11)), (bk+Vector((.033, 0, 0)), (.014, .014, .11)), (bk, (.012, .016, .09))):
@@ -53,7 +53,7 @@ gc.make('Chain clips', S_['chain'], 'Root', sharp=40)
 # bead necklace: comes out from under the mask at the neck and falls as a long V over the shirt to the bottom of the jacket's V
 gb = Geo()
 for s in (-1, 1):
-    P = resample(smooth_path([Vector((s*.30, -.30, 4.012)), Vector((s*.28, -.508, 3.975)), Vector((s*.21, -.514, 3.70)), Vector((s*.10, -.514, 3.30)), Vector((0, -.514, 3.08))], 10), .042)
+    P = resample(smooth_path([Vector((s*.22, -.30, 4.012)), Vector((s*.205, -.508, 3.975)), Vector((s*.16, -.514, 3.70)), Vector((s*.075, -.514, 3.30)), Vector((0, -.514, 3.08))], 10), .042)
     for p in P:
         V, F = revolve([(.001, -.018), (.014, -.012), (.018, 0), (.014, .012), (.001, .018)], 10, p, (0, 0, 1), False, True); gb.add(V, F)
 gb.make('Bead necklace', S_['bead'], 'Torso', sharp=0)

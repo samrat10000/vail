@@ -70,6 +70,8 @@ blender -b --factory-startup --python tasks/mana-black/build/sam.py -- tasks/man
 blender -b --factory-startup --python tasks/mana-black/build/sam_check.py -- tasks/mana-black/models/Sam.blend
 blender -b --factory-startup --python tasks/mana-black/build/sam_look.py -- tasks/mana-black/models/Sam.blend tasks/mana-black/out 1 40 front back 34 face legs chest
 ```
+`sam_pose.py` bends both elbows and knees with `joints.py` and swings the limbs, for a bend test picture (`out/stage4-sam_bend.png`): the sleeves, cuffs, letters, hands, trousers and shoes follow as one skin each. The waist chains stay on Root, as before.
+
 `letters.py` needs the `shapely` module next to `bpy` (`pip install shapely`).
 
 The first Sam (bike thread, commit 0720b77) was rebuilt in its own thread. What changed, judged at full size next to photo 08:
@@ -88,6 +90,13 @@ Five biggest differences after the first full-size render of the rebuild, fixed:
 3. The top of the trousers showed through the white shirt hem as black blobs. The legs and waistband now end under the hem.
 4. The hair was about half as wide as the reference mop. The shell is wider and 40 side locks flick out at eye level.
 5. The black cloth looked beige where the rim light grazed it (too much sheen). Sheen is lower and the rims sit further behind.
+
+Second pass, five biggest differences left after comparing the full-size pictures with photo 08, fixed:
+1. The fringe stopped above the brows and left a band of forehead. In 08 it reaches the eyes with locks between them; it is longer now.
+2. The black cloth turned beige where the rim lights hit the sides of mask and shoulders. The rims now sit behind him and only draw the edges; the floor is darker and rougher, so it no longer shows a bright pool.
+3. The letters were plain blades. Stems and legs now carry thorns, like the print in 08.
+4. The jacket looked new and even. It now has washed-out, scuffed patches on top of the faded edges.
+5. The bead necklace lay on the zip teeth along the V. It now falls on the shirt inside the V.
 
 `sam_check.py` result: PASS (nodes and pivots, sides, 25 materials, 199 locks, no hair in the head, 42 closed links, no floating parts, both elbows and knees bend with `joints.py`, 4.4 MB).
 

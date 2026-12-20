@@ -64,7 +64,7 @@ g.make('Hem ribs', S_['rib'], 'Torso', sharp=0)
 def shirt_sec(z):
     f = 1+.040*max(0, min(1, (2.04-z)/.10)); return [(x*f, y*f) for x, y in box_sec(.975, .492, 7, 96)]
 V, F = loft_loops(0, 0, np.linspace(1.88, 3.95, 30), shirt_sec); o = mesh('Shirt', V, F, S_['shirt'], 'Torso', sharp=40)
-R2 = [[Vector((x*1.045*(1+.012*sin(7*atan2(y, x)+1)), y*1.06, z)) for x, y in box_sec(.975, .492, 7, 120)] for z in np.linspace(1.86, 1.92, 3)]
+R2 = [[Vector((x*1.060*(1+.010*sin(7*atan2(y, x)+1)), y*1.085, z)) for x, y in box_sec(.975, .492, 7, 120)] for z in np.linspace(1.86, 1.92, 3)]
 V, F = grid(R2, True, False, False); o = mesh('Shirt hem', V, F, S_['shirt'], 'Torso', sharp=0); m = o.modifiers.new('Solid', 'SOLIDIFY'); m.thickness = .02
 V, F = flat(box_sec(.43, .40, 4, 64), [box_sec(.37, .34, 4, 64)], 3.90, 3.93, lambda u, v, w: Vector((u, v, w))); mesh('Shirt collar', V, F, S_['shirt'], 'Torso', sharp=30)
 # ---------------------------------------------------------------- head: a soft block, warm skin
@@ -151,10 +151,10 @@ for nm, s in (('Leg_L', -1), ('Leg_R', 1)):
     R2 = [[Vector((xc+x*1.012, y*1.012, z)) for x, y in tleg(TH+.04, s)] for z in (TH-.006, TH+.05)]; V, F = grid(R2, True, False, False)
     o = mesh('Trouser hem', V, F, S_['trousers'], nm, sharp=0); m = o.modifiers.new('Solid', 'SOLIDIFY'); m.thickness = .02
     g = Geo()                                                                                # side seam, a front pocket line, belt loops
-    P = [Vector((xc+tleg(z, s)[0 if s > 0 else 48][0]+s*.004, tleg(z, s)[0 if s > 0 else 48][1], z)) for z in np.linspace(TH+.06, 1.90, 60)]; V, F = ribbon_on(P, [Vector((s, 0, 0))]*len(P), .011, .005); g.add(V, F)
-    P = [Vector((xc+s*(.20+.22*t), -.515, 1.86-.36*t**1.5)) for t in np.linspace(0, 1, 16)]; V, F = ribbon_on(P, [Vector((0, -1, 0))]*len(P), .009, .005); g.add(V, F)
+    P = [Vector((xc+tleg(z, s)[0 if s > 0 else 48][0]+s*.004, tleg(z, s)[0 if s > 0 else 48][1], z)) for z in np.linspace(TH+.06, 1.80, 60)]; V, F = ribbon_on(P, [Vector((s, 0, 0))]*len(P), .011, .005); g.add(V, F)
+    P = [Vector((xc+s*(.20+.22*t), -.512, 1.80-.34*t**1.5)) for t in np.linspace(0, 1, 16)]; V, F = ribbon_on(P, [Vector((0, -1, 0))]*len(P), .008, .0025); g.add(V, F)
     for xl in (.12*s, .40*s):
-        V, F = box(Vector((xc+xl, -.512, 1.77)), (.045, .02, .14)); g.add(V, F)
+        V, F = box(Vector((xc+xl, -.512, 1.725)), (.045, .02, .13)); g.add(V, F)
     g.make('Trouser seams', S_['trousers'], nm, sharp=40)
     V, F = loft_loops(xc, 0, np.linspace(1.80, 1.93, 4), lambda z: box_sec(.497, .505, 6, 96)); mesh('Waistband', V, F, S_['trousers'], nm, sharp=40)
 # ---------------------------------------------------------------- shoes: white sole, pale leather toe, black canvas, laces; black collar with two pale stripes

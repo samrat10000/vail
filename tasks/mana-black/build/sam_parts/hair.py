@@ -55,11 +55,11 @@ for i in range(40):
 for a, th1, w, bd, fl, cu in ((-64, 108, .105, -.10, .07, -.05), (-52, 104, .110, -.16, .07, -.07), (-41, 102, .115, -.20, .07, -.08), (-30, 101, .110, -.18, .06, -.07),
                               (-19, 100, .100, -.16, .05, -.07), (-9, 99, .090, -.12, .05, -.06), (1, 98, .075, -.06, .05, -.04), (12, 100, .095, .12, .05, .06),
                               (23, 101, .110, .20, .06, .08), (34, 102, .110, .22, .07, .08), (46, 104, .110, .16, .07, .07), (58, 108, .105, .10, .07, .05)):
-    blade(D(a), 9, th1+5+jit(5), w, .04, fl, cu, (.16 if a > 6 else -.16), bd)
+    blade(D(a), 9, th1+9+jit(5), w, .04, fl, cu, (.16 if a > 6 else -.16), bd)
 for a, th1, w, bd, cu in ((-44, 100, .080, -.26, -.12), (-20, 98, .078, -.22, -.10), (-6, 97, .070, -.12, -.05), (16, 98, .075, .16, .08), (30, 99, .080, .26, .11), (40, 100, .080, .28, .13)):
-    blade(D(a), 6, th1+6, w, .08, .10, cu, (.25 if a > 6 else -.25), bd)
+    blade(D(a), 6, th1+10, w, .08, .10, cu, (.25 if a > 6 else -.25), bd)
 blade(D(4), 8, 113, .060, .05, .04, .02, .1, .03)                                           # the lock that falls between the eyes
-for i in range(16): a = D(hq.uniform(-70, 70)); blade(a, hq.uniform(4, 14), hq.uniform(100, 112), hq.uniform(.045, .075), .05, hq.uniform(.03, .10), jit(.06), jit(.4), jit(.20), thick=.022)   # thin fringe locks that break the edge
+for i in range(16): a = D(hq.uniform(-70, 70)); blade(a, hq.uniform(4, 14), hq.uniform(104, 118), hq.uniform(.045, .075), .05, hq.uniform(.03, .10), jit(.06), jit(.4), jit(.20), thick=.022)   # thin fringe locks that break the edge
 # fine loose strands that break up the big locks; long thin ones arc up off the top (photo 08)
 for i in range(170):
     a = D(hq.uniform(-180, 180)); th0 = hq.uniform(2, 50); front = abs(a) < D(70)
