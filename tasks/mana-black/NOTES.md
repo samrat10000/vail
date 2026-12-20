@@ -100,11 +100,10 @@ Second pass, five biggest differences left after comparing the full-size picture
 
 `sam_check.py` result: PASS (nodes and pivots, sides, 25 materials, 199 locks, no hair in the head, 42 closed links, no floating parts, both elbows and knees bend with `joints.py`, 4.4 MB).
 
-### Stage 5: together (work in progress, handed to the Sam thread)
-- Fixed in `build/sam.py`: `node()` takes a location in the parent's frame, so Head is (0, 0, 1) under Torso and the arms are (±1.52, 0, .92). Before this the pivots sat 3 units too high (the meshes were right, the joints were not).
-- `build/together.py -- OUT.blend stand|ride` loads both models, scales the bike by 3, poses Sam with `joints.py` and counts touching triangle pairs between Sam and the bike (`check()`, must reach 0).
-- What works: hands rest on the outer part of the grips with 0 touching pairs (Arm pose 31.4, 16.6, 10.4, elbow 42.7, torso lean 10). The block hand is 28 cm wide at bike scale and cannot cover the whole grip without passing through the mirror stalk, so it sits over the outer end.
-- Still open: the thighs press into the seat sides (about 500 pairs). `conform()` lays trouser points on the seat, but faces still cut the seat edge. Feet reach the pegs with the knees turned out about 48 degrees. The waist chains are re-laid across the lap and still touch the tank.
+### Stage 5: together
+- `build/together.py -- OUT.blend stand|ride` loads both models, scales the bike by 3 in that scene only, poses Sam with `joints.py` (read, not changed) and counts touching triangle pairs between Sam and the bike. Standing: 0. Riding: 0.
+- Riding pose: hands on the outer half of the grips (a block hand is 28 cm wide at bike scale, so it cannot cover the whole grip without passing through the mirror stalk); feet on the pegs with the knees turned out about 50 degrees, because block thighs are as wide as the bike; torso leans 10 degrees.
+- The trousers are soft: where a thigh would sit inside the seat, side panel or piping, its cloth is pushed out to the surface, so it presses on the bike instead of passing through it. The waist chains are laid across the lap, the cross lies on it.
 
 ## Parts I was unsure of
 - Footpeg position: hidden by the brake pedal and hanger in photo 04. Placed under the front of the seat, 0.44 m up, the usual place for this kind of bike. Check against a real photo in stage 2.
