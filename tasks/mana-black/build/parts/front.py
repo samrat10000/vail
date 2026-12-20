@@ -9,6 +9,10 @@ for x in (-FX, FX):
     V, F = along(0, 0, x, [(.05, .0215), (.62, .0215)], 32); gi.add(V, F)                                             # 43 mm inner tube, bare metal
     V, F = along(0, 0, x, [(.355, .026), (.358, .0305), (.385, .0305), (.392, .0295), (.80, .0295), (.81, .0285), (.86, .0285), (.865, .022), (.872, .022)], 36); go.add(V, F)   # outer tube, seal holder, cap
     V, F = along(0, 0, x, [(.3555, .0225), (.362, .0255), (.362, .0215)], 32); gc.add(V, F)                          # dust seal lip
+    # top cap: hex nut with a gold-anodised preload adjuster in its centre, as on the real fork
+    V, F = along(0, 0, x, [(.8715, .0205), (.874, .0218), (.888, .0218), (.890, .0195), (.891, .0110), (.896, .0105), (.898, .0080)], 6); go.add(V, F)
+    V, F = along(0, 0, x, [(.8975, .0070), (.905, .0070), (.906, .0045), (.906, .001)], 16); gc.add(V, F)
+    V, F = along(0, 0, x, [(.78, .0300), (.783, .0306), (.792, .0306), (.795, .0300)], 36); gc.add(V, F)               # ring just under the top clamp
     # axle foot: a block round the axle with a pinch slot and two pinch bolts
     foot = [(-.040, .018), (-.032, .027), (.0, .029), (.035, .028), (.075, .0235), (.085, .0225)]
     V, F = along(0, 0, x, foot, 28); gf.add(V, F)
