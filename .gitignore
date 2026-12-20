@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.blend1
+
+# The repository is public: other people's photos and a number plate stay on this computer
+tasks/*/refs/
+
+# Masters above GitHub's 100 MB limit. The 720p copies are in git
+showcase/moonfall/moonfall.mp4
+showcase/skybreak/skybreak.mp4
