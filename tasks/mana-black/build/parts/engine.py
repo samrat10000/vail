@@ -1,10 +1,13 @@
 # ---- engine: Sherpa 450 single, upright cylinder with fins, round covers with bolts, radiator with fan, hoses with clamps
 RX = lambda y, z: (y, z)
 # crankcase core and the right-hand outer cover, traced from photo 04/11
-case = phs([(458, 500), (492, 478), (545, 462), (600, 452), (652, 455), (702, 470), (722, 505), (722, 560), (712, 600), (690, 625), (620, 632), (540, 628), (490, 612), (463, 585), (453, 545)])
+case = phs([(462, 505), (495, 482), (540, 468), (590, 462), (640, 466), (680, 480), (698, 505), (702, 545), (695, 585), (676, 608), (630, 618), (560, 618), (505, 611), (472, 590), (458, 548)])
 V, F = slab(case, -.128, .096); o = mesh('Crankcase', V, F, M['alu'], sharp=35); bevel(o, .016, 3)
-rcov = phs([(492, 492), (545, 470), (604, 463), (655, 468), (697, 486), (712, 520), (712, 566), (700, 604), (664, 622), (566, 624), (510, 610), (488, 572), (484, 528)])
-V, F = slab(rcov, -.126, -.156); o = mesh('Right engine cover', V, F, M['alu'], sharp=35); bevel(o, .010, 3)
+rcov = phs([(522, 505), (540, 489), (572, 480), (610, 483), (640, 495), (661, 514), (670, 545), (666, 575), (652, 596), (616, 607), (572, 607), (536, 597), (519, 570), (514, 537)])
+V, F = slab(rcov, -.126, -.150); o = mesh('Right engine cover', V, F, M['alu'], sharp=35); bevel(o, .012, 4)
+# the cover sits on a lower step of the case: a second, larger outline only a few millimetres proud, as in photo 11
+rstep = phs([(505, 502), (530, 482), (575, 474), (622, 477), (655, 491), (675, 515), (682, 548), (676, 582), (659, 603), (615, 612), (566, 612), (522, 603), (503, 574), (498, 535)])
+V, F = slab(rstep, -.122, -.134); o = mesh('Right case step', V, F, M['alu'], sharp=35); bevel(o, .006, 3)
 lcov = phs([(520, 478), (600, 462), (660, 470), (700, 500), (705, 560), (680, 600), (600, 612), (530, 596)])
 V, F = slab(lcov, .094, .118); o = mesh('Left engine cover', V, F, M['alu'], sharp=35); bevel(o, .008, 3)
 gb = Geo()
@@ -12,16 +15,20 @@ def cover_bolts(poly, x, s, n, inset=.010):
     P = [Vector((0, y, z)) for y, z in poly]; per = sum(((P[(i+1) % len(P)]-P[i]).length for i in range(len(P))))
     pts = resample(P+[P[0]], per/n)[:-1]; c = sum(pts, Vector())/len(pts)
     for p in pts: q = p+(c-p).normalized()*inset; bolt(gb, Vector((x, q.y, q.z)), (s, 0, 0), .0042, .0038)
-cover_bolts(rcov, -.156, -1, 16); cover_bolts(lcov, .118, 1, 12)
+cover_bolts(lcov, .118, 1, 12)
+# right side bolt heads, placed where photo 04 shows them (flanged hex heads, bright zinc)
+for px_, py_b, xx in [(575, 483, -.152), (545, 493, -.152), (528, 520, -.152), (518, 549, -.152), (540, 573, -.152), (578, 596, -.152), (608, 592, -.152), (632, 577, -.152),
+                      (647, 548, -.152), (626, 504, -.152), (648, 519, -.152), (605, 493, -.152), (656, 548, -.136), (673, 531, -.136), (680, 555, -.136), (668, 582, -.136),
+                      (658, 593, -.136), (641, 577, -.152), (615, 484, -.152)]:
+    yb, zb = ph(px_, py_b); bolt(gb, Vector((xx, yb, zb)), (-1, 0, 0), .0052, .0045)
 # clutch cover (big round), water pump cover (small round), on the right
-cy, cz = ph(583, 523)
-V, F = revolve([(.001, -.156), (.088, -.156), (.088, -.166), (.083, -.171), (.070, -.174), (.066, -.180), (.064, -.188), (.058, -.191), (.001, -.192)], 72, (0, cy, cz), (1, 0, 0), False, True); mesh('Clutch cover', V, F, M['alu'], sharp=30)
-for i in range(8): a = 2*pi*i/8+.2; bolt(gb, Vector((-.170, cy+.076*sin(a), cz+.076*cos(a))), (-1, 0, 0), .0042, .0035)
-for i in range(5): a = 2*pi*i/5; bolt(gb, Vector((-.186, cy+.052*sin(a), cz+.052*cos(a))), (-1, 0, 0), .0036, .003)
-py_, pz_ = ph(643, 533)
-V, F = revolve([(.001, -.156), (.047, -.156), (.047, -.172), (.042, -.178), (.001, -.180)], 56, (0, py_, pz_), (1, 0, 0), False, True); mesh('Pump cover', V, F, M['alu'], sharp=30)
-for i in range(4): a = 2*pi*i/4+.6; bolt(gb, Vector((-.176, py_+.037*sin(a), pz_+.037*cos(a))), (-1, 0, 0), .0036, .003)
-oy, oz = ph(563, 456); V, F = revolve([(.001, 0), (.016, 0), (.016, .014), (.012, .018), (.001, .019)], 20, (-.10, oy, oz), (-.25, 0, 1), False, True); mesh('Oil filler cap', V, F, M['satin'], sharp=40)
+cy, cz = ph(573, 528)
+V, F = revolve([(.001, -.150), (.060, -.150), (.060, -.156), (.058, -.160), (.055, -.1625), (.050, -.1655), (.040, -.1675), (.025, -.1685), (.001, -.169)], 96, (0, cy, cz), (1, 0, 0), False, True); mesh('Clutch cover', V, F, M['alu'], sharp=25)
+V, F = revolve([(.0585, -.1575), (.0605, -.1575), (.0605, -.1555), (.0585, -.1555)], 96, (0, cy, cz), (1, 0, 0), True); mesh('Clutch cover lip', V, F, M['satin'], sharp=40)
+py_, pz_ = ph(624, 534)
+V, F = revolve([(.001, -.150), (.037, -.150), (.037, -.158), (.034, -.1615), (.026, -.163), (.001, -.1635)], 64, (0, py_, pz_), (1, 0, 0), False, True); mesh('Pump cover', V, F, M['alu'], sharp=25)
+oy2, oz2 = ph(548, 495); V, F = revolve([(.001, 0), (.011, 0), (.011, .010), (.008, .013), (.001, .014)], 18, (-.148, oy2, oz2), (-1, 0, 0), False, True); mesh('Oil level window', V, F, M['satin'], sharp=40)
+oy, oz = ph(560, 472); V, F = revolve([(.001, 0), (.016, 0), (.016, .014), (.012, .018), (.001, .019)], 20, (-.10, oy, oz), (-.25, 0, 1), False, True); mesh('Oil filler cap', V, F, M['satin'], sharp=40)
 # left: stator cover and the sprocket cover outside the front sprocket
 sy, sz = ph(588, 522)
 V, F = revolve([(.001, .118), (.094, .118), (.094, .136), (.088, .143), (.001, .145)], 72, (0, sy, sz), (1, 0, 0), False, True); mesh('Stator cover', V, F, M['alu'], sharp=30)
@@ -103,8 +110,8 @@ def hose(name, pts, r, mat=M['hose'], clamps=(0, 1)):
         torus(gc, c, d, r+.0012, .0017, 20, 6); bolt(gc, c+d.orthogonal().normalized()*(r+.002), d.orthogonal(), .003, .004, washer=False)
     gc.make(name+' clamps', M['raw'], sharp=40); return o
 hose('Top hose', [rad_pt(-.16, .085, .005)+Vector((-.012, 0, 0)), rad_pt(-.19, .09, .05), cyl_pt(.150, -.10, -.09), cyl_pt(.142, -.08, -.087)], .0135)
-hose('Bottom hose', [rad_pt(-.16, -.09, .005)+Vector((-.012, 0, 0)), rad_pt(-.19, -.12, .06), Vector((-.17, py_-.06, pz_+.03)), Vector((-.17, py_-.035, pz_+.012))], .0135)
-V, F = tube([Vector((-.17, py_-.04, pz_+.015)), Vector((-.17, py_-.015, pz_+.002))], .012, 14); mesh('Pump spigot', V, F, M['alu'])
+hose('Bottom hose', [rad_pt(-.16, -.09, .005)+Vector((-.012, 0, 0)), rad_pt(-.17, -.12, .05), Vector((-.150, *ph(700, 500))), Vector((-.152, *ph(686, 532))), Vector((-.156, *ph(672, 556))), Vector((-.160, *ph(650, 552)))], .0105)
+V, F = tube([Vector((-.160, *ph(652, 551))), Vector((-.158, *ph(638, 545)))], .009, 14); mesh('Pump spigot', V, F, M['alu'])
 for s in (-1, 1):
     V, F = slab(phs([(744, 380), (770, 382), (774, 468), (758, 478), (746, 468)]), s*.172, s*.184); o = mesh('Radiator shroud', V, F, M['satin'], sharp=35); bevel(o, .004, 2)
     V, F = tube([rad_pt(s*.165, .10, -.01), S(.60, s*.04)+BX*.015], .008, 8); mesh('Radiator mount', V, F, M['steel'])

@@ -46,13 +46,13 @@ class N:
         """light dust low down, broken up by noise"""
         z = s.sep(s.n('NewGeometry').outputs['Position'])[2]; f = s.math('MULTIPLY', s.ramp(z, h, .02), s.ramp(s.noise(14, 4, .6), .40, .70)); return s.mix(s.math('MULTIPLY', f, amount), c, col), f
 
-def paint(name, col=(.016, .016, .017), rough=.52, camo=None):
+def paint(name, col=(.014, .014, .015), rough=.60, camo=None):
     k = N(name); pe = k.noise(420, 3, .5); big = k.noise(3, 4, .5)
     c = col
     if camo is not None:                                                              # printed camouflage, sampled in the panel's side projection
         xyz = k.sep(); u = k.math('ADD', k.math('MULTIPLY', xyz[1], camo[1]), k.math('MULTIPLY', k.math('GREATER_THAN', xyz[0], 0), .5)); v = k.math('MULTIPLY', k.math('SUBTRACT', xyz[2], camo[2]), camo[4])
         cv = k.n('CombineXYZ'); k.l(k.math('ADD', u, camo[3]), cv.inputs[0]); k.l(v, cv.inputs[1])
-        im = k.n('TexImage', interpolation='Closest', extension='EXTEND'); im.image = camo[0]; im.image.colorspace_settings.name = 'Non-Color'; k.l(cv.outputs[0], im.inputs[0])
+        im = k.n('TexImage', interpolation='Linear', extension='EXTEND'); im.image = camo[0]; im.image.colorspace_settings.name = 'Non-Color'; k.l(cv.outputs[0], im.inputs[0])
         rgb = k.n('SeparateColor'); k.l(im.outputs['Color'], rgb.inputs[0])
         c = k.mix(rgb.outputs[1], col, (.105, .110, .118)); c = k.mix(rgb.outputs[0], c, (.235, .245, .260))
         k.l(k.math('ADD', rough, k.math('MULTIPLY', rgb.outputs[0], -.08)), k.B['Roughness'])
@@ -60,7 +60,7 @@ def paint(name, col=(.016, .016, .017), rough=.52, camo=None):
         k.l(k.ramp(big, .3, .7, rough-.04, rough+.04), k.B['Roughness'])
     sc = k.noise(60, 2, .5, k.scale_vec(1, 1, 22)); scratch = k.math('MULTIPLY', k.ramp(sc, .70, .74), .25)
     c2 = k.mix(scratch, c, (.05, .05, .052))
-    k.l(c2, k.B['Base Color']); k.set(**{'Coat Weight': .25, 'Coat Roughness': .38, 'Specular IOR Level': .45})
+    k.l(c2, k.B['Base Color']); k.set(**{'Coat Weight': .08, 'Coat Roughness': .50, 'Specular IOR Level': .36})
     k.l(k.bump(pe, .025, .0004), k.B['Normal']); return k.m
 
 def plastic(name, col, rough, grain=0., gscale=900):
@@ -139,7 +139,7 @@ M = dict(
     alu=casting('Cast aluminium black'),
     raw=metal('Machined aluminium', (.62, .62, .63), .26, .4, (1, 1, 40), 0),
     brushed=metal('Brushed steel silencer', (.56, .56, .57), .30, .6, (1, 30, 6)),
-    bolt=metal('Machined bolt', (.72, .72, .73), .20),
+    bolt=metal('Machined bolt', (.50, .50, .51), .32),
     blackbolt=metal('Black bolt', (.035, .035, .036), .34, 0, None, .5),
     screen=glass('Clear screen', (.80, .82, .83), .02, .95),
     lens=glass('Lens', (.96, .96, .97), .01, 1., 1.5),

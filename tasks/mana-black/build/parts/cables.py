@@ -25,7 +25,8 @@ def line(name, pts, r, mat, parent='Bike', hk=None, ends=('Bike', 'Bike'), clips
     for t, nd in clips:
         i = int(t*(len(P)-1)); d = (P[min(i+1, len(P)-1)]-P[max(i-1, 0)]).normalized(); g = Geo(); torus(g, P[i], d, r+.0016, .0018, 16, 6); g.make(name+' clip', M['grain'], nd, sharp=40)
     return o
-def FR(z, x=0., d=.095):
+def FR(z, x=0., d=None):
+    if d is None: d = .095
     """a point in front of the steering axis at height z: the bundle of bar cables runs down here, inside the fork's sweep"""
     t = (z-AF.z+sin(RAKE)*OFF-sin(RAKE)*d)/cos(RAKE); return S(t)-BX*d+Vector((x, 0, 0))
 

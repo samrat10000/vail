@@ -6,20 +6,23 @@ def vnoise(h, w, cy, cx, seed):
     sy, sx = fy*fy*(3-2*fy), fx*fx*(3-2*fx)
     a, b = g[iy][:, ix], g[iy][:, ix+1]; c, d = g[iy+1][:, ix], g[iy+1][:, ix+1]
     top = a+(b-a)*sx[None]; bot = c+(d-c)*sx[None]; return top+(bot-top)*sy[:, None]
-def camo_image(W=2048, H=640, B=6):
-    """ragged cool-grey patches with stepped (pixel) edges and small broken-off islands; dense on the rear upper tank, fading to the front"""
+def camo_image(W=2048, H=640):
+    """ragged cool-grey patches whose edges fray into fine specks and small broken-off islands, as in photo 04;
+    dense on the rear upper tank, fading to the front. Generated from noise, not copied from the photo."""
     out = np.zeros((H, W, 4), 'f4'); out[..., 3] = 1
     for side in (0, 1):
         sl = slice(side*W//2, (side+1)*W//2); w = W//2; seed = 11+side*7
-        f = .55*vnoise(H, w, 5, 9, seed)+.28*vnoise(H, w, 12, 20, seed+1)+.12*vnoise(H, w, 28, 46, seed+2)+.05*vnoise(H, w, 64, 110, seed+3)
-        hb, wb = H//B+1, w//B+1; fq = np.repeat(np.repeat(f[::B, ::B], B, 0), B, 1)[:H, :w]                       # stepped edges, about 5 mm a step
-        rank = fq.argsort(axis=None).argsort().reshape(fq.shape)/fq.size
-        q = np.repeat(np.repeat(vnoise(hb, wb, 40, 70, seed+4), B, 0), B, 1)[:H, :w]
+        f = .50*vnoise(H, w, 11, 13, seed)+.28*vnoise(H, w, 25, 30, seed+1)+.14*vnoise(H, w, 58, 70, seed+2)+.08*vnoise(H, w, 133, 160, seed+3)
+        rank = f.argsort(axis=None).argsort().reshape(f.shape)/f.size
+        fray = .6*vnoise(H, w, 125, 150, seed+6)+.4*vnoise(H, w, 300, 360, seed+7)                   # fine erosion along every edge
+        q = vnoise(H, w, 58, 70, seed+4)
         y = np.linspace(0, .6, w)-.45; z = np.linspace(.60, 1.10, H)[:, None]; px = 596-y*PPM
-        cover = np.clip((780-px)/170, 0, 1)**1.1; frac = .62*cover[None]*np.clip((z-.66)/.08, 0, 1)
-        r = rank+.035*(q-.5); light = r > 1-frac
-        mid = (r > 1-frac-.07) & ~light & (np.repeat(np.repeat(vnoise(hb, wb, 9, 15, seed+5), B, 0), B, 1)[:H, :w] > .42)
-        isl = (r > 1-frac-.16) & (q > .74) & ~light & ~mid & (frac > .02)
+        cover = np.clip((780-px)/170, 0, 1)**1.1; frac = .72*cover[None]*np.clip((z-.66)/.08, 0, 1)
+        r = rank+.030*(q-.5)+.075*(fray-.5); light = r > 1-frac
+        holes = light & (r < 1-frac+.025) & (vnoise(H, w, 420, 500, seed+8) > .70)                    # dark specks just inside the edge
+        light &= ~holes
+        mid = (r > 1-frac-.06) & ~light & (vnoise(H, w, 13, 15, seed+5) > .45) & (fray > .45)
+        isl = (r > 1-frac-.12) & (fray > .74) & (q > .55) & ~light & ~mid & (frac > .02)
         out[:, sl, 0] = light | isl; out[:, sl, 1] = mid
     im = bpy.data.images.new('Mana camouflage', W, H, alpha=False, float_buffer=False); im.pixels.foreach_set(out.ravel()); im.pack(); return im
 CAMO = camo_image()

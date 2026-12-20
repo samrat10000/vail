@@ -1,6 +1,6 @@
 # ---- exhaust on the rider's right: header from the port, pressed shield along the bottom, link pipe with ribbed heat shield, silencer
 port = cyl_pt(.130, -.110, -.03)
-hp = [port, port+Vector((-.005, -.022, -.012)), P3(740, 495, -.045), P3(737, 532, -.052), P3(722, 580, -.055), P3(702, 603, -.056), P3(660, 614, -.057), P3(560, 616, -.060), P3(505, 611, -.074), P3(458, 598, -.110), P3(430, 590, -.140)]
+hp = [port, port+Vector((-.005, -.022, -.012)), P3(728, 495, -.045), P3(723, 532, -.052), P3(713, 574, -.055), P3(697, 600, -.056), P3(660, 613, -.057), P3(560, 616, -.060), P3(505, 611, -.074), P3(458, 598, -.110), P3(430, 590, -.140)]
 HP = smooth_path(hp, 10)
 M['header'] = header_mat('Heated header', tuple(port), tuple(HP[-1]))
 V, F = tube(HP, .0195, 20); mesh('Exhaust header', V, F, M['header'], sharp=0)

@@ -20,6 +20,10 @@ for s in (-1, 1):                                                               
         w = .072*(1-((px-700)/112)**4)**.5+.004; cx = s*(.19+.010*(px-700)/106); cz = (zt+zb)/2
         R2.append([Vector((x, y, z)) for x, z in superring(cx, cz, w, cz-zb, zt-cz, 40, 2.6)])
     V, F = grid(R2, True, False, True); mesh('Tank shroud', V, F, M['paint'], sharp=40)
+    # the black blade-shaped shroud ahead of the tank, inside the rail loop (photo 04: px 745-852, py 288-330)
+    blade = phs([(746, 312), (750, 295), (775, 290), (805, 288), (835, 291), (850, 297), (853, 306), (846, 316), (820, 321), (790, 324), (760, 330), (748, 326)])
+    V, F = slab(blade, s*.256, s*.278); o = mesh('Tank wing', V, F, M['satin'], sharp=35); bevel(o, .007, 3)
+    V, F = slab(phs([(760, 304), (800, 301), (838, 303), (836, 308), (800, 307), (762, 311)]), s*.2785, s*.2805); mesh('Tank wing groove', V, F, M['grain'], sharp=40)
 fc_ = Vector((0, ph(718, 0)[0], ph(0, 238)[1]-.006))
 V, F = revolve([(.001, 0), (.034, 0), (.036, .005), (.033, .010), (.024, .012), (.001, .013)], 48, fc_, (0, -.1, 1), False, True); mesh('Filler cap', V, F, M['alu'], sharp=35)
 g = Geo()

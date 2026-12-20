@@ -27,15 +27,15 @@ for s in (-1, 1):
     hp = smooth_path([Vector((s*.432, -.232, 1.160)), Vector((s*.447, -.300, 1.155)), Vector((s*.432, -.395, 1.150)), Vector((s*.380, -.438, 1.150)), Vector((s*.305, -.432, 1.148)), Vector((s*.255, -.370, 1.140)), Vector((s*.238, -.330, 1.140))], 8)
     P_, T_, N_, B_ = frames(hp, (0, 0, 1)); R2 = []
     for i, p in enumerate(P_):
-        u = i/(len(P_)-1); hh = .050*(1-.45*max(0, u-.75)/.25)*(1-.35*max(0, .12-u)/.12); tt = .012*(1-.5*max(0, u-.8)/.2)
-        R2.append([p+N_[i]*z*hh+B_[i]*(x*tt+.004*(1-z*z)) for x, z in superring(0, 0, 1, 1, 1, 24, 6.0)])
+        u = i/(len(P_)-1); sm = min(1, u/.42)**2*(3-2*min(1, u/.42)); hh = (.016+.032*sm)*(1-.55*max(0, u-.72)/.28); tt = .012*(1-.5*max(0, u-.8)/.2)
+        R2.append([p+Vector((0, 0, .010*sm))+N_[i]*z*hh+B_[i]*(x*tt+.006*(1-z*z)) for x, z in superring(0, 0, 1, 1, 1, 24, 3.2)])   # an arm at the bar end that swells into a rounded shield
     V, F = grid(R2, True, False, True); o = mesh('Hand guard', V, F, M['grain'], 'Steer', sharp=30)
-    V, F = tube([Vector((s*.432, -.232, 1.160)), Vector((s*.432, -.250, 1.160))], .012, 14); mesh('Hand guard mount', V, F, M['alu'], 'Steer')
+    V, F = tube([Vector((s*.432, -.232, 1.160)), Vector((s*.432, -.250, 1.160))], .012, 14); mesh('Hand guard mount', V, F, M['satin'], 'Steer')
     # mirror: stalk with a ball joint, round head, glass
     ms = [Vector((s*.255, -.300, 1.176)), Vector((s*.270, -.285, 1.25)), Vector((s*.300, -.255, 1.33)), Vector((s*.318, -.236, 1.365))]
     V, F = tube(smooth_path(ms, 6), .0058, 10); mesh('Mirror stalk', V, F, M['steel'], 'Steer', sharp=0)
     V, F = revolve([(.001, -.008), (.009, -.004), (.009, .004), (.001, .008)], 14, ms[-1], (0, 0, 1), False, True); mesh('Mirror joint', V, F, M['alu'], 'Steer', sharp=40)
-    mc = Vector((s*.322, -.226, 1.385)); mn = Vector((s*.15, 1, .12)).normalized()
+    mc = Vector((s*.322, -.226, 1.385)); mn = Vector((s*.62, 1, .12)).normalized()      # turned out so the rider sees past the shoulder; from the side the round face shows, as in 04
     V, F = revolve([(.001, -.016), (.030, -.016), (.044, -.010), (.0475, -.002), (.0465, .006), (.044, .008), (.001, .008)], 48, mc, mn, False, True); mesh('Mirror head', V, F, M['satin'], 'Steer', sharp=30)
     V, F = revolve([(.001, .0078), (.0425, .0078), (.0425, .0088), (.001, .0088)], 48, mc, mn, False, True); mesh('Mirror glass', V, F, M['chrome'], 'Steer', sharp=30)
     V, F = tube([ms[-1], mc-mn*.012], .006, 10); mesh('Mirror neck', V, F, M['alu'], 'Steer')
