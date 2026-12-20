@@ -62,6 +62,21 @@ Five biggest differences after the first stage 3 render, fixed:
 4. The studio floor was much brighter than in photo 04; floor and top light are darker now.
 5. The front disc and rear disc shared one material; each now has its own wear ring centred on its axle.
 
+### Stage 4: Sam
+Built in code from `build/sam.py` (materials in `build/sam_materials.py`, parts in `build/sam_parts/`): open boxy jacket with ribbed hem and cuffs and zip teeth, white shirt with a black ROCKSTAR print, bead necklace in a V, block head with printed eyes, high neck mask with folds and a front seam, about 400 flat tapered hair clumps plus fine strands, loose trousers with drape folds, skate shoes with two pale stripes, real closed chain links (waist loop with three charms and a cross, one at the side). The graffiti letters are my own spiky strokes with drips (no font), RO on the left-of-picture sleeve, CK and ST on the jacket fronts, AR on the other sleeve.
+
+```bash
+blender -b --factory-startup --python tasks/mana-black/build/sam.py -- tasks/mana-black/models/Sam.blend
+blender -b --factory-startup --python tasks/mana-black/build/look.py -- tasks/mana-black/models/Sam.blend tasks/mana-black/out 1 48 sam_front sam_back sam_34 sam_face
+```
+
+Five biggest differences after the first Sam render, fixed:
+1. The hair read grey and spiky, like quills. It is now darker and less shiny, built from wide flat clumps that rise, fall and flick out, with back and side layers down to the mask and a fringe that parts just off the middle.
+2. The eyes were small black balls. They are now printed on the face as in 01: large near-black irises, white at the outer corners, a heavy upper lash line that makes them look calm and a little tired, a catchlight.
+3. The mask let the head corners show through and shone grey. It is bigger and squarer now, and matte.
+4. The trousers had even horizontal rings, which looked like a toy. They now fall in vertical folds, with creases stacked only at the knee and the hem.
+5. The graffiti strokes were thin. They are bolder now, with pointed ends and drips.
+
 ## Parts I was unsure of
 - Footpeg position: hidden by the brake pedal and hanger in photo 04. Placed under the front of the seat, 0.44 m up, the usual place for this kind of bike. Check against a real photo in stage 2.
 - Rear shock: only a little of the spring shows in photo 04 behind the frame tubes. Built as a near-upright shock above a link on the swingarm.
@@ -70,3 +85,5 @@ Five biggest differences after the first stage 3 render, fixed:
 - Shock linkage: hidden in every picture. Built as a plain rocker under the swingarm with two dog-bones to the frame.
 - Radiator fan and the inside of the headlight tower: hidden. Plain seven-blade fan in a round shroud; a flat plate behind the lamp.
 - Cable routes at the headstock: hidden behind the screen and headlight. All bar cables run down in one bundle just ahead of the steering axis, inside the fork's sweep, which is how such bikes are usually routed.
+- Sam's back: no picture shows it. The jacket back is plain black with the ribbed hem, no print.
+- Sam's hands: block hands in skin colour under the cuffs, as in 01; the photo hides the fingers, so there are none.

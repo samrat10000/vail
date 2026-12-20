@@ -33,18 +33,30 @@ V = dict(
     tank=((-1.25, .55, 1.55), (0, -.12, .90), 55, 1600, 1200, 110),
     dash=((-.05, .62, 1.62), (0, -.42, 1.10), 45, 1600, 1200, 180),
     exhaust=((-1.5, .95, .50), (-.12, .30, .48), 60, 1600, 1200, 125),
+    # Sam, in character units (1 m = 3 units): the seventh number scales the lights and the sweep
+    sam_front=((0, -15, 3.1), (0, 0, 2.70), 70, 1200, 1800, 0, 3),
+    sam_back=((0, 15, 3.1), (0, 0, 2.70), 70, 1200, 1800, 180, 3),
+    sam_34=((-8.2, -12.6, 3.7), (0, 0, 2.70), 70, 1200, 1800, 33, 3),
+    sam_face=((-1.1, -4.6, 4.85), (0, 0, 4.55), 85, 1600, 1600, 13, 3),
+    # Sam and the bike together (bike scaled by 3 in the scene file)
+    pair_side=((-27, -1.0, 4.2), (0, -.4, 2.6), 70, 2000, 1300, 90, 3),
+    pair_34=((-14, -17, 5.5), (0, -.3, 2.6), 62, 2000, 1400, 40, 3),
+    ride_side=((-27, -.4, 4.2), (0, -.2, 2.9), 70, 2000, 1300, 90, 3),
+    ride_34=((-13, -16, 6.0), (0, -.2, 2.9), 62, 2000, 1400, 40, 3),
+    ride_front=((-3.5, -20, 4.5), (0, 0, 3.0), 70, 1600, 1600, 10, 3),
 )
 for k in WANT:
     for o in LS: bpy.data.objects.remove(o)
-    LS.clear(); a, b, l, rx, ry, turn = V[k]
+    LS.clear(); a, b, l, rx, ry, turn = V[k][:6]; K = V[k][6] if len(V[k]) > 6 else 1; E = K*K
     a, b = Vector(a), Vector(b); f = (b-a).normalized(); side = f.cross(Vector((0, 0, 1))).normalized()
-    fl.rotation_euler = (0, 0, __import__('math').atan2(-f.x, f.y)); fl.hide_render = k == 'top'
-    light(b+Vector((0, 0, 3.0))-f*.4, b, 150, 3.6, (1, .98, .96), 'RECTANGLE', 2.0)        # big soft top light, like the studio in photo 04
-    light(a.lerp(b, .30)+side*1.8+Vector((0, 0, 1.0)), b, 55, 2.4, (.95, .97, 1))          # soft fill from the camera side
-    light(b+f*2.2+side*2.4+Vector((0, 0, 1.2)), b+Vector((0, 0, .45)), 420, .8, (.90, .95, 1), 'RECTANGLE', 4.2)   # edge lights from behind
-    light(b+f*2.2-side*2.4+Vector((0, 0, 1.2)), b+Vector((0, 0, .45)), 420, .8, (.90, .95, 1), 'RECTANGLE', 4.2)
-    light(b+Vector((0, 0, 1.8))+f*.8, b+Vector((0, 0, .9)), 160, 3.0, (1, 1, 1), 'RECTANGLE', .35)               # a strip that draws a line along tank and seat
-    cam.location = a; cd.lens = l; cam.rotation_euler = (b-a).to_track_quat('-Z', 'Y').to_euler(); cd.clip_end = 60
+    fl.rotation_euler = (0, 0, __import__('math').atan2(-f.x, f.y)); fl.hide_render = k == 'top'; fl.scale = (K, K, K); fl.location = (0, 0, 0)
+    bz = Vector((b.x, b.y, 0))+Vector((0, 0, .6*K)) if K > 1 else b
+    light(bz+Vector((0, 0, 3.0*K))-f*.4*K, bz, 150*E, 3.6*K, (1, .98, .96), 'RECTANGLE', 2.0*K)        # big soft top light, like the studio in photo 04
+    light(a.lerp(b, .30)+side*1.8*K+Vector((0, 0, 1.0*K)), b, 55*E, 2.4*K, (.95, .97, 1))          # soft fill from the camera side
+    light(bz+f*2.2*K+side*2.4*K+Vector((0, 0, 1.2*K)), bz+Vector((0, 0, .45*K)), 420*E, .8*K, (.90, .95, 1), 'RECTANGLE', 4.2*K)   # edge lights from behind
+    light(bz+f*2.2*K-side*2.4*K+Vector((0, 0, 1.2*K)), bz+Vector((0, 0, .45*K)), 420*E, .8*K, (.90, .95, 1), 'RECTANGLE', 4.2*K)
+    light(bz+Vector((0, 0, 1.8*K))+f*.8*K, bz+Vector((0, 0, .9*K)), 160*E, 3.0*K, (1, 1, 1), 'RECTANGLE', .35*K)               # a strip that draws a line along tank and seat
+    cam.location = a; cd.lens = l; cam.rotation_euler = (b-a).to_track_quat('-Z', 'Y').to_euler(); cd.clip_end = 60*K
     if k == 'top': cam.rotation_euler = (0, 0, 0); cd.type = 'ORTHO'; cd.ortho_scale = 2.6
     else: cd.type = 'PERSP'
     S.render.resolution_x, S.render.resolution_y = rx, ry; S.render.filepath = os.path.join(OUT, k+'.png'); bpy.ops.render.render(write_still=True); print('DONE', k, flush=True)
