@@ -48,7 +48,7 @@ V, F = tube([L(.22, -FX-.010)+BX*.048, L(.22, -FX)+BX*.018], .0032, 8); mesh('AB
 # clutch cable: left lever, down the front of the head inside the bundle, under the head, back over the radiator to the clutch arm on the right
 CA = P3(603, 462, -.128)
 line('Clutch cable', [Vector((.262, -.336, 1.135)), Vector((.19, -.40, 1.12)), FR(1.07, .035), FR(.95, .030), FR(.86, .020), Vector((.02, -.50, .80)), Vector((-.01, -.40, .79)), Vector((-.08, -.30, .785)), Vector((-.125, -.23, .74)), Vector((-.145, -.12, .66)), CA+Vector((0, -.04, .02)), CA], .0036, M['cable'], 'Bike', ('Steer', .30, .52, False), ('Steer', 'Bike'), ((.78, 'Bike'),))
-V, F = box(CA+Vector((-.004, .012, -.01)), (.012, .035, .018)); o = mesh('Clutch arm', V, F, M['raw'], sharp=35); bevel(o, .003, 1)
+V, F = box(CA+Vector((-.004, .012, -.01)), (.012, .035, .018)); o = mesh('Clutch arm', V, F, M['satin'], sharp=35); bevel(o, .003, 1)
 # throttle cables: two, from the throttle housing to the pulley on the throttle body
 for k, dz in enumerate((-.006, .006)):
     tp = TB+Vector((-.044, .035, .01+dz*1.5))

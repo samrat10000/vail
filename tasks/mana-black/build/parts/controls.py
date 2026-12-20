@@ -54,7 +54,7 @@ V, F = tube([Vector((.282, -.300, 1.150)), Vector((.262, -.336, 1.135))], .007, 
 for s in (-1, 1):
     pc = PEG*Vector((s, 1, 1)); 
     prof = [(-1, .55), (-.9, .75), (.9, .75), (1, .55), (1, -.55), (-1, -.55)]
-    V, F = tube([pc+Vector((-s*.050, 0, 0)), pc+Vector((s*.060, 0, 0))], .021, 6, True, (0, 0, 1), prof); o = mesh('Foot peg', V, F, M['raw'], sharp=35)
+    V, F = tube([pc+Vector((-s*.050, 0, 0)), pc+Vector((s*.060, 0, 0))], .021, 6, True, (0, 0, 1), prof); o = mesh('Foot peg', V, F, M['satin'], sharp=35)
     g = Geo()
     for k in range(5):
         V, F = box(pc+Vector((s*(-.035+.022*k), 0, .019)), (.016, .040, .010)); g.add(V, F)

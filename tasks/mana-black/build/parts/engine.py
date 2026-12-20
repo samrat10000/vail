@@ -57,7 +57,7 @@ cyl_box('Cam cover', .160, H-.004, -.078, .070, .078, M['alu'], .012)
 g = Geo()
 for x in (-.081, .081):                                                               # the two hairpin ribs on each side of the cam cover
     for wc in (-.040, .014):
-        P = [cyl_pt(.062, wc, x*1.06)]+[cyl_pt(H-.026+.012*sin(a), wc+.011-.011*cos(a), x*1.06) for a in np.linspace(0, pi, 9)]+[cyl_pt(.062, wc+.022, x*1.06)]
+        P = [cyl_pt(.062, wc, x*.995)]+[cyl_pt(H-.026+.012*sin(a), wc+.011-.011*cos(a), x*.995) for a in np.linspace(0, pi, 9)]+[cyl_pt(.062, wc+.022, x*.995)]
         V, F = tube(smooth_path(P, 4), .0085, 12); g.add(V, F)
 g.make('Cam cover ribs', M['alu'], sharp=50)
 g = Geo()
