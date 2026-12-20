@@ -38,7 +38,7 @@ def text_geo(body, size, ext=.0004, spacing=1.0):
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); V = [tuple(v.co) for v in me.vertices]; F = [tuple(p.vertices) for p in me.polygons]
     bpy.data.objects.remove(ob); bpy.data.curves.remove(cu); bpy.data.meshes.remove(me); return V, F
 M['print'] = plastic('Print off-white', (.55, .55, .53), .55)
-M['print_grey'] = plastic('Print grey', (.10, .10, .105), .5)
+M['print_grey'] = plastic('Print grey', (.16, .16, .165), .5)
 # HIMALAYAN along the outer face of each fork guard, reading downwards as in photo 10
 for x in (-FX, FX):
     s = np.sign(x); V, F = text_geo('HIMALAYAN', .016, .0004, 1.05); V2 = []
@@ -48,8 +48,10 @@ for x in (-FX, FX):
     mesh('Guard lettering', V2, F, M['print'], 'Fork_Lower', sharp=30)
 # faint HIMALAYAN on the side of the seat near the back, a small 450 on each side-panel inset
 for s in (-1, 1):
-    V, F = text_geo('HIMALAYAN', .012, .0003, 1.1); y0, z0 = ph(275, 309)
-    mesh('Seat lettering', [Vector((s*(.0905+.0003+tz), y0+s*tx, z0+ty)) for tx, ty, tz in V], F, M['print_grey'], sharp=30)
+    V, F = text_geo('HIMALAYAN', .012, .0003, 1.1); y0, z0 = ph(278, 307); so = bpy.data.objects['Seat']; V2 = []
+    for tx, ty, tz in V:                                                              # printed on the seat's curved side: cast in to find it
+        q = Vector((s*.3, y0+s*tx, z0+ty)); hit, loc, nrm, _ = so.ray_cast(q, Vector((-s, 0, 0))); V2.append(Vector((loc.x+s*(.0002+tz), q.y, q.z)) if hit else Vector((s*.0905, q.y, q.z)))
+    mesh('Seat lettering', V2, F, M['print_grey'], sharp=30)
     V, F = text_geo('450', .010, .0002, 1.0); y1, z1 = ph(305, 398)
     mesh('Panel mark', [Vector((s*(.1263+tz), y1+s*tx, z1+ty)) for tx, ty, tz in V], F, M['print'], sharp=30)
 # raised size and TUBELESS lettering on both sidewalls of both tyres

@@ -110,7 +110,7 @@ for i, c in enumerate(cl):
     v = i/(len(cl)-1); hw = .155-.065*v**2.0-.07*max(0, v-.82)/.18; row = []
     for u in np.linspace(-1, 1, 33): row.append(c+Vector((u*hw, .070*u*u*(1-.8*v), -.01*u*u*(1-v))))
     R2.append(row)
-V, F = grid(R2, False, False); o = mesh('Screen', V, F, M['screen'], sharp=0); m = o.modifiers.new('Solid', 'SOLIDIFY'); m.thickness = .004
+V, F = grid(R2, False, False); o = mesh('Screen', V, F, M['screen'], sharp=0, mats=[M['screen'], M['screen_rim']]); m = o.modifiers.new('Solid', 'SOLIDIFY'); m.thickness = .004; m.material_offset_rim = 1
 g, gb = Geo(), Geo()
 for s in (-1, 1):
     pts = []

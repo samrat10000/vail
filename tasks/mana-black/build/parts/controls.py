@@ -7,7 +7,7 @@ for s in (-1, 1):
     a0, a1 = Vector((s*.29, -.27, 1.155)), Vector((s*.425, -.228, 1.163)); d = (a1-a0).normalized(); g0 = a0+d*.010
     prof = [(.0118, -.002)]+[(.0165+.0011*(k % 2), .004+.0045*k) for k in range(25)]+[(.0185, .118), (.0185, .124), (.0118, .126)]
     V, F = revolve([(r, z) for r, z in prof], 28, g0, d, False, True); mesh('Grip', V, F, M['grip'], 'Steer', sharp=40)
-    V, F = revolve([(.006, 0), (.0165, .0), (.018, .004), (.018, .022), (.014, .026), (.006, .026)], 24, g0+d*.124, d, False, True); mesh('Bar end', V, F, M['raw'], 'Steer', sharp=40)
+    V, F = revolve([(.006, 0), (.0165, .0), (.018, .004), (.018, .022), (.014, .026), (.006, .026)], 24, g0+d*.124, d, False, True); mesh('Bar end', V, F, M['satin'], 'Steer', sharp=40)
     # switch block, clamped on the bar inboard of the grip, with buttons
     sb = Vector((s*.262, -.288, 1.150)); V, F = box(sb, (.046, .052, .050)); o = mesh('Switch block', V, F, M['satin'], 'Steer', sharp=35); bevel(o, .010, 3)
     g = Geo()
@@ -24,11 +24,11 @@ for s in (-1, 1):
     V, F = tube(lev, [.0085]+[.0062]*(len(lev)-2)+[.0058], 10, prof=[(1, .55), (.3, 1), (-.3, 1), (-1, .55), (-1, -.55), (-.3, -1), (.3, -1), (1, -.55)]); mesh('Lever', V, F, M['alu'], 'Steer', sharp=40)
     V, F = revolve([(.001, 0), (.0068, 0), (.0068, .006), (.001, .006)], 14, lev[-1], (lev[-1]-lev[-2]).normalized(), False, True); mesh('Lever ball end', V, F, M['alu'], 'Steer', sharp=40)
     # hand guard: a curved shell from the bar end forward and round to the perch
-    hp = smooth_path([Vector((s*.432, -.232, 1.160)), Vector((s*.447, -.300, 1.155)), Vector((s*.432, -.395, 1.150)), Vector((s*.380, -.438, 1.150)), Vector((s*.305, -.432, 1.148)), Vector((s*.255, -.370, 1.140)), Vector((s*.238, -.330, 1.140))], 8)
+    hp = smooth_path([Vector((s*.432, -.232, 1.160)), Vector((s*.447, -.300, 1.155)), Vector((s*.432, -.395, 1.150)), Vector((s*.380, -.438, 1.150)), Vector((s*.305, -.432, 1.148)), Vector((s*.262, -.376, 1.172)), Vector((s*.244, -.338, 1.186))], 8)
     P_, T_, N_, B_ = frames(hp, (0, 0, 1)); R2 = []
     for i, p in enumerate(P_):
-        u = i/(len(P_)-1); sm = min(1, u/.42)**2*(3-2*min(1, u/.42)); hh = (.016+.032*sm)*(1-.55*max(0, u-.72)/.28); tt = .012*(1-.5*max(0, u-.8)/.2)
-        R2.append([p+Vector((0, 0, .010*sm))+N_[i]*z*hh+B_[i]*(x*tt+.006*(1-z*z)) for x, z in superring(0, 0, 1, 1, 1, 24, 3.2)])   # an arm at the bar end that swells into a rounded shield
+        u = i/(len(P_)-1); q = min(1, max(0, (u-.30)/.22)); sm = q*q*(3-2*q); hh = (.0085+.034*sm)*(1-.55*max(0, u-.72)/.28); tt = (.009+.003*sm)*(1-.5*max(0, u-.8)/.2)
+        lo = 1-.75*max(0, u-.55)/.45; R2.append([p+Vector((0, 0, -.004*sm))+N_[i]*z*hh*(1 if z > 0 else lo)+B_[i]*(x*tt+.006*(1-z*z)) for x, z in superring(0, 0, 1, 1, 1, 24, 3.2)])   # an arm at the bar end that swells into a rounded shield
     V, F = grid(R2, True, False, True); o = mesh('Hand guard', V, F, M['grain'], 'Steer', sharp=30)
     V, F = tube([Vector((s*.432, -.232, 1.160)), Vector((s*.432, -.250, 1.160))], .012, 14); mesh('Hand guard mount', V, F, M['satin'], 'Steer')
     # mirror: stalk with a ball joint, round head, glass

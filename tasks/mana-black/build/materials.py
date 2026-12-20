@@ -120,7 +120,7 @@ def glass(name, col, rough, tw=1., ior=1.49):
 def seat_mat(name):
     """grippy seat cover: fine pebbled weave, darker in the seams, a little sheen"""
     k = N(name); v = k.voronoi(700); w = k.noise(260, 3, .55); c = k.mix(k.ramp(w, .3, .7), (.011, .011, .012), (.020, .020, .021))
-    k.l(c, k.B['Base Color']); k.l(k.ramp(w, .3, .7, .80, .90), k.B['Roughness']); k.set(**{'Sheen Weight': .35, 'Sheen Roughness': .4, 'Specular IOR Level': .35})
+    k.l(c, k.B['Base Color']); k.l(k.ramp(w, .3, .7, .80, .90), k.B['Roughness']); k.set(**{'Sheen Weight': .10, 'Sheen Roughness': .5, 'Specular IOR Level': .35})
     k.l(k.bump(k.math('ADD', v, k.math('MULTIPLY', w, .6)), .18, .0004), k.B['Normal']); return k.m
 
 def disc_mat(name, c):
@@ -146,7 +146,9 @@ M = dict(
     brushed=metal('Brushed steel silencer', (.56, .56, .57), .30, .6, (1, 30, 6)),
     bolt=metal('Machined bolt', (.40, .40, .41), .36),
     blackbolt=metal('Black bolt', (.035, .035, .036), .34, 0, None, .5),
-    screen=glass('Smoked screen', (.42, .43, .44), .03, .92),        # light smoke tint, as in 04
+    screen_rim=plastic('Screen edge smoke', (.07, .07, .075), .30),
+    piping=plastic('Seat piping', (.011, .011, .012), .85, .2, 900),
+    screen=glass('Smoked screen', (.36, .37, .38), .07, .92),        # light smoke tint, as in 04
     lens=glass('Lens', (.96, .96, .97), .01, 1., 1.5),
     orange=glass('Orange reflector', (.95, .38, .05), .12, .55, 1.55),
     red=glass('Red lamp', (.70, .02, .015), .10, .7, 1.55),
