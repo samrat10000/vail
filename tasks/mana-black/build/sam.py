@@ -9,8 +9,8 @@ A_ = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 OUT = A_[0] if A_ else 'Sam.blend'; GLB = A_[A_.index('--glb')+1] if '--glb' in A_ else None
 reset(); q = random.Random(5)
 exec(compile(open(os.path.join(HERE, 'sam_materials.py')).read(), 'sam_materials.py', 'exec'))
-node('Root'); node('Torso', (0, 0, 3), 'Root'); node('Head', (0, 0, 4), 'Torso')
-node('Arm_L', (-1.52, 0, 3.92), 'Torso'); node('Arm_R', (1.52, 0, 3.92), 'Torso'); node('Leg_L', (-.5, 0, 2), 'Root'); node('Leg_R', (.5, 0, 2), 'Root')
+node('Root'); node('Torso', (0, 0, 3), 'Root'); node('Head', (0, 0, 1), 'Torso')   # node() takes the location in the parent's frame
+node('Arm_L', (-1.52, 0, .92), 'Torso'); node('Arm_R', (1.52, 0, .92), 'Torso'); node('Leg_L', (-.5, 0, 2), 'Root'); node('Leg_R', (.5, 0, 2), 'Root')
 for part in ('body', 'hair', 'letters', 'chains'):
     exec(compile(open(os.path.join(HERE, 'sam_parts', part+'.py')).read(), part+'.py', 'exec'))
 bpy.context.view_layer.update()

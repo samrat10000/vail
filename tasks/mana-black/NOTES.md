@@ -77,6 +77,12 @@ Five biggest differences after the first Sam render, fixed:
 4. The trousers had even horizontal rings, which looked like a toy. They now fall in vertical folds, with creases stacked only at the knee and the hem.
 5. The graffiti strokes were thin. They are bolder now, with pointed ends and drips.
 
+### Stage 5: together (work in progress, handed to the Sam thread)
+- Fixed in `build/sam.py`: `node()` takes a location in the parent's frame, so Head is (0, 0, 1) under Torso and the arms are (±1.52, 0, .92). Before this the pivots sat 3 units too high (the meshes were right, the joints were not).
+- `build/together.py -- OUT.blend stand|ride` loads both models, scales the bike by 3, poses Sam with `joints.py` and counts touching triangle pairs between Sam and the bike (`check()`, must reach 0).
+- What works: hands rest on the outer part of the grips with 0 touching pairs (Arm pose 31.4, 16.6, 10.4, elbow 42.7, torso lean 10). The block hand is 28 cm wide at bike scale and cannot cover the whole grip without passing through the mirror stalk, so it sits over the outer end.
+- Still open: the thighs press into the seat sides (about 500 pairs). `conform()` lays trouser points on the seat, but faces still cut the seat edge. Feet reach the pegs with the knees turned out about 48 degrees. The waist chains are re-laid across the lap and still touch the tank.
+
 ## Parts I was unsure of
 - Footpeg position: hidden by the brake pedal and hanger in photo 04. Placed under the front of the seat, 0.44 m up, the usual place for this kind of bike. Check against a real photo in stage 2.
 - Rear shock: only a little of the spring shows in photo 04 behind the frame tubes. Built as a near-upright shock above a link on the swingarm.
