@@ -95,3 +95,14 @@ for i in range(120):
 V, F = tube(sps, .0013, 6); mesh('Stand spring', V, F, M['bolt'], sharp=0)
 V, F = tube([sp+Vector((-.012, 0, .002)), Vector((.110, .030, .310)), Vector((.110, .10, .36)), Vector((.12, .19, .33))], .012, 10); mesh('Side stand bracket', V, F, M['steel'])
 V, F = tube([sp+Vector((-.012, 0, 0)), sp+Vector((.028, 0, 0))], .010, 12); mesh('Stand pivot bolt', V, F, M['bolt'], 'Stand')
+# footrest plate on the right: a black cast plate that carries the peg, the brake pedal pivot and the rear master cylinder (photo 04, px 445-522);
+# it hides the frame behind it. Lightening holes, a hole for the peg, bolt heads where the photo shows them.
+gp, gb_ = Geo(), Geo()
+fp = [(455, 470), (492, 465), (515, 478), (522, 515), (517, 556), (506, 598), (490, 614), (471, 609), (462, 578), (449, 548), (444, 505)]
+holes = [circle2(ph(462, 530), .033, 24), circle2(ph(498, 503), .012, 16), circle2(ph(500, 575), .011, 16)]
+V, F = flat(phs(fp), holes, -.168, -.177, lambda u, v, w: Vector((w, u, v))); gp.add(V, F)
+o = gp.make('Footrest plate', M['satin'], sharp=35); bevel(o, .003, 2)
+for px_, py_ in ((480, 478), (508, 486), (513, 530), (500, 547), (470, 596), (493, 604), (452, 512)):
+    y_, z_ = ph(px_, py_); bolt(gb_, Vector((-.177, y_, z_)), (-1, 0, 0), .0050, .0045)
+gb_.make('Footrest plate bolts', M['bolt'], sharp=40)
+V, F = revolve([(.033, -.168), (.037, -.168), (.037, -.180), (.033, -.180)], 28, (0, *ph(462, 530)), (1, 0, 0), True); mesh('Peg boss', V, F, M['satin'], sharp=40)

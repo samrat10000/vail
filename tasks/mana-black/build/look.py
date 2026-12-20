@@ -54,7 +54,7 @@ for k in WANT:
     bz = Vector((b.x, b.y, 0))+Vector((0, 0, .6*K)) if K > 1 else b
     light(bz+Vector((0, 0, 3.0*K))-f*.4*K, bz, 95*E, 3.6*K, (1, .98, .96), 'RECTANGLE', 2.0*K)        # big soft top light, like the studio in photo 04
     light(a.lerp(b, .30)+side*1.8*K+Vector((0, 0, 1.0*K)), b, 55*E, 2.4*K, (.95, .97, 1))          # soft fill from the camera side
-    light(a.lerp(b, .45)-side*1.2*K+Vector((0, 0, .2*K)), b, 75*E, 3.0*K, (1, 1, 1), 'RECTANGLE', 2.0*K)   # broad low front light: lets the black side faces read, as in photo 04
+    light(a.lerp(b, .45)-side*1.2*K+Vector((0, 0, .2*K)), b, 45*E, 3.0*K, (1, 1, 1), 'RECTANGLE', 2.0*K)   # broad low front light: lets the black side faces read, as in photo 04
     light(bz-f*1.0*K+Vector((0, 0, 2.5*K)), bz+f*4.0*K+Vector((0, 0, 1.0*K)), 150*E, 5.0*K, (1, 1, 1), 'RECTANGLE', 3.0*K)   # washes the backdrop to the mid grey of photo 04
     light(bz+f*2.2*K+side*2.4*K+Vector((0, 0, 1.2*K)), bz+Vector((0, 0, .45*K)), 420*E, .8*K, (.90, .95, 1), 'RECTANGLE', 4.2*K)   # edge lights from behind
     light(bz+f*2.2*K-side*2.4*K+Vector((0, 0, 1.2*K)), bz+Vector((0, 0, .45*K)), 420*E, .8*K, (.90, .95, 1), 'RECTANGLE', 4.2*K)
