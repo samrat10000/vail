@@ -8,9 +8,9 @@ A = sys.argv[sys.argv.index('--')+1:]; F, OUT, SC, SA = A[0], A[1], float(A[2]),
 bpy.ops.wm.open_mainfile(filepath=os.path.abspath(F)); S = bpy.context.scene; COL = S.collection; os.makedirs(OUT, exist_ok=True)
 S.render.engine = 'CYCLES'; c = S.cycles; c.device = 'CPU'; c.samples = SA; c.use_denoising = True; c.sample_clamp_indirect = 4; c.max_bounces = 8
 S.render.resolution_percentage = int(100*SC); S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = 0.
-w = bpy.data.worlds.new('Studio'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.012, .012, .013, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 1
+w = bpy.data.worlds.new('Studio'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.006, .006, .0065, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 1
 m = bpy.data.materials.new('Studio sweep'); m.use_nodes = True; nt = m.node_tree; B = nt.nodes['Principled BSDF'].inputs
-B['Base Color'].default_value = (.022, .022, .024, 1); B['Roughness'].default_value = .62
+B['Base Color'].default_value = (.028, .028, .029, 1); B['Roughness'].default_value = .72
 nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900; nz.inputs['Detail'].default_value = 2; bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .08; nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs[0], B['Normal'])
 v = []; prof = [(-9, 0), (3.2, 0)]+[(3.2+2.4*sin(a), 2.4-2.4*cos(a)) for a in [pi/2*i/16 for i in range(1, 17)]]+[(5.6, 8)]
 for y, z in prof: v += [(-12, y, z), (12, y, z)]
@@ -39,11 +39,11 @@ for k in WANT:
     LS.clear(); a, b, l, rx, ry, turn = V[k]
     a, b = Vector(a), Vector(b); f = (b-a).normalized(); side = f.cross(Vector((0, 0, 1))).normalized()
     fl.rotation_euler = (0, 0, __import__('math').atan2(-f.x, f.y)); fl.hide_render = k == 'top'
-    light(b+Vector((0, 0, 3.2))-f*.6, b, 200, 3.2, (1, .98, .96))                          # big soft top light
-    light(a.lerp(b, .35)+side*1.6+Vector((0, 0, 1.2)), b, 70, 2.0, (.95, .97, 1))          # key, front side
-    light(b+f*2.4+side*2.2+Vector((0, 0, 1.0)), b+Vector((0, 0, .3)), 260, 1.0, (.90, .95, 1), 'RECTANGLE', 4.)   # edge lights from behind
-    light(b+f*2.4-side*2.2+Vector((0, 0, 1.0)), b+Vector((0, 0, .3)), 260, 1.0, (.90, .95, 1), 'RECTANGLE', 4.)
-    light(b+Vector((0, 0, 1.4))+f*1.2, b+Vector((0, 0, .9)), 90, 2.5, (1, 1, 1), 'RECTANGLE', .5)               # line along tank and seat
+    light(b+Vector((0, 0, 3.0))-f*.4, b, 150, 3.6, (1, .98, .96), 'RECTANGLE', 2.0)        # big soft top light, like the studio in photo 04
+    light(a.lerp(b, .30)+side*1.8+Vector((0, 0, 1.0)), b, 55, 2.4, (.95, .97, 1))          # soft fill from the camera side
+    light(b+f*2.2+side*2.4+Vector((0, 0, 1.2)), b+Vector((0, 0, .45)), 420, .8, (.90, .95, 1), 'RECTANGLE', 4.2)   # edge lights from behind
+    light(b+f*2.2-side*2.4+Vector((0, 0, 1.2)), b+Vector((0, 0, .45)), 420, .8, (.90, .95, 1), 'RECTANGLE', 4.2)
+    light(b+Vector((0, 0, 1.8))+f*.8, b+Vector((0, 0, .9)), 160, 3.0, (1, 1, 1), 'RECTANGLE', .35)               # a strip that draws a line along tank and seat
     cam.location = a; cd.lens = l; cam.rotation_euler = (b-a).to_track_quat('-Z', 'Y').to_euler(); cd.clip_end = 60
     if k == 'top': cam.rotation_euler = (0, 0, 0); cd.type = 'ORTHO'; cd.ortho_scale = 2.6
     else: cd.type = 'PERSP'

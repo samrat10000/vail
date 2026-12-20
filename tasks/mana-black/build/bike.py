@@ -29,7 +29,7 @@ node('Grip_L', (0, 0, 0), 'Steer'); NODES['Grip_L'].matrix_world = Matrix.Transl
 node('Grip_R', (0, 0, 0), 'Steer'); NODES['Grip_R'].matrix_world = Matrix.Translation(GRIP*Vector((-1, 1, 1)))
 PEG = Vector((.175, .272, .440))
 node('Peg_L', PEG, 'Bike'); node('Peg_R', PEG*Vector((-1, 1, 1)), 'Bike'); bpy.context.view_layer.update()
-for part in ('wheels', 'front', 'frame', 'engine', 'exhaust', 'body', 'controls', 'cables'):
+for part in ('wheels', 'front', 'frame', 'engine', 'exhaust', 'body', 'controls', 'cables', 'surfaces'):
     exec(compile(open(os.path.join(HERE, 'parts', part+'.py')).read(), part+'.py', 'exec'))
 bpy.context.view_layer.update()
 for o in bpy.data.objects:

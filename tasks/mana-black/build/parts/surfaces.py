@@ -1,0 +1,71 @@
+# ---- surfaces: the camouflage (generated here, not copied from the photo), lettering, small prints
+def vnoise(h, w, cy, cx, seed):
+    """smooth value noise on an h x w grid with cy x cx cells"""
+    r = np.random.default_rng(seed); g = r.random((cy+3, cx+3))
+    y = np.linspace(0, cy, h, endpoint=False); x = np.linspace(0, cx, w, endpoint=False); iy, ix = y.astype(int), x.astype(int); fy, fx = y-iy, x-ix
+    sy, sx = fy*fy*(3-2*fy), fx*fx*(3-2*fx)
+    a, b = g[iy][:, ix], g[iy][:, ix+1]; c, d = g[iy+1][:, ix], g[iy+1][:, ix+1]
+    top = a+(b-a)*sx[None]; bot = c+(d-c)*sx[None]; return top+(bot-top)*sy[:, None]
+def camo_image(W=2048, H=640, B=6):
+    """ragged cool-grey patches with stepped (pixel) edges and small broken-off islands; dense on the rear upper tank, fading to the front"""
+    out = np.zeros((H, W, 4), 'f4'); out[..., 3] = 1
+    for side in (0, 1):
+        sl = slice(side*W//2, (side+1)*W//2); w = W//2; seed = 11+side*7
+        f = .55*vnoise(H, w, 5, 9, seed)+.28*vnoise(H, w, 12, 20, seed+1)+.12*vnoise(H, w, 28, 46, seed+2)+.05*vnoise(H, w, 64, 110, seed+3)
+        hb, wb = H//B+1, w//B+1; fq = np.repeat(np.repeat(f[::B, ::B], B, 0), B, 1)[:H, :w]                       # stepped edges, about 5 mm a step
+        rank = fq.argsort(axis=None).argsort().reshape(fq.shape)/fq.size
+        q = np.repeat(np.repeat(vnoise(hb, wb, 40, 70, seed+4), B, 0), B, 1)[:H, :w]
+        y = np.linspace(0, .6, w)-.45; z = np.linspace(.60, 1.10, H)[:, None]; px = 596-y*PPM
+        cover = np.clip((780-px)/170, 0, 1)**1.1; frac = .62*cover[None]*np.clip((z-.66)/.08, 0, 1)
+        r = rank+.035*(q-.5); light = r > 1-frac
+        mid = (r > 1-frac-.07) & ~light & (np.repeat(np.repeat(vnoise(hb, wb, 9, 15, seed+5), B, 0), B, 1)[:H, :w] > .42)
+        isl = (r > 1-frac-.16) & (q > .74) & ~light & ~mid & (frac > .02)
+        out[:, sl, 0] = light | isl; out[:, sl, 1] = mid
+    im = bpy.data.images.new('Mana camouflage', W, H, alpha=False, float_buffer=False); im.pixels.foreach_set(out.ravel()); im.pack(); return im
+CAMO = camo_image()
+su, sv = .5/.6, 1/.5
+M['camo_paint'] = paint('Paint camo', camo=(CAMO, su, .60, .45*su, sv))
+for o in bpy.data.objects:
+    if o.type == 'MESH' and (o.name.startswith('Tank') and 'rail' not in o.name and 'lower' not in o.name or o.name.startswith('Under seat panel')):
+        o.data.materials[0] = M['camo_paint']
+# ---- lettering, as raised geometry
+def text_geo(body, size, ext=.0004, spacing=1.0):
+    cu = bpy.data.curves.new('txt', 'FONT'); cu.body = body; cu.size = size; cu.extrude = ext; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.space_character = spacing
+    ob = bpy.data.objects.new('txt', cu); bpy.context.scene.collection.objects.link(ob); bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); V = [tuple(v.co) for v in me.vertices]; F = [tuple(p.vertices) for p in me.polygons]
+    bpy.data.objects.remove(ob); bpy.data.curves.remove(cu); bpy.data.meshes.remove(me); return V, F
+M['print'] = plastic('Print off-white', (.55, .55, .53), .55)
+M['print_grey'] = plastic('Print grey', (.10, .10, .105), .5)
+# HIMALAYAN along the outer face of each fork guard, reading downwards as in photo 10
+for x in (-FX, FX):
+    s = np.sign(x); V, F = text_geo('HIMALAYAN', .016, .0004, 1.05); V2 = []
+    for tx, ty, tz in V:
+        t = .225-tx; w = 1+.25*(t-.07)/.275; a = pi/2+(ty*s)/(.0345*w); r = .0345*w+.0036+tz
+        V2.append(L(t, x)+((-BX)*cos(a)+Vector((s, 0, 0))*sin(a))*r)
+    mesh('Guard lettering', V2, F, M['print'], 'Fork_Lower', sharp=30)
+# faint HIMALAYAN on the side of the seat near the back, a small 450 on each side-panel inset
+for s in (-1, 1):
+    V, F = text_geo('HIMALAYAN', .012, .0003, 1.1); y0, z0 = ph(275, 309)
+    mesh('Seat lettering', [Vector((s*(.0905+.0003+tz), y0+s*tx, z0+ty)) for tx, ty, tz in V], F, M['print_grey'], sharp=30)
+    V, F = text_geo('450', .010, .0002, 1.0); y1, z1 = ph(305, 398)
+    mesh('Panel mark', [Vector((s*(.1315+tz), y1+s*tx, z1+ty)) for tx, ty, tz in V], F, M['print'], sharp=30)
+# raised size and TUBELESS lettering on both sidewalls of both tyres
+for tag, A, rb, R, txts, par, bw in (('F', AF, .2667, .3475, ('90/90-21', 'TUBELESS'), 'Wheel_F', .029), ('R', AR, .2159, .328, ('140/80-17', 'TUBELESS'), 'Wheel_R', .039)):
+    g = Geo(); rt = rb+.30*(R-rb)
+    def sw(r): t = (r-rb)/(.5*(R-rb)); return bw+((.0405 if tag == 'F' else .0642)-bw)*sin(pi/2*min(1, max(0, t)))**.8
+    for s in (-1, 1):
+        for k, txt in enumerate(txts):
+            V, F = text_geo(txt, .016, .0006, 1.15); a0 = pi*(.25+.9*k)
+            for (tx, ty, tz) in V: pass
+            V2 = []
+            for tx, ty, tz in V:
+                r = rt+ty; a = a0+s*tx/r; V2.append(A+Vector((s*(sw(r)+.0002+tz), r*sin(a), r*cos(a))))
+            g.add(V2, F)
+    o = g.make('Tyre lettering '+tag, M['wall'], par, sharp=30)
+    o.data.vertices.foreach_set('co', np.array([(x, y, max(z, 0.)) for x, y, z in (v.co for v in o.data.vertices)]).ravel())
+# the sidewalls take the polished sidewall rubber; the tread keeps the tread rubber
+for nm in ('Tyre_F', 'Tyre_R'):
+    o = bpy.data.objects[nm]; me = o.data; me.materials.append(M['wall']); A = AF if nm == 'Tyre_F' else AR; Rr = .3475 if nm == 'Tyre_F' else .328
+    c = np.zeros(len(me.polygons)*3); me.polygons.foreach_get('center', c); c = c.reshape(-1, 3); M_ = np.array(o.matrix_world)
+    rr = np.hypot(c[:, 1]-0, c[:, 2]-0)                                                    # object coordinates = world at rest
+    w = np.hypot(c[:, 1]-A.y, c[:, 2]-A.z); idx = (w < Rr-.028).astype(int); me.polygons.foreach_set('material_index', idx)

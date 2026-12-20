@@ -51,6 +51,17 @@ Five biggest differences after the first stage 2 render, fixed:
 4. The rear side panel, tail and number plate did not match photo 04: the panel outline is now traced from the enlarged rear view (09), with the grey inset in a framed recess, the plate hangs from a short holder, the indicators point back from the tail.
 5. The cylinder fins were few and thick, like an air-cooled engine. Now nine thin fins and two vertical bosses as in photo 11; the clutch housing is smaller.
 
+### Stage 3: surfaces
+Checker: PASS (333 parts, 545k triangles, 32 materials). Every material is a node tree with its own reason to be rough: orange peel and a light coat on the paint, moulded grain on the guards, a pebbled weave on the seat, a sand-cast skin on the engine with paint thin on sharp edges, brushing on the silencer and the machined parts, concentric marks on the discs, heat colour along the header from straw and gold at the port through bronze to brown. Dust settles only low down (tyres, engine bottom, lower plastics).
+The camouflage is generated in `parts/surfaces.py` (noise fields, stepped edges, small broken-off islands), dense on the rear upper tank and fading out toward the front, and also on the small panel under the seat. It is packed into the .blend. Lettering is raised geometry: HIMALAYAN on both fork guards and on the seat, a small 450 on the side-panel insets, size and TUBELESS on both sidewalls of both tyres.
+
+Five biggest differences after the first stage 3 render, fixed:
+1. The camouflage covered nearly the whole tank. Coverage is now set by position (about 60 % at the rear top, none at the front).
+2. Its patches were smooth blobs. They now have stepped edges and small islands, as in photo 04.
+3. HIMALAYAN on the fork guard read mirrored.
+4. The studio floor was much brighter than in photo 04; floor and top light are darker now.
+5. The front disc and rear disc shared one material; each now has its own wear ring centred on its axle.
+
 ## Parts I was unsure of
 - Footpeg position: hidden by the brake pedal and hanger in photo 04. Placed under the front of the seat, 0.44 m up, the usual place for this kind of bike. Check against a real photo in stage 2.
 - Rear shock: only a little of the spring shows in photo 04 behind the frame tubes. Built as a near-upright shock above a link on the swingarm.

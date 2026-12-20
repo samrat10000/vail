@@ -72,7 +72,7 @@ def wheel(tag, A, rb, hw, w, rf, n, parent, disc_x, d_ro, d_ri, d_rows, carrier,
         for i in range(m_): a = 2*pi*(i+off)/m_; holes.append(circle2((r0*cos(a), r0*sin(a)), .0031, 10))
     fr = disc_frame(A+Vector((disc_x, 0, 0)), (1, 0, 0))
     outer = circle2((0, 0), d_ro, 180); inner = circle2((0, 0), d_ri, 120)
-    V, F = flat(outer, holes+[inner], -.0025, .0025, fr); mesh('Disc_'+tag, V, F, M['disc'], parent, sharp=60)
+    V, F = flat(outer, holes+[inner], -.0025, .0025, fr); mesh('Disc_'+tag, V, F, M['disc'] if tag == 'F' else M['disc_r'], parent, sharp=60)
     g = Geo()
     if carrier:                                                                                        # black carrier, six windows, rivets/buttons
         cr = d_ri+.006; win = [circle2(((cr*.62)*cos(2*pi*i/6+pi/6), (cr*.62)*sin(2*pi*i/6+pi/6)), cr*.18, 18) for i in range(6)]
@@ -83,7 +83,7 @@ def wheel(tag, A, rb, hw, w, rf, n, parent, disc_x, d_ro, d_ri, d_rows, carrier,
             V, F = revolve([(.001, -.0045), (.0045, -.0045), (.0045, .0045), (.001, .0045)], 12, c, (1, 0, 0), False, True); gr.add(V, F)
         gr.make('Disc rivets_'+tag, M['raw'], parent, sharp=60)
     else:
-        V, F = flat(circle2((0, 0), d_ri+.002, 96), [circle2(((d_ri*.66)*cos(2*pi*i/5), (d_ri*.66)*sin(2*pi*i/5)), d_ri*.17, 16) for i in range(5)]+[circle2((0, 0), .036, 40)], -.0025, .0025, fr); mesh('Disc centre_'+tag, V, F, M['disc'], parent, sharp=60)
+        V, F = flat(circle2((0, 0), d_ri+.002, 96), [circle2(((d_ri*.66)*cos(2*pi*i/5), (d_ri*.66)*sin(2*pi*i/5)), d_ri*.17, 16) for i in range(5)]+[circle2((0, 0), .036, 40)], -.0025, .0025, fr); mesh('Disc centre_'+tag, V, F, M['disc_r'], parent, sharp=60)
     gb2 = Geo()
     nbolt = 6 if carrier else 5
     for i in range(nbolt):
