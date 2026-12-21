@@ -112,10 +112,10 @@ def header_mat(name, start, end):
     t = k.math('DIVIDE', d.outputs['Value'], (Vector(end)-Vector(start)).length); n1 = k.noise(18, 4, .6)
     tt = k.math('ADD', t, k.math('MULTIPLY', k.math('SUBTRACT', n1, .5), .18))
     cr = k.n('ValToRGB'); k.l(tt, cr.inputs[0]); e = cr.color_ramp.elements
-    e[0].position, e[0].color = 0., (.62, .52, .32, 1); e[1].position, e[1].color = 1., (.20, .14, .10, 1)
-    for p, c in ((.12, (.66, .48, .22, 1)), (.28, (.48, .30, .16, 1)), (.45, (.34, .22, .20, 1)), (.62, (.30, .22, .16, 1))): x = e.new(p); x.color = c
+    e[0].position, e[0].color = 0., (.40, .36, .28, 1); e[1].position, e[1].color = 1., (.17, .14, .12, 1)              # dull, as in photo 04: grey-tan, a little straw near the port
+    for p, c in ((.12, (.44, .37, .24, 1)), (.28, (.34, .27, .19, 1)), (.45, (.27, .21, .18, 1)), (.62, (.23, .19, .16, 1))): x = e.new(p); x.color = c
     k.l(cr.outputs[0], k.B['Base Color']); k.set(Metallic=1.)
-    k.l(k.ramp(n1, .3, .7, .28, .42), k.B['Roughness']); k.l(k.bump(k.noise(500, 3, .6), .05, .0002), k.B['Normal']); return k.m
+    k.l(k.ramp(n1, .3, .7, .44, .60), k.B['Roughness']); k.l(k.bump(k.noise(500, 3, .6), .05, .0002), k.B['Normal']); return k.m
 
 def glass(name, col, rough, tw=1., ior=1.49):
     k = N(name); k.set(**{'Base Color': (*col, 1), 'Roughness': rough, 'Transmission Weight': tw, 'IOR': ior})
