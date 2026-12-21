@@ -86,8 +86,8 @@ if MODE == 'ride':
             if loc is not None and sx*p.x < sx*loc.x+.06: v.co = Mi @ Vector((loc.x+sx*.06, p.y, p.z)); pushed += 1
         o.data.update()
     print('cloth points pressed against the bike', pushed)
-    pv, pf, _ = tris([O[n] for n in ('Seat piping', 'Seat piping.001') if n in O], dg); PB = BVHTree.FromPolygons(pv, pf, epsilon=0.0)
-    for it in range(3):                                                                   # the round piping on the seat edge: cloth bends round it
+    pv, pf, _ = tris([O[n] for n in ('Seat piping', 'Seat piping.001', 'Seat stitching') if n in O], dg); PB = BVHTree.FromPolygons(pv, pf, epsilon=0.0)
+    for it in range(3):                                                                   # the round piping on the seat edge and the stitching on top: cloth bends round them
         for o in soft:
             M = o.matrix_world; Mi = M.inverted()
             for v in o.data.vertices:
