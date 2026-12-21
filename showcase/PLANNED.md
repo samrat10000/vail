@@ -1,16 +1,17 @@
 # Veil reels: the queue
 
-Updated 2026-12-21. Nothing under "Planned" starts until Sam says go.
+Updated 2026-12-22. Nothing under "Planned" starts until Sam says go.
 
 ## Finished
 
 - **MOONFALL**, 24 s: `moonfall/moonfall.mp4`
 - **SKYBREAK**, 30 s: `skybreak/`
 - **THE LAST BOW**, 18.8 s: Veil against the vampire in a moonlit temple hall: `lastbow/lastbow.mp4`
+- **THE APPRENTICE**, 27 s: Veil trains Sam's avatar on a mountain cliff top. Sam dents a far peak, Veil's dropped iron band cracks the ground, Veil punches a hole through the mountain, then flies and offers his hand: `apprentice/`
 
-## Rendering now
+## In progress
 
-- **THE APPRENTICE**, 27 s: Veil trains Sam's avatar on a mountain cliff top. Sam punches a dent in a far peak, Veil's dropped iron band cracks the ground, Veil punches a hole through the mountain, then flies and offers his hand. Files in `apprentice/`.
+- **MIRROR LAKE**, 29.4 s: Kitsune fights his own reflection on a frozen lake. Work is on the branch `reels/mirror-lake`; the brief is `tasks/mirror-lake/TASK.md` there.
 
 ## Planned, in this order
 

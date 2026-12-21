@@ -13,7 +13,7 @@ The finished reels so far, in `showcase/`:
 | MOONFALL | 24 s | Night cliff, Veil pulls the moon down with chains of cloud | `showcase/moonfall/moonfall-720p.mp4` |
 | SKYBREAK | 30 s | Veil flies, splits the clouds, a light tunnel, catches an asteroid | `showcase/skybreak/skybreak-720p.mp4` |
 | THE LAST BOW | 18.8 s | Bare-hand fight with a vampire in a moonlit temple hall | `showcase/lastbow/lastbow.mp4` |
-| THE APPRENTICE | 27 s | Veil trains Sam's own avatar on a mountain cliff (rendering) | `showcase/apprentice/` |
+| THE APPRENTICE | 27 s | Veil trains Sam's own avatar on a mountain cliff | `showcase/apprentice/apprentice-720p.mp4` |
 
 The queue of planned reels is in `showcase/PLANNED.md`.
 
