@@ -4,6 +4,18 @@ from pathlib import Path as P_; ROOT_ = P_(__file__).resolve().parent
 __file__ = str(ROOT_/'fight.py'); exec(compile((ROOT_/'fight.py').read_text(encoding='utf8').split("S.world.node_tree.nodes['Background']")[0], 'fight.py', 'exec'))
 import importlib.util; sp_ = importlib.util.spec_from_file_location('bowfilm', ROOT_/'film.py'); fm = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(fm)
 S.world.node_tree.nodes['Background'].inputs[1].default_value = .55; bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
+for k_, e_ in (('star', 5), ('spark', 16), ('flame', 9), ('core_', 16)):                             # brighter than this and their edges turn jagged
+    for nd in M.get(k_, M['star']).node_tree.nodes if k_ in M else []:
+        if nd.type == 'EMISSION': nd.inputs[1].default_value = e_
+MOTE = simple('Mote', (.75, .72, .66), .9); M['mote'] = MOTE
+def motes(seed):
+    """fine dust drifting in the hall: gives the air depth and the lens something near to blur"""
+    q = random.Random(seed); out = []
+    for g in range(6):
+        v, f = [], []
+        for i in range(150): c, r = Vector((q.uniform(-7, 7), q.uniform(-20, 22), q.uniform(.4, 11))), q.uniform(.004, .011); b = len(v); v += [c+Vector(d)*r for d in ((1, 0, -.6), (-.5, .87, -.6), (-.5, -.87, -.6), (0, 0, 1))]; f += [(b, b+1, b+2), (b, b+1, b+3), (b+1, b+2, b+3), (b+2, b, b+3)]
+        o = obj('Motes', newmesh('Motes', [tuple(p) for p in v], f), 'mote', None, 6); o.visible_shadow = False; out.append((o, Vector((q.uniform(-.12, .12), q.uniform(-.10, .16), q.uniform(-.06, .03)))))
+    return out
 def aimed(o, loc, at_): o.location = loc; o.rotation_euler = (Vector(at_)-Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 def keyed(o, f):
     for p in ('location', 'rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler'): o.keyframe_insert(p, frame=f)
@@ -49,6 +61,7 @@ for w in WANT:
         co.location = cp; co.rotation_quaternion = ((Vector(ct)-Vector(cp)).to_track_quat('-Z', 'Y').to_matrix() @ Matrix.Rotation(radians(roll), 3, 'Z')).to_quaternion()
         for o, p, r in chips: k = (1-2.718**(-3.2*(t+.02)))*1.5+2.2*t; s_ = Vector((p.x*.8, WY-.2, WZ+(p.z-WZ)*.8)); o.location = s_+(p-s_)*k+Vector((0, 0, -1.6*t*t)); o.rotation_euler = [a*(1+.9*t) for a in r]
         return cv, ce, Vector(cp), Vector(ct), fov
+    MO = motes(n)
     for f in range(lo-1, hi+1):
         live(f/FW)
         for o in mv: keyed(o, f)
@@ -56,8 +69,8 @@ for w in WANT:
     for f in range(lo, hi, step):
         S.frame_set(f); t = f/FW; wear(skin_, acting.key(acting.at(n, t))); cv, ce, cp, ct, fov = live(t); A_.flutter(cv); B_.flutter(ce); L = fm.light(n, t); d, m_ = L['lit'], L['moon']; cd.angle_y = radians(fov); cd.dof.focus_distance = (ct-cp).length; cd.dof.aperture_fstop = sh.get('fstop', 1.6)*.6
         hv, he = (Vector((*c['P']['pos'], 4.2+c['P']['up'])) for c in (cv, ce)); eyes.data.energy = L['eye']
-        for o, h in zip(rim, (hv, he)): aimed(o, h+Vector((0, -5.5, 4.5)), h); o.data.energy = 420*min(1.2, m_+.12)
-        aim = (hv+he)/2 if sh.get('lift') else ct; to = (cp-aim).normalized(); side = to.cross(Vector((0, 0, 1))).normalized(); aimed(fill, aim+to*6+side*4.5+Vector((0, 0, 2.5)), aim); fill.data.energy = 130*d+30; aimed(fill2, aim+to*5-side*5+Vector((0, 0, 1)), aim); fill2.data.energy = (60+60*(1-d))*sh.get('lift', 1)
+        for o, h in zip(rim, (hv, he)): aimed(o, h+Vector((0, -5.5, 4.5)), h); o.data.energy = 560*min(1.2, m_+.12)
+        aim = (hv+he)/2 if sh.get('lift') else ct; to = (cp-aim).normalized(); side = to.cross(Vector((0, 0, 1))).normalized(); aimed(fill, aim+to*6+side*4.5+Vector((0, 0, 2.5)), aim); fill.data.energy = 165*d+60; aimed(fill2, aim+to*5-side*5+Vector((0, 0, 1)), aim); fill2.data.energy = (80+70*(1-d))*sh.get('lift', 1)
         for o in bpy.data.objects:
             if o.type == 'LIGHT' and o.name.startswith('Moon'): o.data.energy = LM[o.name]*m_/sh['moon']
         g = min(1.4, L['gust'])
@@ -73,6 +86,7 @@ for w in WANT:
         for t0, c, a, L_, R_ in SP:
             u = t-t0; on = 0 <= u < .6; L_.data.energy = 130*a*2.718**(-max(0, u)*11) if on else 0
             for o, d_, v_, life in R_: o.hide_render = not (on and u < life); u_ = u+.02; o.location = c+d_*v_*.16*(1-2.718**(-u_*6))+Vector((0, 0, -3.2*u_*u_)); vel = d_*v_*.96*2.718**(-u_*6)+Vector((0, 0, -6.4*u_)); o.rotation_euler = vel.to_track_quat('Z', 'Y').to_euler(); z_ = max(.08, min(1.6, vel.length*.25))*(1-u/life if on and u < life else 0)+.01; o.scale = (1, 1, z_)
+        for o, v_ in MO: o.location = v_*(t+n)+Vector((0, .25*g*t, 0))
         for o, p in rub: o.location = (p.x, p.y, max(p.z, p.z+7*(1-(t/.55)**2)) if t < .55 else p.z)
         bpy.context.view_layer.update(); tag = f'{n:02}_{f:03}'; Path(OUT, tag+'.json').write_text(json.dumps(dict(star=list(A_.J['Torso'].matrix_world @ Vector((0, -.92, .237))), cam=[list(r) for r in co.matrix_world], fov=float(fov))))
         S.render.filepath = f'{OUT}/{tag}.exr'; bpy.ops.render.render(write_still=True); print('DONE', tag, flush=True)

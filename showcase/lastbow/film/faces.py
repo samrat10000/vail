@@ -26,7 +26,7 @@ ACT = {
  2: [(0, 'cocky')],
  3: [(0, 'cocky'), (.16, 'cocky'), (.30, 'grin'), (.48, 'grin'), (.62, 'shout'), (.86, 'shout'), (.98, 'anger'), (1.12, 'anger'), (1.20, 'shout'), (1.36, 'shout'), (1.50, 'grin'), (1.66, 'grin'), (1.78, 'anger'), (1.94, 'anger'), (2.06, 'shock'), (2.36, 'shock'), (2.44, 'pain'), (3.00, 'pain'), (3.22, 'anger'), (3.46, 'anger'), (3.56, 'shout'), (3.92, 'shout'), (4.04, 'shock'), (4.62, 'shock'), (4.80, 'pain'), (5.00, 'pain'), (5.22, 'anger'), (5.52, 'anger'), (5.66, 'shock'), (5.74, 'shock'), (5.82, 'pain'), (6.30, 'pain'), (6.62, 'anger')],
  4: [(0, 'grin'), (.34, 'grin'), (.44, 'anger'), (.74, 'anger'), (.96, 'grin'), (1.26, 'grin'), (1.46, 'shock'), (1.62, 'shock'), (1.80, 'shout'), (1.98, 'shout'), (2.14, 'cocky')],
- 5: [(0, 'grin'), (.20, 'grin'), (.36, 'shock'), (1.20, 'shock'), (1.60, 'fear')], 6: [(0, 'fear')],
+ 5: [(0, 'grin'), (.20, 'grin'), (.36, 'shock'), (.90, 'shock'), (1.30, 'fear')], 6: [(0, 'fear')],
  7: [(0, 'calm'), (.70, 'calm'), (1.0, 'respect')]}
 def at(n, t, fps=24):
     K = ACT[n]; a = b = K[0]

@@ -23,11 +23,19 @@ class Fighter:
         for n, k, g in (('Arm_R', 'L', 1), ('Arm_L', 'R', -1), ('Leg_R', 'LL', 1), ('Leg_L', 'LR', -1)): a = P[k]; turn(n, -a[0], -g*a[1], -g*a[2])
         if not s.K: return
         low = 9; FL = {}; off = lambda P, k: min(1, max(0, (abs(P[k][0])-55)/15))*min(1, max(0, (P['up'] or 0)/.35))                     # a kicking foot in the air points, a standing one lies flat
-        for n, i, k in (('Leg_R', 0, 'LL'), ('Leg_L', 1, 'LR')): FL[n] = (P['kn'][i], max(-38, min(38, P[k][0]-P['kn'][i]-P['lean'])) *(1-off(P, k))-25*off(P, k)); s.K[n].bend(*FL[n])
+        for n, i, k in (('Leg_R', 0, 'LL'), ('Leg_L', 1, 'LR')): FL[n] = (P['kn'][i], max(-56, min(56, P[k][0]-P['kn'][i]-P['lean'])) *(1-off(P, k))-25*off(P, k)); s.K[n].bend(*FL[n])
         for n, i in (('Arm_R', 0), ('Arm_L', 1)): s.K[n].bend(P['el'][i])
         bpy.context.view_layer.update()
         for n in FL: W = np.array(J[n].matrix_world); q = s.K[n].tip(*FL[n]); low = min(low, (q@W[:3, :3].T+W[:3, 3])[:, 2].min())
         s.rig.location.z = -low+(P['up'] or 0)
+        if (P['up'] or 0) < .05:                                                   # the foot that hangs above the floor straightens its knee until it stands
+            for n, k in (('Leg_R', 'LL'), ('Leg_L', 'LR')):
+                W = np.array(J[n].matrix_world); kn, an = FL[n]; h = lambda a: float((s.K[n].tip(a, max(-56, min(56, P[k][0]-a-P['lean'])))@W[:3, :3].T+W[:3, 3])[:, 2].min()-low); g0 = h(kn); w_ = 1-min(1, max(0, (g0-.45)/.35))
+                if g0 < .012 or w_ <= 0 or kn < 4: continue
+                A0 = np.linspace(kn, max(0, kn-75), 26); H_ = [h(a) for a in A0]; i = next((i for i, v_ in enumerate(H_) if v_ < .006), None)
+                if i is None: i = int(np.argmin(H_)); a = A0[i]
+                else: a = A0[i-1]+(A0[i]-A0[i-1])*(H_[i-1]-.004)/max(1e-6, H_[i-1]-H_[i])
+                a = kn+(a-kn)*w_; s.K[n].bend(a, max(-56, min(56, P[k][0]-a-P['lean'])))
     def flutter(s, cfg):
         """loose ends hang in world space and trail behind the move"""
         bpy.context.view_layer.update(); W, T = cfg['P']['wind'], cfg['T']*5

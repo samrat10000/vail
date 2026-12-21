@@ -9,7 +9,7 @@ from scipy.ndimage import map_coordinates
 def grade(tag, sh, seed):
     rgba, dep, idx = load(tag); img = np.nan_to_num(rgba[..., :3]).clip(0, 400); H, W = dep.shape; J = json.loads((EX/f'{tag}.json').read_text()); C = np.array(J['cam']); ty = tan(radians(J['fov'])/2); tx = ty*W/H
     def px(p): v = C[:3, :3].T@(np.array(p)-C[:3, 3]); return (v[0]/-v[2]/tx*.5+.5)*W, (.5-v[1]/-v[2]/ty*.5)*H, -v[2]
-    yy, xx = np.mgrid[0:H, 0:W].astype('f4'); m, lit = sh['moon'], sh['lit']; hz = (1-np.exp(-np.maximum(0, np.minimum(dep, 70.)-7)*.0105))[..., None]; img = img*(1-hz*.75)+(np.array([.030, .050, .085], 'f4')*m+np.array([.060, .028, .011], 'f4')*lit)*hz
+    yy, xx = np.mgrid[0:H, 0:W].astype('f4'); m, lit = sh['moon'], sh['lit']; hz = (1-np.exp(-np.maximum(0, np.minimum(dep, 70.)-15)*.0105))[..., None]; img = img*(1-hz*.75)+(np.array([.030, .050, .085], 'f4')*m+np.array([.060, .028, .011], 'f4')*lit)*hz
     wx, wy, wz = px((0, -27, 9.2))
     if wz > 0:                                                                   # moonlight hanging in the air of the hall, broken up by the window bars
         s_ = np.where(dep > 60, img.max(-1), 0).clip(0, 3); acc = np.zeros((H, W), 'f4')
@@ -19,7 +19,7 @@ def grade(tag, sh, seed):
         cx, cy, z = px(at_); u = H*.5/(z*ty); dx, dy = xx-cx, yy-cy; r = np.hypot(dx, dy)+1e-3
         for R, A in ((.50, .6), (.95, .8), (1.5, .3)):
             R, A = R*big, A*amp; wd = u*.16; e = (r-R*u)/wd; e = e*np.exp(-e*e)*W*.035*A; img = np.stack([map_coordinates(img[..., i], [yy+dy/r*e*(1+.1*(i-1)), xx+dx/r*e*(1+.1*(i-1))], order=1, mode='nearest') for i in range(3)], -1)*(1+.16*A*np.exp(-((r-R*u)/(wd*.6))**2))[..., None]
-    return develop(img, seed, sh['ev'])
+    x = develop(img, seed, sh['ev']).astype('f4')/255; x = x*(1-.22*(1-x)**3*lit-.05*(1-x)**3); return (np.clip(x, 0, 1)*255+.5).astype('u1')
 if args[2] == 'film':                                                             # python develop.py EXRDIR OUTDIR film TAG...
     sp = importlib.util.spec_from_file_location('bowfilm', ME/'film.py'); fm = importlib.util.module_from_spec(sp); sp.loader.exec_module(fm)
     for tag in args[3:]:

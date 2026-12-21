@@ -1,4 +1,5 @@
 # The temple hall: boards, lacquer columns, lattice walls, candles, lanterns and the round moon window. Run by fight.py with exec.
+# Keep roughness above .28: below .274 the denoiser follows the reflection and leaves flickering grain
 def wood(name, c, c2, rough, axis=2, gloss=.0):
     k = N(name); B = k.b.inputs; k.co = k.n('TexCoord').outputs['Object']; inf = k.n('ObjectInfo').outputs['Random']; off = k.n('CombineXYZ'); k.l(k.math('MULTIPLY', inf, 37.), off.inputs[0]); k.l(k.math('MULTIPLY', inf, 91.), off.inputs[2])
     ad = k.n('VectorMath', operation='ADD'); k.l(k.co, ad.inputs[0]); k.l(off.outputs[0], ad.inputs[1]); mp = k.n('Mapping'); sc = [7., 7., 7.]; sc[axis] = .45; mp.inputs['Scale'].default_value = sc; k.l(ad.outputs[0], mp.inputs[0])
@@ -18,7 +19,7 @@ def moonsky():
     k.l(m('ADD', m('MULTIPLY', m('ARCTAN2', x, y), 1/(2*pi)), .52), cv.inputs[0]); k.l(m('ADD', m('MULTIPLY', m('ARCSINE', m('MINIMUM', m('MAXIMUM', z, -1), 1)), 1/pi), .5), cv.inputs[1])
     im = k.n('TexImage'); im.image = img; k.l(cv.outputs[0], im.inputs[0]); disc = k.ramp(r, 1.004, .992); halo = m('POWER', m('MAXIMUM', m('SUBTRACT', 1, m('MULTIPLY', r, .28)), 0), 5); cl = k.ramp(k.noise(.5, 8, rough=.62), .42, .75)
     sky = k.mix(halo, (.004, .010, .026), (.10, .18, .34)); sky = k.mix(m('MULTIPLY', cl, halo), sky, (.16, .24, .38)); k.b.inputs['Base Color'].default_value = (0, 0, 0, 1); k.l(k.mix(disc, sky, im.outputs[0]), k.b.inputs['Emission Color']); k.b.inputs['Emission Strength'].default_value = 2.2; k.b.inputs['Specular IOR Level'].default_value = 0; return k.m
-M.update(plank=wood('Plank', (.030, .014, .007), (.135, .066, .030), .25, 1, .22), lacquer=wood('Lacquer', (.055, .007, .004), (.17, .022, .011), .26, 2, .5), beam=wood('Beam', (.016, .009, .006), (.060, .033, .018), .55, 0), bar=wood('Bar', (.014, .008, .005), (.050, .026, .014), .5, 2), stone=simple('Stone', (.17, .17, .18), .8), iron2=simple('Old iron', (.06, .058, .06), .5, 1), wax=simple('Wax', (.72, .56, .36), .5, 0, .6), brass=simple('Brass', (.52, .30, .09), .32, 1),
+M.update(plank=wood('Plank', (.030, .014, .007), (.135, .066, .030), .295, 1, .22), lacquer=wood('Lacquer', (.055, .007, .004), (.17, .022, .011), .295, 2, .5), beam=wood('Beam', (.016, .009, .006), (.060, .033, .018), .55, 0), bar=wood('Bar', (.014, .008, .005), (.050, .026, .014), .5, 2), stone=simple('Stone', (.17, .17, .18), .8), iron2=simple('Old iron', (.06, .058, .06), .5, 1), wax=simple('Wax', (.72, .56, .36), .5, 0, .6), brass=simple('Brass', (.52, .30, .09), .32, 1),
          paper=paper(), plaster=simple('Plaster', (.085, .078, .072), .95), moonsky=moonsky(), flame=glow('Flame', (1, .46, .10), 34), core_=glow('Flame core', (1, .78, .42), 90), spark=glow('Spark', (1, .50, .14), 160), cloth_=simple('Banner', (.12, .010, .008), .95))
 def newmesh(name, v, f): m = bpy.data.meshes.new(name); m.from_pydata(v, [], f); return m
 def bx(name, c, s_, mat, bev=.05, rot=None):
