@@ -4,7 +4,7 @@ RX = lambda y, z: (y, z)
 def loop(P, n=6):
     """a closed outline made smooth (Catmull-Rom through the traced points)"""
     Q = [Vector((0, y, z)) for y, z in P]; S_ = smooth_path(Q[-1:]+Q+Q[:2], n); return [(p.y, p.z) for p in S_[n:-n-1]]
-case = phs([(462, 505), (495, 482), (540, 468), (590, 462), (640, 466), (680, 480), (698, 505), (702, 545), (695, 585), (676, 608), (630, 618), (560, 618), (505, 611), (472, 590), (458, 548)])
+case = phs([(462, 505), (495, 482), (540, 468), (590, 462), (625, 470), (650, 492), (680, 503), (698, 515), (702, 545), (695, 585), (676, 608), (630, 618), (560, 618), (505, 611), (472, 590), (458, 548)])
 V, F = slab(loop(case), -.128, .096); o = mesh('Crankcase', V, F, M['alu'], sharp=35); bevel(o, .016, 3)
 rcov = phs([(522, 505), (540, 489), (572, 480), (610, 483), (640, 495), (661, 514), (670, 545), (666, 575), (652, 596), (616, 607), (572, 607), (536, 597), (519, 570), (514, 537)])
 V, F = slab(loop(rcov), -.126, -.150); o = mesh('Right engine cover', V, F, M['alu'], sharp=35); bevel(o, .012, 4)
@@ -12,7 +12,7 @@ V, F = slab(loop(rcov), -.126, -.150); o = mesh('Right engine cover', V, F, M['a
 rstep = phs([(505, 502), (530, 482), (575, 474), (622, 477), (655, 491), (675, 515), (682, 548), (676, 582), (659, 603), (615, 612), (566, 612), (522, 603), (503, 574), (498, 535)])
 P_ = [Vector((-.1505, y, z)) for y, z in loop(rcov)]; c_ = sum(P_, Vector())/len(P_)
 V, F = tube([p+(c_-p).normalized()*.004 for p in P_+[P_[0]]], .0028, 8, False); mesh('Cover rim', V, F, M['alu'], sharp=0)          # raised rim round the cover edge
-lcov = phs([(520, 478), (600, 462), (660, 470), (700, 500), (705, 560), (680, 600), (600, 612), (530, 596)])
+lcov = phs([(520, 478), (600, 462), (640, 478), (660, 497), (697, 516), (705, 560), (680, 600), (600, 612), (530, 596)])
 V, F = slab(loop(lcov), .094, .118); o = mesh('Left engine cover', V, F, M['alu'], sharp=35); bevel(o, .008, 3)
 gb = Geo()
 def cover_bolts(poly, x, s, n, inset=.010):
@@ -53,6 +53,11 @@ for k in range(2):                                                              
     h = .008+.020*k; V = [cyl_pt(hh, w, x) for x in (-.0745, .0745) for w in (-.076, .071) for hh in (h, h+.0040)]; F = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]; g.add(V, F)
 o = g.make('Cylinder fins', M['alu'], sharp=40); bevel(o, .0012, 1)
 cyl_box('Cylinder head', .118, .160, -.088, .082, .086, M['alu'], .010)
+cyl_box('Cylinder base', -.082, -.012, -.078, .064, .092, M['alu'], .007)              # the wide base of the barrel above the case, as in photo 04
+g = Geo()
+for hb in (-.066, -.050, -.034):
+    V = [cyl_pt(hh, w, x) for x in (-.0945, .0945) for w in (-.080, .066) for hh in (hb, hb+.0045)]; g.add(V, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+o = g.make('Cylinder base ribs', M['alu'], sharp=40); bevel(o, .0012, 1)
 cyl_box('Cam cover', .160, H-.004, -.078, .070, .078, M['alu'], .012)
 g = Geo()
 for x in (-.081, .081):                                                               # the two hairpin ribs on each side of the cam cover
@@ -136,3 +141,16 @@ V, F = slab([(.13, .36), (.20, .30), (.215, .34), (.15, .41)], -.12, .12); g.add
 V, F = slab([(-.23, .62), (-.15, .62), (-.12, .54), (-.20, .52)], -.075, .075); g.add(V, F)
 V, F = tube([Vector((0, -.17, .62)), Vector((0, -.262, .72))], .014, 10); g.add(V, F)
 g.make('Engine mounts', M['steel'], sharp=40)
+# photo 04, below the barrel on the right: a small plate with two slots on the case top, and the coolant hose that climbs
+# from the pump to the front of the barrel
+def base_slab(h0, h1, w0, w1, x0, x1):
+    V = [cyl_pt(h, w, x) for x in (x0, x1) for w in (w0, w1) for h in (h0, h1)]; return V, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+V, F = base_slab(-.030, -.008, -.050, .004, -.091, -.0975); o = mesh('Case plate', V, F, M['alu'], sharp=35); bevel(o, .002, 2)
+g = Geo()
+for w0 in (-.042, -.020):
+    V, F = base_slab(-.026, -.012, w0, w0+.012, -.0974, -.0985); g.add(V, F)
+g.make('Case plate slots', M['grip'], sharp=40)
+g = Geo()
+for hh, ww in ((-.027, -.047), (-.027, .001), (-.011, -.047), (-.011, .001)): bolt(g, cyl_pt(hh, ww, -.0975), (-1, 0, 0), .0030, .0026)
+g.make('Case plate bolts', M['bolt'], sharp=45)
+hose('Barrel hose', [Vector((-.158, *ph(678, 556))), Vector((-.160, *ph(681, 530))), Vector((-.150, *ph(686, 505))), cyl_pt(-.004, -.098, -.104), cyl_pt(-.004, -.080, -.093)], .0105)
