@@ -46,4 +46,4 @@ Keep outline, colours, proportions and marks. If a friend of the character would
 
 Faults to look for: pink or grey wash over strong colours (lower the wear), gold turned silver, stretched texture on rounded corners, a part left behind when an arm is raised (fix `map`), holes at the shoulder in an overhead punch. Always test one overhead pose and one swept-back pose before the yes: `VAIL_HERO=WORK/hero.blend bash FILM/stills.sh .4 24 1 WORK/p WORK/p/out 21 23`.
 
-Limits: limbs stay rigid blocks. Elbows and knees do not bend. That suits block characters; a realistic human needs a different rig.
+Elbows, knees and ankles bend when the film uses `engine/fight/joints.py` (class `Limb`). The limb stays one skin, so it needs enough loops, which the code cuts itself. SKYBREAK and MOONFALL use rigid limbs.

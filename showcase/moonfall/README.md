@@ -8,7 +8,7 @@ Use the PNGs for framing, silhouette and lighting. Build and animate the actual 
 
 ## Start with the existing Vail assets
 
-Read [the art contract](../../AGENTS.md). Start from [Veil.glb](../../dist/models/Veil.glb) and [veil.py](../../veil.py). Keep the shipped file intact. Use [Thread](../../dist/models/Thread.glb) and [Heart](../../dist/models/Heart.glb) for construction reference. Inspect [the power system](../../dist/veil-fx.js) and [energy shaders](../../dist/energy.js). The finished look should match the turnaround and board 03, panel 2.
+Read [the art contract](../../docs/CHAPTER-1-HANDOFF.md). Start from [Veil.glb](../../dist/models/Veil.glb) and [veil.py](../../veil.py). Keep the shipped file intact. Use [Thread](../../dist/models/Thread.glb) and [Heart](../../dist/models/Heart.glb) for construction reference. Inspect [the power system](../../dist/veil-fx.js) and [energy shaders](../../dist/energy.js). The finished look should match the turnaround and board 03, panel 2.
 
 For this variant remove every chain, including cuff links and decorative chains. Keep the iron bands. Fit the red cotton braid to the physical left wrist. Check the front render for the braid on screen right and rear render for screen left. The original rig faces +Z and names the negative-X arm Arm_L, so verify the side visually before parenting. Keep the small gold hood embroidery. Use only blue, white and silver for light and energy.
 

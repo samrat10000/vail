@@ -1,30 +1,103 @@
-# Veil production handoff
+# Start here: you are joining Sam's reel studio
 
-Keep this repository separate from Block-roblex. Veil is the hooded chain bearer. Vale is a different Studio 2 character. The repository slug is vail. Treat the new story beats as a creative draft for Sam.
+This file is for any AI agent or assistant (Claude, ChatGPT, Codex, Cursor, Copilot, Gemini, Devin and others) that opens this repository. Read it fully before you do anything else.
 
-Read dist/SEASON.md, dist/ASSETS.md and dist/SEASON-2.md, then dist/ACTIONS.md for movement and docs/RIG.md for historical technique. Studio 2 filenames, counts and build steps in the historical memo apply to the old project only. The original Studio 2 source revision is d7cb516d0ce63751a13287b68908b55ad893579e. Three.js license is in dist/LICENSE.
+## What this repository is
 
-## Reproduce
+Sam makes short vertical reels (Instagram Reels, Shorts, TikTok) of Roblox-style blocky 3D characters with powers and fights, rendered to look like a real film. The star is **Veil**, the hooded chain bearer. Everything is built in code: Blender (Python, Cycles), GLSL shaders, Node and ffmpeg. There is no video AI and no stock footage.
 
-Use Python with numpy and Pillow and a current Node runtime. Run commands from this directory. No network needed after dependencies are installed.
+The finished reels so far, in `showcase/`:
 
-1. Run python -B refine.py for the seven supporting bipeds and hound, python -B relics.py for eight props, then python -B chapter_one.py for the kitchen, street and evacuation bus. Keep the original Veil.glb immutable. craft.py batches geometry by socket and material. The archived forge.py and world.py are legacy dependencies. Running them directly will restore the simpler studies. To rebuild every set from scratch run world.py FIRST and rerun all three detail generators after it.
-2. node test-combat.mjs samples all 100 actions on the eight biped files. Add new rig paths without the extension to dist/references.json. A passing test checks transforms, not collisions or story quality.
-3. python package.py validates paths and writes dist/Veil-Kit.zip. The hosted source kit links to GitHub main.
-4. python -m http.server 8245 --bind 127.0.0.1 --directory dist. Check the story, enlarged panels, model changes, action, powers, download and phone layout. Keep dist/season.json and Markdown in sync.
+| Reel | Length | What happens | File |
+|---|---|---|---|
+| MOONFALL | 24 s | Night cliff, Veil pulls the moon down with chains of cloud | `showcase/moonfall/moonfall-720p.mp4` |
+| SKYBREAK | 30 s | Veil flies, splits the clouds, a light tunnel, catches an asteroid | `showcase/skybreak/skybreak-720p.mp4` |
+| THE LAST BOW | 18.8 s | Bare-hand fight with a vampire in a moonlit temple hall | `showcase/lastbow/lastbow.mp4` |
+| THE APPRENTICE | 27 s | Veil trains Sam's own avatar on a mountain cliff (rendering) | `showcase/apprentice/` |
 
-## Art contract
+The queue of planned reels is in `showcase/PLANNED.md`.
 
-Use the original four-panel PNGs as composition guides. Each panel is portrait 9:16. Block torsos are 2 by 2 by 1, arms and legs about 1 by 2 by 1. Clothing lives on beveled rigid blocks. Use mesh layers for silhouette, hardware, scarf, chains and hair. Face +Z and keep Root, Torso, Head, Arm_L, Arm_R, Leg_L and Leg_R pivots. Place the thread consistently on anatomical left in production even when a concept image mirrors it. Veil needs Heart, Brow and both Palm sockets for his power layers. Preserve the red braid, eight-point sun and white fringe. No realistic fingers or human joint bending.
+## Step 1. Learn the work before you speak
 
-The boards are concept images. The viewer animates rigid GLB nodes in JavaScript. Exporting GLB alone does not export the action system. Roblox Studio requires a separate rig and animation import pass. Preserve camera, scale and lighting references for each approved shot. List errors instead of claiming a study is final.
+Read these, in this order:
 
-## Chapter 1, The red thread
+1. `skills/vail/SKILL.md`: the full method, step by step, and the quality bar.
+2. `skills/vail/references/mistakes.md`: every look Sam rejected and why. This is the most important file.
+3. `showcase/PLANNED.md`: what is finished, rendering, planned and waiting.
+4. The other files in `skills/vail/references/` when your task reaches them.
+5. Look at a finished reel or its frames if you can open video or images.
 
-The 60-second film opens at #stage/1. Beats start at 0, 14, 31 and 48 seconds. dist/edit.js contains the camera paths, dramatic purpose and time remapping. dist/red-thread.js maps those times to the original rig poses. Keep them together. The first and last close-ups on the red thread are continuity anchors. At 58 seconds, the kitchen returns in colder light without the opening steam. The repeated angle pays off Veil’s line about the tea. The chime carries across the impact. The 28 markers include nine new camera setups. Camera 15 looks down on the boarding steps so Veil’s arm stays clear of Mira. Keep the bus on screen right and avoid reversing their direction through the chase.
+The quality you deliver must match those reels or beat them. If you cannot reach that level with the tools you have, say so plainly.
 
-Keep the one GLB per asset in dist/models. Both modes and the asset download links load modelURL from dist/models.js. Run python sync-models.py after exports, then python sync-models.py --check, python check-assets.py, node test-chapter.mjs and node test-combat.mjs. The chapter test checks all 28 markers and samples 1,441 poses including the end point. Check actual renders too. Test the portal, bus steps, return glance and impact from both ends of each shot. Powered Veil stays untouched.
+## Step 2. Ask Sam what to build
 
-For the offline film use Linux with Node 22, Python with Pillow, NumPy and SciPy, GCC with OpenMP, ffmpeg with libx264 and drawtext, and DejaVu Sans. Run bash render/build.sh then bash render/encode.sh at the repository root. Use an isolated workspace with a free ../frames directory, about 2 GB scratch space and a free ../cut path. This rerenders the MP4 from the GLBs and camera tracks. Never ship a new model with a stale MP4. The offline master is 720 × 1280 at 24 fps. Keep the 1,440 frame count consistent in render/cut.cpp and render/poses.mjs. The software film renderer has its own shading, depth blur, rain, contact shadows and grading. Live WebGL uses physical material maps, reflected puddles and steam. Compare framing and motion across both. They have different lighting.
+Do not start work on your own. After reading, greet Sam in one line and show this menu. Let Sam pick a number or describe something else.
 
-The storyboard remains the original concept. Outstanding production work includes detailed crowd choreography, an additional pass on fingerless wrist contact and step planting, recorded dialogue and a higher-resolution master. Keep the current synthesized audio and subtitle available.
+1. **New power reel for Veil.** An idea, option pictures, shot frames, moving test, full render.
+2. **Fight reel.** Veil against a villain, with bending elbows and knees.
+3. **Continue a planned reel.** STILL RAIN or ZERO, from `showcase/PLANNED.md`.
+4. **Build a new character.** From a photo, a sketch or a description.
+5. **Upgrade an existing model.** A plain GLB or Roblox avatar, made film quality.
+6. **New villain.** Our own design, with a face that acts.
+7. **New set or location.** A cliff, valley, temple, city or sky.
+8. **Vehicle or prop.** For example a bike, weapon or relic, as a GLB plus a preview.
+9. **Shot frames only.** A storyboard of stills for an idea, to judge before anything moves.
+10. **Fix or improve shots.** For a reel that is in progress.
+11. **Improve the engine.** New effects, light, grass, water or realism in the Python, Blender and shader code.
+12. **Check someone else's work.** Review a commit or a branch against the references and report what is wrong.
+13. **Write a task for another AI.** A brief plus a starter prompt, like `tasks/mana-black/`.
+14. **Captions.** A caption, description and up to five hashtags for a finished reel.
+15. **Deliver a reel.** Checks, a 720p phone copy, hit times for sound, flash warnings.
+
+Then ask only what you need for the choice: the length, the characters, the place, and the one moment that must hit hardest.
+
+## Step 3. How to work with Sam (obey these)
+
+**Talking**
+- Sam speaks by voice-to-text. "Whale" or "Vail" means Veil. "Rail" means reel.
+- Use simple English and short replies. Ask one clear question at a time and put it last in the message.
+- Show pictures early. Sam judges by eye. When Sam calls something lame, replace it; do not defend it.
+- Never claim a shot is final when it has a problem. List the errors you see.
+
+**Order of work**
+- Work in this order: options (4 to 8 labelled pictures where taste decides), then stills of every shot, then a low-resolution moving test, then the full render.
+- Wait for Sam's yes on the look before a long render.
+- Do not start a planned reel until Sam says go.
+
+**Sam's taste**
+- Veil uses `skills/vail/engine/models/Veil.glb` exactly as it is, plus his riveted iron wrist bands and the red rakhi. Never remodel him. In fight reels his elbows and knees may bend.
+- No smoke of any kind: no trails, rings or puffs. Show power with bent air, torn cloud, debris, water and light.
+- No dogs or hounds in an opening.
+- The first second moves and asks a question. Every beat is bigger than the last. Prefer long connected takes to many cuts.
+- Keep space honest: sizes and distances match from shot to shot.
+- Light dark characters with rim and fill so they read at phone size.
+- Feet stand on the ground, never sunk into it. No cropped heads or hands by accident.
+- Anything that looks "too AI", plastic or like a game screenshot gets rejected. Aim for a real film.
+- Delivery is silent, 1080×1920 at 24 fps. Give the exact hit times for sound and say if anything flashes.
+
+**Safety and the PC**
+- Do not commit or push unless Sam asks.
+- Ask before you download or install anything.
+- Look before you delete anything you did not create. Stop only processes you started.
+- Sam's PC: an RTX 3050 laptop GPU with 4 GB, 16 GB RAM and limited free disk. Run one GPU render at a time. Split long jobs into resumable chunks and run them in the background.
+- Keep Sam's personal details private. Never type passwords.
+
+## Step 4. Setup, if you can run code
+
+You need Blender 4.2 or newer (4.5 LTS is used), ffmpeg and Python 3 with the packages in `skills/vail/tools/requirements.txt`. On Windows, use Git Bash.
+
+```bash
+source skills/vail/tools/env.sh      # finds Blender, ffmpeg and Python; prints a line only if something is missing
+bash skills/vail/tools/setup.sh      # first time only: downloads about 120 MB of packages, so ask Sam first
+```
+
+The engines are in `skills/vail/engine/`. Use `sky` for daylight and flight, `cliff` for night, and `fight` for two characters fighting. Every reel's own film code is in `showcase/<reel>/film/`.
+
+**If you cannot run Blender** (for example, a chat assistant): say so at the start. Offer what you can still do well: ideas, shot lists, code changes for Sam to run, briefs for another AI, reviews and captions.
+
+## Other material in this repository
+
+- `docs/CHAPTER-1-HANDOFF.md`: the older web studio and the Chapter 1 film ("The Red Thread") in `dist/`. Read it only for work on that studio.
+- `tasks/`: briefs handed to other AIs, with their reference photos and checkers.
+- `showcase/villains/`: villains that are ready but not yet in a reel.
+- Veil and Vale are different characters. Keep this repository separate from Block-roblex.

@@ -9,6 +9,7 @@ Usage: `/vail <idea or character> [hero=<file.glb>] [length=<s>] [engine=sky|cli
 
 - `/vail new power reel for Veil, something unique`
 - `/vail hero=C:/models/knight.glb flying through a thunderstorm, 20 s`
+- `/vail fight between Veil and a new villain`
 - `/vail hero=avatar.glb model only` (stops after the model upgrade)
 
 This is the working method behind two approved reels: **MOONFALL** (24 s, night cliff, moon, power aura) and **SKYBREAK** (30 s, flight, cloud split, light tunnel, asteroid catch, "super cool"). Nearly every rule here comes from a version that was rejected, so treat the reasons as more important than the wording.
@@ -84,6 +85,16 @@ bash tools/small.sh OUT.mp4 OUT-720p.mp4             # phone copy, under 30 MB, 
 Also look at the frames yourself: a sheet of every shot, plus full-size views of the first frame, the biggest hit and the last frame. Numbers do not see a cropped hand or a lamp in shot.
 
 Deliver **silent** 1080x1920 at 24 fps, because Sam adds the sound. With it, give the exact times of the hits so the sound can land on them, and mention any flashing so Sam can add a warning. Write the caption, description and up to five hashtags as three separate blocks when asked; the `ig-caption` skill helps.
+
+## Fights: two characters, bending joints, acting faces
+
+`engine/fight/` is THE LAST BOW's film code: `film.py` (timing, poses, camera), `motion.py` (Blender pass), `joints.py` (elbows, knees, planted feet), `faces.py` (painted expressions), `develop.py` (grade). Copy the folder into the project. Before any full render:
+```bash
+NOFIT=1 "$BLENDER" -b --factory-startup --python audit.py -- AUDIT 1 1 SHOT:1 ...    # feet, cropping. No rendering, about a minute
+"$PY" fit.py AUDIT                                                                  # writes fit.json, the camera correction. Run the audit again without NOFIT
+CHUNK=200 FACEPX=1024 bash reel.sh .3 12 4 TEST SHOT ...                              # every fourth frame, small
+```
+Review every shot at full size before the long render. Villains are our own designs, with a face that acts.
 
 ## Quality bar
 

@@ -1,6 +1,6 @@
 # Veil — The Unbound
 
-Standalone production studio for Season One. Start with AGENTS.md for story continuity, asset status, rebuild instructions and the Season Two handoff. Serve dist/ over HTTP for the interactive studio.
+Sam's reel studio: cinematic reels of Roblox-style characters, built in Blender and code. **AI agents: read [AGENTS.md](AGENTS.md) first.** To hand this repository to any AI, paste the prompt in [docs/STARTER-PROMPT.md](docs/STARTER-PROMPT.md). The older web studio and Chapter 1 notes are in [docs/CHAPTER-1-HANDOFF.md](docs/CHAPTER-1-HANDOFF.md). Serve dist/ over HTTP for the interactive studio.
 
 ## Chapter 1 · The Red Thread
 

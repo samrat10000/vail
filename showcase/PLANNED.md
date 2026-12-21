@@ -1,15 +1,16 @@
 # Veil reels: the queue
 
-Updated 2026-12-20. Nothing under "Planned" starts until Sam says go.
+Updated 2026-12-21. Nothing under "Planned" starts until Sam says go.
 
 ## Finished
 
 - **MOONFALL**, 24 s: `moonfall/moonfall.mp4`
 - **SKYBREAK**, 30 s: `skybreak/`
+- **THE LAST BOW**, 18.8 s: Veil against the vampire in a moonlit temple hall: `lastbow/lastbow.mp4`
 
 ## Rendering now
 
-- **THE LAST BOW**, 19 s: Veil against the vampire in a moonlit temple hall. Files in `lastbow/`.
+- **THE APPRENTICE**, 27 s: Veil trains Sam's avatar on a mountain cliff top. Sam punches a dent in a far peak, Veil's dropped iron band cracks the ground, Veil punches a hole through the mountain, then flies and offers his hand. Files in `apprentice/`.
 
 ## Planned, in this order
 
