@@ -152,6 +152,7 @@ M = dict(
     blackbolt=metal('Black bolt', (.035, .035, .036), .34, 0, None, .5),
     screen_rim=plastic('Screen edge smoke', (.07, .07, .075), .30),
     piping=plastic('Seat piping', (.011, .011, .012), .85, .2, 900),
+    thread=plastic('Seat thread', (.040, .040, .042), .70),
     screen=glass('Smoked screen', (.40, .405, .41), .03, .92),        # light smoke tint, as in 04
     lens=glass('Lens', (.96, .96, .97), .01, 1., 1.5),
     orange=glass('Orange reflector', (.95, .38, .05), .12, .55, 1.55),

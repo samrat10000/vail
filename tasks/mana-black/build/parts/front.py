@@ -148,3 +148,28 @@ g = Geo()
 for k in range(4): a = 2*pi*k/4+pi/4; u = dn.orthogonal().normalized(); w = dn.cross(u); bolt(g, dc-dn*.040+(u*cos(a)+w*sin(a))*.020, -dn, .0035, .003)
 g.make('Dash screws', M['blackbolt'], 'Steer', sharp=40)
 V, F = tube(smooth_path([dc-dn*.036, dc-dn*.06+Vector((0, .03, -.03)), BC+Vector((0, -.02, -.01))], 4), .009, 10); mesh('Dash bracket', V, F, M['steel'], 'Steer')
+# the round TFT behind the dash glass: a dim picture (a speed arc with ticks, a small panel), generated here, not copied
+def tft_image(S_=384):
+    yy, xx = np.mgrid[0:S_, 0:S_]; u = (xx+.5)/S_*2-1; v = (yy+.5)/S_*2-1; r = np.hypot(u, v); a = np.degrees(np.arctan2(u, v))     # a: 0 at the top
+    img = np.zeros((S_, S_, 4), 'f4'); img[..., 3] = 1; base = np.full((S_, S_), .015, 'f4')
+    arc = (np.abs(r-.80) < .035) & (np.abs(a) < 125); base[arc] = .55
+    lit = arc & (a < -40); base[lit] = .90                                                   # the part of the arc that is lit
+    for k in range(-120, 121, 20):
+        t = (np.abs(a-k) < 1.6) & (r > .66) & (r < .74); base[t] = .45
+    pan = (np.abs(u) < .30) & (v > -.32) & (v < .02); base[pan] = .30                     # the speed panel
+    for i, x0 in enumerate((-.22, -.04, .14)): base[(u > x0) & (u < x0+.12) & (v > -.26) & (v < -.04)] = .85
+    base[(np.abs(u) < .42) & (v > .26) & (v < .30)] = .25                                    # a thin line under it
+    img[..., 0] = base*.80; img[..., 1] = base*.92; img[..., 2] = base
+    im = bpy.data.images.new('Dash display', S_, S_, alpha=False); im.pixels.foreach_set(img[::-1].ravel()); im.pack(); return im
+k_ = N('Dash display'); tx = k_.n('TexImage', interpolation='Linear'); tx.image = tft_image(); k_.l(k_.n('UVMap').outputs['UV'], tx.inputs['Vector'])
+k_.set(**{'Base Color': (.01, .01, .012, 1), 'Roughness': .3, 'Emission Strength': .9}); k_.l(tx.outputs['Color'], k_.B['Emission Color']); M['tft'] = k_.m
+up_ = (Vector((0, 0, 1))-dn*dn.z).normalized(); rt_ = dn.cross(up_); V, F, UV = [], [], []
+nr, ns, R_ = 10, 72, .0465
+V.append(dc+dn*.0197); UV.append((.5, .5))
+for i in range(1, nr+1):
+    for j in range(ns):
+        a = 2*pi*j/ns; r = R_*i/nr; V.append(dc+dn*.0197+(up_*cos(a)+rt_*sin(a))*r); UV.append((.5+.5*(i/nr)*sin(a), .5+.5*(i/nr)*cos(a)))
+for j in range(ns): F.append((0, 1+j, 1+(j+1) % ns))
+for i in range(nr-1):
+    for j in range(ns): a0 = 1+i*ns+j; a1 = 1+i*ns+(j+1) % ns; F.append((a0, a0+ns, a1+ns, a1))
+vuv = np.array(UV, 'f4'); mesh('Dash display', V, F, M['tft'], 'Steer', smooth=False, uv=vuv)

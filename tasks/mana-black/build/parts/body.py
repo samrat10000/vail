@@ -49,6 +49,16 @@ for px in np.linspace(192, 590, 80):
     k = 48//8; pipe_r.append(Vector((sec[k-1][0], y, sec[k-1][1]))); pipe_l.append(Vector((sec[48//2-k+1][0], y, sec[48//2-k+1][1])))
 V, F = grid(R2, True, False, True); mesh('Seat', V, F, M['seat'], sharp=40)
 for P_ in (pipe_l, pipe_r): V, F = tube(P_[1:-1], .0021, 8); mesh('Seat piping', V, F, M['piping'], sharp=0)
+st_l, st_r = [], []                                                                    # stitch lines along the top, a finger inboard of the piping
+for px in np.linspace(200, 585, 160):
+    y, zt = ph(px, it(stp, px)); _, zb = ph(px, it(sbp, px)); cz = zb+.55*(zt-zb); sec = superring(0, cz, it(swp, px), cz-zb, zt-cz, 48, 4.2, .25, .05)
+    for idx, L_ in ((8, st_r), (16, st_l)):
+        x, z = sec[idx]; c = Vector((0, y, cz)); q = Vector((x, y, z)); L_.append(q+(q-c).normalized()*.0007)
+g = Geo()
+for L_ in (st_l, st_r):
+    seg = resample(L_, .003)
+    for i in range(0, len(seg)-2, 3): V, F = tube([seg[i], seg[i+2]], .0011, 6); g.add(V, F)
+g.make('Seat stitching', M['thread'], sharp=0)
 ttp = [(132, 301), (200, 305), (260, 312), (300, 318)]; tbp = [(132, 312), (160, 326), (200, 334), (260, 340), (300, 346)]; twp = [(132, .035), (160, .07), (220, .09), (300, .105)]
 R2 = []
 for px in np.linspace(132, 300, 30):
