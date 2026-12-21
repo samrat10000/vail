@@ -11,11 +11,15 @@ S.render.resolution_percentage = int(100*SC); S.view_settings.view_transform = '
 w = bpy.data.worlds.new('Studio'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.020, .020, .021, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 1
 m = bpy.data.materials.new('Studio sweep'); m.use_nodes = True; nt = m.node_tree; B = nt.nodes['Principled BSDF'].inputs
 B['Base Color'].default_value = (.034, .034, .036, 1); B['Roughness'].default_value = .90
+gm = nt.nodes.new('ShaderNodeNewGeometry'); sz = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(gm.outputs['Normal'], sz.inputs[0])   # the floor darker than the wall, as in photo 04
+mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value = .55; mr.inputs[2].default_value = .95; ab = nt.nodes.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; nt.links.new(sz.outputs['Z'], ab.inputs[0]); nt.links.new(ab.outputs[0], mr.inputs[0])
+mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; nt.links.new(mr.outputs[0], mx.inputs[0]); mx.inputs[6].default_value = (.034, .034, .036, 1); mx.inputs[7].default_value = (.006, .006, .0065, 1); nt.links.new(mx.outputs[2], B['Base Color'])
+sp = nt.nodes.new('ShaderNodeMapRange'); nt.links.new(mr.outputs[0], sp.inputs[0]); sp.inputs[3].default_value = .5; sp.inputs[4].default_value = .08; nt.links.new(sp.outputs[0], B['Specular IOR Level'])
 nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900; nz.inputs['Detail'].default_value = 2; bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .08; nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs[0], B['Normal'])
 v = []; prof = [(-9, 0), (3.2, 0)]+[(3.2+2.4*sin(a), 2.4-2.4*cos(a)) for a in [pi/2*i/16 for i in range(1, 17)]]+[(5.6, 8)]
 for y, z in prof: v += [(-12, y, z), (12, y, z)]
 me = bpy.data.meshes.new('Sweep'); me.from_pydata(v, [], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(len(prof)-1)]); me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); me.materials.append(m)
-fl = bpy.data.objects.new('Sweep', me); COL.objects.link(fl)
+fl = bpy.data.objects.new('Sweep', me); WALL = bpy.data.collections.new('Wall'); COL.children.link(WALL); WALL.objects.link(fl)   # the wall wash lights the wall only
 LS = []
 def light(loc, to, e, size, col=(1, 1, 1), shape='RECTANGLE', sy=None):
     d = bpy.data.lights.new('L', 'AREA'); d.energy = e; d.color = col; d.shape = shape; d.size = size; d.size_y = sy or size
@@ -55,7 +59,7 @@ for k in WANT:
     light(bz+Vector((0, 0, 3.0*K))-f*.4*K, bz, 70*E, 3.6*K, (1, .98, .96), 'RECTANGLE', 2.0*K)        # big soft top light, like the studio in photo 04
     light(a.lerp(b, .30)+side*1.8*K+Vector((0, 0, 1.0*K)), b, 55*E, 2.4*K, (.95, .97, 1))          # soft fill from the camera side
     light(a.lerp(b, .45)-side*1.2*K+Vector((0, 0, .2*K)), b, 45*E, 3.0*K, (1, 1, 1), 'RECTANGLE', 2.0*K)   # broad low front light: lets the black side faces read, as in photo 04
-    light(bz-f*.5*K+Vector((0, 0, 3.6*K)), bz+f*4.5*K+Vector((0, 0, 1.8*K)), 230*E, 4.0*K, (1, 1, 1), 'RECTANGLE', 2.0*K)   # washes the backdrop wall to the mid grey of photo 04, little on the floor
+    wl = light(bz-f*.5*K+Vector((0, 0, 3.6*K)), bz+f*4.5*K+Vector((0, 0, 1.8*K)), 560*E, 4.0*K, (1, 1, 1), 'RECTANGLE', 2.0*K); wl.light_linking.receiver_collection = WALL   # washes the backdrop wall to the mid grey of photo 04, little on the floor
     light(bz+f*2.2*K+side*2.4*K+Vector((0, 0, 1.2*K)), bz+Vector((0, 0, .45*K)), 420*E, .8*K, (.90, .95, 1), 'RECTANGLE', 4.2*K)   # edge lights from behind
     light(bz+f*2.2*K-side*2.4*K+Vector((0, 0, 1.2*K)), bz+Vector((0, 0, .45*K)), 420*E, .8*K, (.90, .95, 1), 'RECTANGLE', 4.2*K)
     light(bz+Vector((0, 0, 1.8*K))+f*.8*K, bz+Vector((0, 0, .9*K)), 160*E, 3.0*K, (1, 1, 1), 'RECTANGLE', .35*K)               # a strip that draws a line along tank and seat

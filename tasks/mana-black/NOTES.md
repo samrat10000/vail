@@ -6,7 +6,10 @@
 blender -b --factory-startup --python tasks/mana-black/build/bike.py -- tasks/mana-black/models/Mana-Black.blend
 blender -b --factory-startup --python tasks/mana-black/tools/check_bike.py -- tasks/mana-black/models/Mana-Black.blend
 blender -b --factory-startup --python tasks/mana-black/tools/overlay.py -- tasks/mana-black/models/Mana-Black.blend tasks/mana-black/refs/04-mana-black-right-TRUTH.png tasks/mana-black/out/overlay
-blender -b --factory-startup --python tasks/mana-black/build/look.py -- tasks/mana-black/models/Mana-Black.blend tasks/mana-black/out 1 48 right left front34 rear34
+blender -b --factory-startup --python tasks/mana-black/build/look.py -- tasks/mana-black/models/Mana-Black.blend tasks/mana-black/out 1.34 64 right left front34 rear34 engine fwheel tank dash exhaust
+blender -b --factory-startup --python tasks/mana-black/build/bike.py -- tasks/mana-black/models/Mana-Black.blend --glb tasks/mana-black/models/Mana-Black.glb
+blender -b --factory-startup --python tasks/mana-black/build/motion_check.py -- tasks/mana-black/models/Mana-Black.blend
+blender -b --factory-startup --python tasks/mana-black/build/together.py -- /tmp/ride.blend ride      # or stand
 ```
 
 - `build/kit.py`: mesh helpers (sweeps, revolves, lofts, side-outline slabs) and `ph(px, py)`, which turns a pixel of photo 04 into bike metres. Most outlines are traced from photo 04 in pixels, so a part can be moved by editing the pixel list.
@@ -104,6 +107,21 @@ Second pass, five biggest differences left after comparing the full-size picture
 - `build/together.py -- OUT.blend stand|ride` loads both models, scales the bike by 3 in that scene only, poses Sam with `joints.py` (read, not changed) and counts touching triangle pairs between Sam and the bike. Standing: 0. Riding: 0.
 - Riding pose: hands on the outer half of the grips (a block hand is 28 cm wide at bike scale, so it cannot cover the whole grip without passing through the mirror stalk); feet on the pegs with the knees turned out about 50 degrees, because block thighs are as wide as the bike; torso leans 10 degrees.
 - The trousers are soft: where a thigh would sit inside the seat, side panel or piping, its cloth is pushed out to the surface, so it presses on the bike instead of passing through it. The waist chains are laid across the lap, the cross lies on it.
+
+### Stage 6: final pictures (bike)
+- After stage 5 the bike went through more passes against photo 04, one part at a time: crank case, clutch and pump covers, bolts on the right side, footrest plate, side panel with its crease, tank wings, exhaust heat shield and hanger, rear caliper on top of the disc, disc hole rows, seat running back to the tail with the faint HIMALAYAN print, dash with its sun hood, hand guards as a thin arm into a rounded shield, smoked screen edge.
+- `out/final-*.png`: right, left, front three-quarter, rear three-quarter, and close-ups of engine, front wheel, tank, dash and bar, exhaust. `out/final-ride_*.png` and `out/final-pair_34.png`: Sam riding and standing beside the bike. `out/overlay-*.png`: the three overlay pictures.
+- `build/motion_check.py -- BIKE.blend`: spins both wheels, steers 25 degrees each way and pushes the fork up 8 cm, and lists any new contacts. All clean.
+
+## Weaker than the real bike
+- Camouflage: a generated pattern of the same kind (ragged grey patches, small islands, fading forward), not the factory pattern. Patch shapes and places differ from 04 one by one, and its edges are softer than the real print, which has small square steps. Both sides of the tank carry the same pattern (mirrored), and where the tank curves down to the seat the pattern is drawn out into streaks.
+- Engine: the outline, covers and bolt places follow 04, but the case has no casting marks, the fins on the head are simpler, and the hoses and wiring round the cylinder are fewer than on the real engine.
+- Headlight tower behind the screen: hidden in 04, so it is a plain plate and two arms; the real bike has more brackets, wiring and a horn in there.
+- Dash: a round pod with a sun hood in the right place and size, but no TFT picture on its face and simpler buttons.
+- Hand guards, switch blocks and levers: right size and place, simpler shapes than the real mouldings.
+- Tyres: block pattern and lettering are made by me (CEAT Gripp style), not the real tread. On the rear tyre the GRIPP letters sit partly under the tread blocks, so they read broken up close.
+- Cables and hoses: routed sensibly, fewer than on the real bike.
+- Seat: shape follows 04, but the real cover has stitch lines this one lacks.
 
 ## Parts I was unsure of
 - Footpeg position: hidden by the brake pedal and hanger in photo 04. Placed under the front of the seat, 0.44 m up, the usual place for this kind of bike. Check against a real photo in stage 2.

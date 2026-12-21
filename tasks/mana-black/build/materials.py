@@ -51,14 +51,18 @@ def paint(name, col=(.014, .014, .015), rough=.60, camo=None):
     c = col
     if camo is not None:                                                              # printed camouflage, sampled in the panel's side projection
         xyz = k.sep(); u = k.math('MULTIPLY', xyz[1], camo[1])
-        # the pattern runs up the side and on over the top to the centre line, so the top is not stretched; both sides share one half (mirrored)
+        # the pattern runs up the side and on over the top, so the top is not stretched; the flat top itself is seen from above, so its two halves are not mirrored
         gn = k.n('NewGeometry'); sn = k.n('SeparateXYZ'); k.l(gn.outputs['Normal'], sn.inputs[0])
         up = k.math('MINIMUM', k.math('MAXIMUM', k.math('MULTIPLY', k.math('SUBTRACT', sn.outputs[2], .55), 3.), 0.), 1.)     # only where the surface faces up
         over = k.math('MULTIPLY', k.math('MULTIPLY', k.math('MAXIMUM', k.math('SUBTRACT', .235, k.math('ABSOLUTE', xyz[0])), 0.), .95), up)
         v = k.math('MULTIPLY', k.math('SUBTRACT', k.math('ADD', xyz[2], over), camo[2]), camo[4])
         cv = k.n('CombineXYZ'); k.l(k.math('ADD', u, camo[3]), cv.inputs[0]); k.l(v, cv.inputs[1])
         im = k.n('TexImage', interpolation='Linear', extension='EXTEND'); im.image = camo[0]; im.image.colorspace_settings.name = 'Non-Color'; k.l(cv.outputs[0], im.inputs[0])
-        rgb = k.n('SeparateColor'); k.l(im.outputs['Color'], rgb.inputs[0])
+        ct = k.n('CombineXYZ'); k.l(k.math('ADD', u, camo[3]+.31), ct.inputs[0]); k.l(k.math('ADD', k.math('MULTIPLY', xyz[0], camo[4]*1.05), .62), ct.inputs[1])
+        it_ = k.n('TexImage', interpolation='Linear', extension='EXTEND'); it_.image = camo[0]; k.l(ct.outputs[0], it_.inputs[0])
+        tm = k.math('MINIMUM', k.math('MAXIMUM', k.math('MULTIPLY', k.math('SUBTRACT', sn.outputs[2], .86), 16.), 0.), 1.)       # the flat top: a top-down projection, one pattern across the centre line
+        cm = k.mix(tm, im.outputs['Color'], it_.outputs['Color'])
+        rgb = k.n('SeparateColor'); k.l(cm, rgb.inputs[0])
         c = k.mix(rgb.outputs[1], col, (.105, .110, .118)); c = k.mix(rgb.outputs[0], c, (.235, .245, .260))
         k.l(k.math('ADD', rough, k.math('MULTIPLY', rgb.outputs[0], -.08)), k.B['Roughness'])
     else:
