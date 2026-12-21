@@ -15,9 +15,9 @@ for px in np.linspace(548, 762, 40):
 V, F = grid(R3, False, False); o = mesh('Tank lower edge', V, F, M['satin'], sharp=0); m = o.modifiers.new('Solid', 'SOLIDIFY'); m.thickness = .003
 for s in (-1, 1):                                                                       # front lobes, outside the fork's sweep
     R2 = []
-    for px in np.linspace(700, 806, 24):
-        y, _ = ph(px, 0); zt = ph(px, it([(700, 262), (740, 268), (780, 282), (800, 300), (806, 318)], px))[1]; zb = ph(px, it([(700, 382), (760, 375), (790, 365), (806, 345)], px))[1]
-        w = .072*(1-((px-700)/112)**4)**.5+.004; cx = s*(.19+.010*(px-700)/106); cz = (zt+zb)/2
+    for px in np.linspace(652, 806, 34):                                                # starts on the tank side (photo 04: rear edge at px 653, sweeping forward low down)
+        y, _ = ph(px, 0); zt = ph(px, it([(652, 262), (700, 262), (740, 268), (780, 282), (800, 300), (806, 318)], px))[1]; zb = ph(px, it([(652, 338), (675, 348), (700, 360), (730, 362), (760, 364), (790, 360), (806, 345)], px))[1]
+        q = min(1, (px-652)/45); w = (.008+.036*q*q*(3-2*q))*(1-((px-700)/112)**4 if px > 700 else 1)**.5+.003; cx = s*(.222+.008*max(0, px-700)/106); cz = (zt+zb)/2
         R2.append([Vector((x, y, z)) for x, z in superring(cx, cz, w, cz-zb, zt-cz, 40, 2.6)])
     V, F = grid(R2, True, False, True); mesh('Tank shroud', V, F, M['paint'], sharp=40)
     # the black blade-shaped shroud ahead of the tank, inside the rail loop (photo 04: px 745-852, py 288-330)
@@ -30,12 +30,12 @@ g = Geo()
 for i in range(6): a = 2*pi*i/6; bolt(g, fc_+Vector((.040*cos(a), .040*sin(a), .0)), (0, -.1, 1), .003, .002, washer=False)
 g.make('Filler cap screws', M['bolt'], sharp=40)
 for s in (-1, 1):                                                                       # tank rails around the front lobes, with clamps
-    rp = [(712, 384, .19), (708, 330, .225), (716, 276, .235), (760, 268, .262), (840, 282, .268), (896, 298, .250), (902, 312, .244), (885, 324, .244), (820, 330, .262), (760, 352, .266), (730, 384, .240), (712, 384, .19)]
+    rp = [(712, 384, .262), (708, 330, .288), (716, 276, .290), (760, 268, .292), (840, 282, .292), (896, 298, .270), (902, 312, .262), (885, 324, .262), (820, 330, .292), (760, 352, .292), (730, 384, .282), (712, 384, .262)]   # outboard of the tank and its shrouds
     RP = smooth_path([P3(px, py, s*x) for px, py, x in rp], 8); V, F = tube(RP, .0127, 14); mesh('Tank rail', V, F, M['steel'], sharp=0)
-    V, F = tube([P3(840, 282, s*.268), P3(790, 290, s*.20), Vector((s*.108, -.29, .885))], .011, 10); mesh('Tank rail brace', V, F, M['steel'])
-    V, F = tube([P3(712, 384, s*.19), P3(712, 440, s*.16), Vector((s*.11, -.27, .55))], .011, 10); mesh('Tank rail foot', V, F, M['steel'])
+    V, F = tube(smooth_path([P3(800, 275, s*.292), P3(789, 278, s*.240), P3(781, 284, s*.17), Vector((s*.084, -.366, .905)), Vector((s*.072, -.361, .913))], 6), .011, 10); mesh('Tank rail brace', V, F, M['steel'])   # over the blade and ahead of the shroud to the frame spar
+    V, F = tube(smooth_path([P3(712, 384, s*.262), P3(716, 392, s*.17), Vector((s*.090, -.268, .742))], 6), .011, 10); mesh('Tank rail foot', V, F, M['steel'])   # down and in to the frame's lower front mount
     g = Geo()
-    for p in (P3(840, 282, s*.268), P3(712, 440, s*.16)):
+    for p in (P3(800, 275, s*.292), P3(716, 391, s*.15)):
         torus(g, p, (1, 0, 0), .016, .004, 20, 6); bolt(g, p+Vector((s*.005, 0, -.02)), (s, 0, 0), .005, .005)
     g.make('Rail clamps', M['alu'], sharp=40)
 # seat: one piece, long, flat, rises to the tail; piping along the edge

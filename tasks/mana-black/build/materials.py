@@ -58,7 +58,7 @@ def paint(name, col=(.014, .014, .015), rough=.60, camo=None):
         v = k.math('MULTIPLY', k.math('SUBTRACT', k.math('ADD', xyz[2], over), camo[2]), camo[4])
         cv = k.n('CombineXYZ'); k.l(k.math('ADD', u, camo[3]), cv.inputs[0]); k.l(v, cv.inputs[1])
         im = k.n('TexImage', interpolation='Linear', extension='EXTEND'); im.image = camo[0]; im.image.colorspace_settings.name = 'Non-Color'; k.l(cv.outputs[0], im.inputs[0])
-        ct = k.n('CombineXYZ'); k.l(k.math('ADD', u, camo[3]+.31), ct.inputs[0]); k.l(k.math('ADD', k.math('MULTIPLY', xyz[0], camo[4]*1.05), .62), ct.inputs[1])
+        ct = k.n('CombineXYZ'); k.l(k.math('ADD', u, camo[3]+.31), ct.inputs[0]); k.l(k.math('ADD', k.math('MULTIPLY', xyz[0], camo[4]*.75), .40), ct.inputs[1])
         it_ = k.n('TexImage', interpolation='Linear', extension='EXTEND'); it_.image = camo[0]; k.l(ct.outputs[0], it_.inputs[0])
         tm = k.math('MINIMUM', k.math('MAXIMUM', k.math('MULTIPLY', k.math('SUBTRACT', sn.outputs[2], .86), 16.), 0.), 1.)       # the flat top: a top-down projection, one pattern across the centre line
         cm = k.mix(tm, im.outputs['Color'], it_.outputs['Color'])
@@ -152,7 +152,7 @@ M = dict(
     blackbolt=metal('Black bolt', (.035, .035, .036), .34, 0, None, .5),
     screen_rim=plastic('Screen edge smoke', (.07, .07, .075), .30),
     piping=plastic('Seat piping', (.011, .011, .012), .85, .2, 900),
-    screen=glass('Smoked screen', (.36, .37, .38), .07, .92),        # light smoke tint, as in 04
+    screen=glass('Smoked screen', (.40, .405, .41), .03, .92),        # light smoke tint, as in 04
     lens=glass('Lens', (.96, .96, .97), .01, 1., 1.5),
     orange=glass('Orange reflector', (.95, .38, .05), .12, .55, 1.55),
     red=glass('Red lamp', (.70, .02, .015), .10, .7, 1.55),
