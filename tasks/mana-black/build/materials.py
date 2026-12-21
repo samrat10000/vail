@@ -63,7 +63,7 @@ def paint(name, col=(.014, .014, .015), rough=.60, camo=None):
         tm = k.math('MINIMUM', k.math('MAXIMUM', k.math('MULTIPLY', k.math('SUBTRACT', sn.outputs[2], .86), 16.), 0.), 1.)       # the flat top: a top-down projection, one pattern across the centre line
         cm = k.mix(tm, im.outputs['Color'], it_.outputs['Color'])
         rgb = k.n('SeparateColor'); k.l(cm, rgb.inputs[0])
-        c = k.mix(rgb.outputs[1], col, (.105, .110, .118)); c = k.mix(rgb.outputs[0], c, (.235, .245, .260))
+        c = k.mix(rgb.outputs[1], col, (.072, .075, .082)); c = k.mix(rgb.outputs[0], c, (.165, .172, .185))
         k.l(k.math('ADD', rough, k.math('MULTIPLY', rgb.outputs[0], -.08)), k.B['Roughness'])
     else:
         k.l(k.ramp(big, .3, .7, rough-.04, rough+.04), k.B['Roughness'])

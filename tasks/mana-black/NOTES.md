@@ -110,20 +110,21 @@ Second pass, five biggest differences left after comparing the full-size picture
 
 ### Stage 6: final pictures (bike)
 - After stage 5 the bike went through more passes against photo 04, one part at a time: crank case, clutch and pump covers, bolts on the right side, footrest plate, side panel with its crease, tank wings, exhaust heat shield and hanger, rear caliper on top of the disc, disc hole rows, seat running back to the tail with the faint HIMALAYAN print, dash with its sun hood, hand guards as a thin arm into a rounded shield, smoked screen edge.
-- `out/final-*.png`: right, left, front three-quarter, rear three-quarter, and close-ups of engine, front wheel, tank, dash and bar, exhaust. `out/final-ride_*.png` and `out/final-pair_34.png`: Sam riding and standing beside the bike. `out/overlay-*.png`: the three overlay pictures.
+- `out/final-*.png`: right, left, front three-quarter, rear three-quarter, and close-ups of engine, front wheel, tank, dash and bar, exhaust. `out/final-ride_*.png` and `out/final-pair_34.png`: Sam riding and standing beside the bike. `out/overlay-*.png`: the three overlay pictures, at 1199 px wide: overlay.py writes them at the size of photo 04, and they are left as it made them.
 - `build/motion_check.py -- BIKE.blend`: spins both wheels, steers 25 degrees each way and pushes the fork up 8 cm, and lists any new contacts. All clean.
 
 ## Weaker than the real bike
-- Camouflage: a generated pattern of the same kind (ragged grey patches, small islands, fading forward), not the factory pattern. Patch shapes and places differ from 04 one by one, and its edges are softer than the real print, which has small square steps. Both sides of the tank carry the same pattern (mirrored), and where the tank curves down to the seat the pattern is drawn out into streaks.
+- Camouflage: a generated digital pattern of the same kind (light and mid grey patches with stepped square edges and small square islands, on the rear of the tank, a small patch on the front shroud), not the factory pattern. Patch shapes and places differ from 04 one by one. Both sides carry the same pattern (mirrored); the flat top is seen from above, so it is not mirrored about the centre line. Where the tank curves down to the seat, the pattern is drawn out into short streaks.
 - Engine: the outline, covers and bolt places follow 04, but the case has no casting marks, the fins on the head are simpler, and the hoses and wiring round the cylinder are fewer than on the real engine.
-- Headlight tower behind the screen: hidden in 04, so it is a plain plate and two arms; the real bike has more brackets, wiring and a horn in there.
+- Headlight tower behind the screen: hidden in 04, so it is a plain plate and two arms; the real bike has more brackets and wiring in there.
 - Dash: a round pod with a sun hood in the right place and size, but no TFT picture on its face and simpler buttons.
 - Hand guards, switch blocks and levers: right size and place, simpler shapes than the real mouldings.
-- Tyres: block pattern and lettering are made by me (CEAT Gripp style), not the real tread. On the rear tyre the GRIPP letters sit partly under the tread blocks, so they read broken up close.
+- Tyres: block pattern and lettering are made by me (CEAT Gripp style), not the real tread.
 - Cables and hoses: routed sensibly, fewer than on the real bike.
 - Seat: shape follows 04, but the real cover has stitch lines this one lacks.
 
 ## Parts I was unsure of
+- Crash bar upper brace: the real mount is hidden behind the shroud. Here the brace runs over the tank wing and ahead of the shroud to the frame spar, kept clear of the fork at full lock; it meets the spar where the spar goes in under the tank.
 - Footpeg position: hidden by the brake pedal and hanger in photo 04. Placed under the front of the seat, 0.44 m up, the usual place for this kind of bike. Check against a real photo in stage 2.
 - Rear shock: only a little of the spring shows in photo 04 behind the frame tubes. Built as a near-upright shock above a link on the swingarm.
 - Front sprocket position: hidden in every picture. Placed just ahead of and below the swingarm pivot.

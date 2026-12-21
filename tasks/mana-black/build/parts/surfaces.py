@@ -22,7 +22,7 @@ def camo_image(W=2048, H=960):
         q = vnoise(H, w, 87, 70, seed+4)
         y = np.linspace(0, .6, w)-.45; z = np.linspace(.60, 1.35, H)[:, None]; px = 596-y*PPM
         pf = 650+(1.0-z)*200                                                                          # front edge of the pattern: further forward low down, as in 04
-        cover = np.clip((pf-px[None])/28, 0, 1)**.8; frac = .70*cover*np.clip((z-.66)/.06, 0, 1)
+        cover = np.clip((pf-px[None])/28, 0, 1)**.8; frac = .52*cover*np.clip((z-.66)/.06, 0, 1)
         shroud = np.exp(-((px[None]-708)/18)**2-((z-.925)/.05)**2)                                      # the small grey patch high on the front shroud
         r = rank+.035*(q-.5)+.06*(fray-.5)
         B1, B2 = (5, 6), (3, 3)                                                                       # print cells about 4 and 2 mm
