@@ -12,6 +12,10 @@ Updated 2026-12-21. Nothing under "Planned" starts until Sam says go.
 
 - **THE APPRENTICE**, 27 s: Veil trains Sam's avatar on a mountain cliff top. Sam punches a dent in a far peak, Veil's dropped iron band cracks the ground, Veil punches a hole through the mountain, then flies and offers his hand. Files in `apprentice/`.
 
+## Ready to render
+
+- **MIRROR LAKE**, 29.4 s: Kitsune walks across a black frozen lake at night; his reflection moves a beat late, cracks out of the ice, they fight (a shove across the ice, a chase under it, a clash across the moon, the flail into the lake), he drives it back under, and the last frame loops to the first. Code, 13 shot frames and a low-res test in `mirror-lake/`; Kitsune in `characters/kitsune/`. Next step: `tasks/mirror-lake/TASK.md` (fixes, more realism, full render on Sam's PC).
+
 ## Planned, in this order
 
 ### 1. STILL RAIN

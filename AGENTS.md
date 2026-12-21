@@ -17,6 +17,10 @@ The finished reels so far, in `showcase/`:
 
 The queue of planned reels is in `showcase/PLANNED.md`.
 
+## Open task on this branch
+
+**MIRROR LAKE** (Kitsune against his own reflection on a frozen lake): `tasks/mirror-lake/TASK.md`. If Sam says "do the open task", or only tells you to pull this branch, that is the task: read it fully and start at its step 1. Skip the menu in step 2 below.
+
 ## Step 1. Learn the work before you speak
 
 Read these, in this order:
