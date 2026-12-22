@@ -1,20 +1,14 @@
 # Veil reels: the queue
 
-Updated 2026-12-21. Nothing under "Planned" starts until Sam says go.
+Updated 2026-12-22. Nothing under "Planned" starts until Sam says go.
 
 ## Finished
 
 - **MOONFALL**, 24 s: `moonfall/moonfall.mp4`
 - **SKYBREAK**, 30 s: `skybreak/`
 - **THE LAST BOW**, 18.8 s: Veil against the vampire in a moonlit temple hall: `lastbow/lastbow.mp4`
-
-## Rendering now
-
-- **THE APPRENTICE**, 27 s: Veil trains Sam's avatar on a mountain cliff top. Sam punches a dent in a far peak, Veil's dropped iron band cracks the ground, Veil punches a hole through the mountain, then flies and offers his hand. Files in `apprentice/`.
-
-## Ready to render
-
-- **MIRROR LAKE**, 29.4 s: Kitsune walks across a black frozen lake at night; his reflection moves a beat late, cracks out of the ice, they fight (a shove across the ice, a chase under it, a clash across the moon, the flail into the lake), he drives it back under, and the last frame loops to the first. Code, 13 shot frames and a low-res test in `mirror-lake/`; Kitsune in `characters/kitsune/`. Next step: `tasks/mirror-lake/TASK.md` (fixes, more realism, full render on Sam's PC).
+- **THE APPRENTICE**, 27 s: Veil trains Sam's avatar on a mountain cliff top: `apprentice/` (on the branch `codex/moonfall-assets`)
+- **MIRROR LAKE**, 29.4 s: Kitsune fights his own reflection on a black frozen lake: `mirror-lake/mirror-lake-720p.mp4`. The 1080x1920 master (191 MB) stays out of git. Full render took 4 h 34 min on the RTX 3050 laptop, plus 12 min to redo shot 10.
 
 ## Planned, in this order
 

@@ -47,22 +47,22 @@ def m(a, **k): return dict(a, **k)
 def below(p): return dict(p, mode='below')
 
 
-def cam_orbit(c, r, h, a0, a1, lens, n=7, dur=3., look_h=None):
+def cam_orbit(c, r, h, a0, a1, lens, n=7, dur=3., look_h=None, dx=0.):
     from math import radians
     out = []
     for i in range(n):
         u = i/(n-1); a = radians(a0+(a1-a0)*u)
-        out.append((dur*u, (c[0]+r*cos(a), c[1]+r*sin(a), h), (c[0], c[1], look_h or c[2]), lens, 0))
+        x = c[0]+dx*ease(u); out.append((dur*u, (x+r*cos(a), c[1]+r*sin(a), h), (x, c[1], look_h or c[2]), lens, 0))
     return out
 
 
 hx = HOLE[0]
 # ------------------------------------------------------------------ shot 1 and 10 share the loop frame
-LOOP_CAM = ((hx+8.0, -9.6, 1.1), (hx-1.2, 0, -.6), 26, 0)
+LOOP_CAM = ((hx+7.4, -9.8, 1.5), (hx-1.5, 0, -.2), 29, 0)
 D_WAIT = dict(STAND, pos=(hx-1.2, 0), yaw=90, H=(-12, 0, -30), mode='below')
 
 
-def s1_K(t): return walk(t, hx-10.5)
+def s1_K(t): return walk(t, hx-14.6, v=5.3, f=1.15)          # out of frame at 0:00, so the last frame and the first are the same
 def s1_D(t):
     p = dict(D_WAIT)
     p['H'] = keys(t, [(0, dict(H=(-12, 0, -30))), (.7, dict(H=(-12, 0, -30))), (1.6, dict(H=(-24, 0, 26)), 'io')])['H']   # it turns to watch him come
@@ -138,7 +138,7 @@ def s8b_K(t):
 def s8b_D(t):
     hit = m(GUARD_D, yaw=-90, AL=(-48, 0, 4), AR=(-10, 0, -30), T=(14, 0, 6), LL=(-34, 0, 6), LR=(30, 0, -6), el=(10, 30), mode='up')
     return keys(t, [(0, m(GUARD_D, pos=(4.4, 0), yaw=-90, mode='up')), (.3, m(GUARD_D, pos=(3.2, 0), yaw=-90, lift=2.2, AL=(-175, 0, 10), el=(80, 30), LL=(-50, 0, 6), LR=(-10, 0, -6), kn=(80, 60), T=(-8, 0, 0), mode='up'), 'out'),
-                    (.5, m(hit, pos=(2.35, 0)), 'hit'), (1.0, m(hit, pos=(-.9, 0), T=(20, 0, 6)), 'out'), (1.7, m(hit, pos=(-3.3, 0), T=(22, 0, 6)), 'out'), (2.4, m(GUARD_D, pos=(-3.4, 0), yaw=-90, mode='up'))])
+                    (.5, m(hit, pos=(2.75, 0)), 'hit'), (1.0, m(hit, pos=(-.35, 0), T=(12, 0, 6)), 'out'), (1.7, m(hit, pos=(-2.7, 0), T=(12, 0, 6)), 'out'), (2.4, m(GUARD_D, pos=(-3.4, 0), yaw=-90, mode='up'))])
 
 
 CHASE_V = 7.0
@@ -154,10 +154,16 @@ def s10b(t, side):
     hitK = dict(yaw=90, AR=(-48, 0, -4), AL=(-20, 0, 40), T=(10, 0, -6), LL=(-60, 0, -6), LR=(10, 0, 6), kn=(90, 100), el=(30, 30))
     hitD = dict(yaw=-90, AL=(-48, 0, 4), AR=(-20, 0, -40), T=(10, 0, 6), LL=(-60, 0, 6), LR=(10, 0, -6), kn=(90, 100), el=(30, 30), mode='up')
     h = hitK if side == 'K' else hitD; x = -2.35*s_
-    return keys(t, [(0, dict(h, pos=(x*2.2, 0), lift=1.0, AR=(-170, 0, -4) if side == 'K' else h['AR'], AL=(-170, 0, 4) if side == 'D' else h['AL'])),
-                    (.6, dict(h, pos=(x*1.3, 0), lift=10.5, AR=(-170, 0, -4) if side == 'K' else h['AR'], AL=(-170, 0, 4) if side == 'D' else h['AL'], el=(60, 60)), 'out'),
-                    (.9, dict(h, pos=(x, 0), lift=12.0), 'hit'), (1.4, dict(h, pos=(x*1.15, 0), lift=11.4, T=(-6, 0, 0)), 'out'),
-                    (2.4, dict(h, pos=(x*1.6, 0), lift=3.0, T=(-10, 0, 0), kn=(60, 40)), 'hit')])
+    # the leap never stops: straight up into the hit, then a rebound that keeps drifting apart and tumbling
+    p = keys(t, [(0, dict(h, pos=(x*2.2, 0), lift=1.0, AR=(-170, 0, -4) if side == 'K' else h['AR'], AL=(-170, 0, 4) if side == 'D' else h['AL'])),
+                 (.6, dict(h, pos=(x*1.3, 0), lift=10.5, AR=(-170, 0, -4) if side == 'K' else h['AR'], AL=(-170, 0, 4) if side == 'D' else h['AL'], el=(60, 60)), 'lin'),
+                 (.9, dict(h, pos=(x, 0), lift=12.0), 'out'), (1.25, dict(h, pos=(x*1.12, 0), lift=12.35, T=(-6, 0, 0)), 'out'),
+                 (2.4, dict(h, pos=(x*1.6, 0), lift=3.0, T=(-10, 0, 0), kn=(60, 40)), 'hit')])
+    if t > .9:
+        d = t-.9; px, py = p['pos']; p['pos'] = (px+x*.10*d, py)
+        p['pitch'] = p.get('pitch', 0.)-16*d; p['T'] = (p['T'][0]-5*d, p['T'][1], p['T'][2]+4*d*s_)
+        p['LL'] = (p['LL'][0]+14*d, p['LL'][1], p['LL'][2]); p['kn'] = (p['kn'][0]-10*d, p['kn'][1]+8*d)
+    return p
 def s10b_K(t): return s10b(t, 'K')
 def s10b_D(t): return s10b(t, 'D')
 
@@ -193,13 +199,13 @@ def s10_D(t):
 S = {
  1: dict(name='under-the-ice', t0=0.0, dur=2.0, key=1.9, scar=True, K=s1_K, D=s1_D,
          note='Ice level. His reflection stands alone under the ice and looks up at us. He walks in over it; it does not move with him.',
-         cam=[(0, *LOOP_CAM), (2.0, (hx+7.4, -9.2, 1.15), (hx-1.6, 0, -.5), 26, 0)]),
+         cam=[(0, *LOOP_CAM), (2.0, (hx+7.0, -9.8, 1.55), (hx-2.0, 0, .1), 29, 0)]),
  2: dict(name='the-lake', t0=2.0, dur=3.0, key=1.6, K=s2_K, D=s2_D,
          note='Long take, wide. One small figure crosses a black mirror lake under the moon. The reflection walks under him, a beat late.',
          cam=[(0, (-10, -62, 3.6), (-16, 0, 7.5), 24, 0), (3.0, (-6, -52, 3.0), (-9, 0, 6.6), 24, 0)]),
- 3: dict(name='a-beat-late', t0=5.0, dur=2.0, key=1.05, K=s3_K, D=s3_D,
+ 3: dict(name='a-beat-late', t0=5.0, dur=2.0, key=1.05, focus=11.6, K=s3_K, D=s3_D,
          note='Boots at ice level, tracking beside him. His boot lands; the reflected boot is still in the air.',
-         cam=[(0, (-5.6, -10.5, .9), (-7.0, 0, 0), 45, 0), (2.0, (1.6, -10.5, .9), (.2, 0, 0), 45, 0)]),
+         cam=[(0, (2.6, -7.2, 1.9), (-6.6, 0, -.1), 44, 0), (2.0, (9.4, -6.6, 1.7), (.3, 0, -.1), 44, 0)]),
  4: dict(name='he-stops', t0=7.0, dur=2.0, key=1.75, K=s4_K, D=s4_D,
          note='He stops and looks down. The reflection stops late, looks up at him and reaches back for its cleaver.',
          cam=[(0, (18.0, -6.4, 2.3), (3.0, 0, .6), 28, 0), (2.0, (16.0, -5.6, 2.1), (3.2, 0, .4), 28, 0)]),
@@ -214,28 +220,28 @@ S = {
  7: dict(name='cleaver-on-cleaver', t0=13.0, dur=3.0, key=.9, hole=True, K=s7_K, D=s7_D, ksword='Arm_R', dsword='Arm_L',
          fx=[dict(kind='clash', t=.86), dict(kind='clash', t=2.05), dict(kind='spray', at=(2.35, 0), t=.86), dict(kind='spray', at=(-1.95, 0), t=2.05)],
          note='One long orbiting take. The reflection strikes left-handed; the cleavers meet twice. Sparks, ice spray off their feet.',
-         cam=cam_orbit((.2, .8, 4.6), 15.5, 4.6, -125, -60, 30, dur=3.0)),
+         cam=cam_orbit((.4, .8, 4.6), 16.2, 4.6, -125, -60, 29, dur=3.0, dx=1.4)),
  8: dict(name='shoved-back', t0=16.0, dur=2.4, key=.62, hole=True, K=s8b_K, D=s8b_D, ksword='Arm_R', dsword='Arm_L',
          fx=[dict(kind='clash', t=.5), dict(kind='gouge', who='K', t=.5, t1=1.7), dict(kind='spray', at=(-2.4, 0), t=.5)],
          note='The reflection drops on him from the air. He blocks, and the blow drives him back across the ice on his heels, cutting two white grooves.',
-         cam=[(0, (.6, -14.5, 1.2), (0, 0, 4.6), 24, 0), (.5, (.2, -14.5, 1.2), (-.6, 0, 4.6), 24, 0), (2.4, (-4.6, -14.8, 1.3), (-5.6, 0, 4.2), 24, 0)], shake=(.5, .7)),
+         cam=[(0, (.6, -14.5, 1.2), (0, 0, 4.6), 24, 0), (.5, (.2, -14.5, 1.2), (-.6, 0, 4.6), 24, 0), (2.4, (-5.0, -16.6, 1.3), (-5.9, 0, 4.2), 24, 0)], shake=(.5, .4)),
  9: dict(name='the-chase', t0=18.4, dur=2.6, key=1.66, hole=True, K=s9b_K, D=s9b_D, ksword='Arm_R', dsword='Arm_L', dsdir=(0, 0, -1),
-         fx=[dict(kind='burst', at='dblade', t=tt) for tt in (.275, .825, 1.375, 1.925, 2.475)],
+         fx=[dict(kind='burst', at='dblade', t=tt, k=.9) for tt in (.275, .825, 1.375, 1.925, 2.475)],
          note='It goes under and hunts him from below. He runs; its cleaver punches up through the ice behind his heels, again and again, each time closer.',
-         cam=[(0, (12.0, -16.0, 2.2), (10.5, 0, 3.0), 26, 0), (2.6, (12.0+7.0*2.6, -16.0, 2.2), (10.5+7.0*2.6, 0, 3.0), 26, 0)]),
+         cam=[(0, (5.2, -13.0, 1.7), (9.0, 0, 2.9), 23, 0), (2.6, (6.0+7.0*2.6, -12.2, 1.6), (9.2+7.0*2.6, 0, 2.8), 23, 0)]),
  10: dict(name='moon-clash', t0=21.0, dur=2.4, key=.96, hole=True, K=s10b_K, D=s10b_D, ksword='Arm_R', dsword='Arm_L',
           fx=[dict(kind='clash', t=.9)],
           note='They leap at each other and meet high above the lake, right across the face of the moon. Then both fall away, and for a breath there is only the moon.',
-          cam=[(0, (6.4, -33.9, 2.3), (.2, .9, 15.4), 85, 0), (2.4, (6.6, -34.4, 2.1), (.2, .9, 15.0), 85, 0)]),
+          cam=[(0, (6.4, -33.9, 2.3), (.2, .9, 15.4), 76, 0), (2.4, (6.6, -34.4, 2.1), (.2, .9, 15.0), 76, 0)]),
  11: dict(name='the-flail', t0=23.4, dur=2.4, key=1.08, hole=True, K=s8_K, D=s8_D, kflail='Arm_L', dsword='Arm_L',
          fx=[dict(kind='slam', at='kflail', t=.95), dict(kind='crown', at=(hx, 0), t=2.12, h=2.2, life=1.0)],
          note='The biggest hit. He leaps and brings the flail down into the lake; a ring of ice plates tears up round him and the double is thrown back into the hole.',
-         cam=[(0, (-3.5, -19.0, 5.0), (-1.0, 0, 4.0), 22, 0), (.95, (-.6, -16.0, 5.2), (1.4, 0, 3.6), 21, 0), (2.4, (.4, -17.0, 5.0), (2.6, 0, 3.0), 21, 0)], shake=(.95, 1.0)),
+         cam=[(0, (-3.5, -19.0, 5.0), (-1.0, 0, 4.0), 22, 0), (.5, (-1.6, -17.0, 2.6), (-.6, 0, 4.6), 24, 0), (.95, (.6, -17.6, 2.3), (1.7, 0, 3.6), 24, 0), (2.4, (1.4, -17.8, 2.5), (2.5, 0, 3.2), 24, 0)], shake=(.95, 1.0)),
  12: dict(name='back-under', t0=25.8, dur=2.0, key=.5, hole=True, K=s9_K, D=s9_D,
          fx=[dict(kind='crown', at=(hx, 0), t=0., h=1.1, life=1.8), dict(kind='drops', at=(hx, 0, 1.0), t=0., n=90)],
          note='He drives it back down through the hole. Its head goes under; one reaching hand is the last thing above the black water.',
-         cam=[(0, (4.4, -13.5, 1.6), (4.9, 0, 3.6), 30, 0), (2.0, (4.9, -12.5, 1.3), (5.6, 0, 2.6), 30, 0)]),
+         cam=[(0, (5.0, -14.6, 1.6), (5.7, 0, 3.6), 29, 0), (2.0, (5.5, -13.4, 1.3), (6.2, 0, 2.6), 29, 0)]),
  13: dict(name='still-water', t0=27.8, dur=1.6, key=1.55, scar=True, K=s10_K, D=s10_D,
           note='The hole has frozen over, a white scar. He is gone. Under the ice the reflection turns to look up at us. The last frame is the first frame.',
-          cam=[(0, (hx+7.4, -9.2, 1.15), (hx-1.6, 0, -.5), 26, 0), (1.6, *LOOP_CAM)]),
+          cam=[(0, (hx+7.0, -9.8, 1.55), (hx-2.0, 0, .1), 29, 0), (1.6, *LOOP_CAM)]),
 }

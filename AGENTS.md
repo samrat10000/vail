@@ -13,13 +13,14 @@ The finished reels so far, in `showcase/`:
 | MOONFALL | 24 s | Night cliff, Veil pulls the moon down with chains of cloud | `showcase/moonfall/moonfall-720p.mp4` |
 | SKYBREAK | 30 s | Veil flies, splits the clouds, a light tunnel, catches an asteroid | `showcase/skybreak/skybreak-720p.mp4` |
 | THE LAST BOW | 18.8 s | Bare-hand fight with a vampire in a moonlit temple hall | `showcase/lastbow/lastbow.mp4` |
-| THE APPRENTICE | 27 s | Veil trains Sam's own avatar on a mountain cliff (rendering) | `showcase/apprentice/` |
+| THE APPRENTICE | 27 s | Veil trains Sam's own avatar on a mountain cliff | `showcase/apprentice/` (branch `codex/moonfall-assets`) |
+| MIRROR LAKE | 29.4 s | Kitsune fights his own reflection on a black frozen lake | `showcase/mirror-lake/mirror-lake-720p.mp4` |
 
 The queue of planned reels is in `showcase/PLANNED.md`.
 
 ## Open task on this branch
 
-**MIRROR LAKE** (Kitsune against his own reflection on a frozen lake): `tasks/mirror-lake/TASK.md`. If Sam says "do the open task", or only tells you to pull this branch, that is the task: read it fully and start at its step 1. Skip the menu in step 2 below.
+**MIRROR LAKE** is done (2026-12-22): the reel, its code and stills are in `showcase/mirror-lake/`. The brief stays in `tasks/mirror-lake/TASK.md` for reference. There is no open task on this branch now, so use the menu in step 2 below.
 
 ## Step 1. Learn the work before you speak
 

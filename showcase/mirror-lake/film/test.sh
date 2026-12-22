@@ -2,7 +2,7 @@
 # Low-res moving test of the whole reel.  bash test.sh WORK [SCALE] [SAMPLES] [STEP]
 # Renders every STEP-th frame of every shot, develops them, numbers each frame with its shot, and cuts test.mp4 at 24 fps.
 set -e
-HERE=$(cd "$(dirname "$0")" && pwd); W=${1:-/tmp/ml/test}; SC=${2:-.25}; SA=${3:-8}; ST=${4:-2}
+HERE=$(cd "$(dirname "$0")" && { pwd -W 2>/dev/null || pwd; }); W=${1:-/tmp/ml/test}; SC=${2:-.25}; SA=${3:-8}; ST=${4:-2}
 mkdir -p "$W/raw" "$W/seq"
 PY=${PY:-python3}
 SHOTS=$("$PY" -c "import importlib.util as u; s=u.spec_from_file_location('s','$HERE/shots.py'); m=u.module_from_spec(s); s.loader.exec_module(m); print(' '.join(str(n) for n in sorted(m.S)))")

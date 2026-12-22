@@ -7,6 +7,7 @@ from mathutils import Vector, Matrix, Quaternion
 
 import os
 from pathlib import Path
+import nature as NT
 # Kitsune's film-quality model. In the repository it sits at showcase/characters/kitsune/; KITSUNE overrides.
 KIT = os.environ.get('KITSUNE') or str(Path(__file__).resolve().parents[2]/'characters'/'kitsune'/'Kitsune.blend')
 MOON_AZ, MOON_EL = radians(100), radians(21)   # azimuth from +X toward +Y; the moon sits behind him for most cameras
@@ -57,95 +58,44 @@ def world():
     s1 = N.new('ShaderNodeMath'); s1.operation = 'MULTIPLY'; L.new(st.outputs[0], s1.inputs[0]); L.new(gate.outputs[0], s1.inputs[1])
     s2 = N.new('ShaderNodeMath'); s2.operation = 'MULTIPLY'; L.new(s1.outputs[0], s2.inputs[0]); L.new(hz.outputs[0], s2.inputs[1])
     s3 = N.new('ShaderNodeMath'); s3.operation = 'POWER'; s3.inputs[1].default_value = 3.; L.new(s2.outputs[0], s3.inputs[0])
-    sm = N.new('ShaderNodeMath'); sm.operation = 'MULTIPLY'; sm.inputs[1].default_value = .9; L.new(s3.outputs[0], sm.inputs[0])
+    sm = N.new('ShaderNodeMath'); sm.operation = 'MULTIPLY'; sm.inputs[1].default_value = 2.6; L.new(s3.outputs[0], sm.inputs[0])
     # moon disc and its halo
     dp = N.new('ShaderNodeVectorMath'); dp.operation = 'DOT_PRODUCT'; dp.inputs[1].default_value = MOON; L.new(cmb.outputs[0], dp.inputs[0])
     disc = N.new('ShaderNodeMapRange'); disc.inputs[1].default_value = .99985; disc.inputs[2].default_value = .99993; L.new(dp.outputs['Value'], disc.inputs[0])
     halo = N.new('ShaderNodeMapRange'); halo.inputs[1].default_value = .985; halo.inputs[2].default_value = 1.; L.new(dp.outputs['Value'], halo.inputs[0])
-    hp = N.new('ShaderNodeMath'); hp.operation = 'POWER'; hp.inputs[1].default_value = 5.; L.new(halo.outputs[0], hp.inputs[0])
+    hp = N.new('ShaderNodeMath'); hp.operation = 'POWER'; hp.inputs[1].default_value = 7.; L.new(halo.outputs[0], hp.inputs[0])
     # moon surface: soft maria
-    mn = N.new('ShaderNodeTexNoise'); mn.inputs['Scale'].default_value = 900; mn.inputs['Detail'].default_value = 4; L.new(cmb.outputs[0], mn.inputs['Vector'])
-    mm = N.new('ShaderNodeMapRange'); mm.inputs[3].default_value = 9.; mm.inputs[4].default_value = 15.; L.new(mn.outputs['Fac'], mm.inputs[0])
+    mn = N.new('ShaderNodeTexNoise'); mn.inputs['Scale'].default_value = 170; mn.inputs['Detail'].default_value = 9; mn.inputs['Roughness'].default_value = .62; L.new(cmb.outputs[0], mn.inputs['Vector'])
+    mm = N.new('ShaderNodeMapRange'); mm.inputs[1].default_value = .36; mm.inputs[2].default_value = .64; mm.inputs[3].default_value = 1.3; mm.inputs[4].default_value = 5.5; L.new(mn.outputs['Fac'], mm.inputs[0])
     md = N.new('ShaderNodeMath'); md.operation = 'MULTIPLY'; L.new(disc.outputs[0], md.inputs[0]); L.new(mm.outputs[0], md.inputs[1])
-    hm = N.new('ShaderNodeMath'); hm.operation = 'MULTIPLY'; hm.inputs[1].default_value = .10; L.new(hp.outputs[0], hm.inputs[0])
+    hm = N.new('ShaderNodeMath'); hm.operation = 'MULTIPLY'; hm.inputs[1].default_value = .035; L.new(hp.outputs[0], hm.inputs[0])
     a1 = N.new('ShaderNodeMath'); a1.operation = 'ADD'; L.new(sm.outputs[0], a1.inputs[0]); L.new(md.outputs[0], a1.inputs[1])
     a2 = N.new('ShaderNodeMath'); a2.operation = 'ADD'; L.new(a1.outputs[0], a2.inputs[0]); L.new(hm.outputs[0], a2.inputs[1])
     mc = N.new('ShaderNodeMix'); mc.data_type = 'RGBA'; mc.blend_type = 'ADD'; mc.inputs['Factor'].default_value = 1.
     L.new(ramp.outputs[0], mc.inputs[6]); cc = N.new('ShaderNodeCombineColor'); L.new(a2.outputs[0], cc.inputs[0]); L.new(a2.outputs[0], cc.inputs[1]); L.new(a2.outputs[0], cc.inputs[2])
     tint = N.new('ShaderNodeMix'); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; tint.inputs['Factor'].default_value = 1.; L.new(cc.outputs[0], tint.inputs[6]); tint.inputs[7].default_value = (.86, .92, 1., 1)
-    L.new(tint.outputs[2], mc.inputs[7]); L.new(mc.outputs[2], bg.inputs['Color']); bg.inputs['Strength'].default_value = 1.
+    L.new(tint.outputs[2], mc.inputs[7]); L.new(mc.outputs[2], bg.inputs['Color']); lp = N.new('ShaderNodeLightPath'); amb = N.new('ShaderNodeMapRange'); amb.inputs[3].default_value = SKYLIGHT; amb.inputs[4].default_value = 1.; cg = N.new('ShaderNodeMath'); cg.operation = 'MAXIMUM'
+    L.new(lp.outputs['Is Camera Ray'], cg.inputs[0]); L.new(lp.outputs['Is Transmission Ray'], cg.inputs[1]); cg2 = N.new('ShaderNodeMath'); cg2.operation = 'MAXIMUM'; L.new(cg.outputs[0], cg2.inputs[0]); L.new(lp.outputs['Is Glossy Ray'], cg2.inputs[1]); L.new(cg2.outputs[0], amb.inputs[0]); L.new(amb.outputs[0], bg.inputs['Strength'])
+SKYLIGHT = 4.5
 
 
 # ---------------------------------------------------------------- land: far mountains (and their camera-only mirror copy)
-def mountains(c, cm, seed=3):
-    rnd = random.Random(seed); m = mat('Mountain rock', (.016, .018, .022), .85)
-    nt = m.node_tree; N, L = nt.nodes, nt.links; p = N['Principled BSDF']
-    # snow on the upper slopes that face up
-    g = N.new('ShaderNodeNewGeometry'); sz = N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Normal'], sz.inputs[0])
-    pz = N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Position'], pz.inputs[0])
-    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = .012; nz.inputs['Detail'].default_value = 8; L.new(g.outputs['Position'], nz.inputs['Vector'])
-    h = N.new('ShaderNodeMath'); h.operation = 'MULTIPLY_ADD'; h.inputs[1].default_value = 180.; L.new(nz.outputs['Fac'], h.inputs[0]); L.new(pz.outputs[2], h.inputs[2])
-    hr = N.new('ShaderNodeMapRange'); hr.inputs[1].default_value = 300.; hr.inputs[2].default_value = 420.; L.new(h.outputs[0], hr.inputs[0])
-    sl = N.new('ShaderNodeMapRange'); sl.inputs[1].default_value = .45; sl.inputs[2].default_value = .75; L.new(sz.outputs[2], sl.inputs[0])
-    mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L.new(hr.outputs[0], mu.inputs[0]); L.new(sl.outputs[0], mu.inputs[1])
-    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(mu.outputs[0], mx.inputs[0]); mx.inputs[6].default_value = (.016, .018, .022, 1); mx.inputs[7].default_value = (.42, .46, .52, 1); L.new(mx.outputs[2], p.inputs['Base Color'])
-    far = m.copy(); far.node_tree.nodes['Mix'].inputs[6].default_value = (.040, .050, .070, 1); far.node_tree.nodes['Mix'].inputs[7].default_value = (.30, .36, .45, 1)
-    for ring, (r0, hmax) in enumerate(((2600, 900), (4200, 1500))):
-        bm = bmesh.new(); seg, rows = 420, 26; verts = []
-        ph = [rnd.uniform(0, 2*pi) for _ in range(6)]
-        for j in range(rows):
-            row = []
-            for i in range(seg):
-                a = 2*pi*i/seg; ridge = sum(abs(sin(a*f+ph[k]))**1.3/(k+1) for k, f in enumerate((3, 7, 13, 23, 41, 77)))
-                u = j/(rows-1); prof = math.exp(-((u-.45)/.22)**2)
-                z = hmax*prof*(.30+.70*ridge/1.6)*(.45+.55*abs(sin(a*1.3+ph[0]))*(.6+.4*sin(a*4.1+ph[3]))) - 40
-                r = r0 + 900*u + 120*sin(a*5+ph[1])
-                row.append(bm.verts.new((r*cos(a), r*sin(a), z)))
-            verts.append(row)
-        for j in range(rows-1):
-            for i in range(seg): bm.faces.new((verts[j][i], verts[j][(i+1) % seg], verts[j+1][(i+1) % seg], verts[j+1][i]))
-        me = bpy.data.meshes.new('Range'); bm.to_mesh(me); bm.free(); me.shade_smooth()
-        o = obj('Range%d' % ring, me, c, m if ring == 0 else far)
-        mo = obj('Range%d mirror' % ring, me, cm); mo.scale.z = -1; camonly(mo)
-
-
-# ---------------------------------------------------------------- ice
-def ice_material():
-    """black ice: mostly a tinted window (shows the mirrored world below), with frost patches, scratches and embedded white fracture lines."""
-    m = bpy.data.materials.new('Black ice'); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; N.clear()
-    out = N.new('ShaderNodeOutputMaterial'); tc = N.new('ShaderNodeTexCoord')
-    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (.70, .76, .82, 1)
-    fr = N.new('ShaderNodeBsdfPrincipled'); fr.inputs['Base Color'].default_value = (.30, .36, .44, 1); fr.inputs['Roughness'].default_value = .55; fr.inputs['Coat Weight'].default_value = 0.; fr.inputs['Roughness'].default_value = .72
-    # frost patches: large soft noise
-    n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = .09; n1.inputs['Detail'].default_value = 9; n1.inputs['Roughness'].default_value = .62; L.new(tc.outputs['Object'], n1.inputs['Vector'])
-    f1 = N.new('ShaderNodeMapRange'); f1.inputs[1].default_value = .62; f1.inputs[2].default_value = .86; f1.inputs[4].default_value = .30; L.new(n1.outputs['Fac'], f1.inputs[0])
-    # streaked scratches from skating wind
-    mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.6, 9., 1.); mp.inputs['Rotation'].default_value = (0, 0, radians(28)); L.new(tc.outputs['Object'], mp.inputs[0])
-    n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 3.; n2.inputs['Detail'].default_value = 12; L.new(mp.outputs[0], n2.inputs['Vector'])
-    f2 = N.new('ShaderNodeMapRange'); f2.inputs[1].default_value = .64; f2.inputs[2].default_value = .72; f2.inputs[4].default_value = .05; L.new(n2.outputs['Fac'], f2.inputs[0])
-    # fracture lines frozen inside the ice
-    vo = N.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = .45; vo.inputs['Randomness'].default_value = .9; L.new(tc.outputs['Object'], vo.inputs['Vector'])
-    f3 = N.new('ShaderNodeMapRange'); f3.inputs[1].default_value = .0035; f3.inputs[2].default_value = 0.; f3.inputs[4].default_value = 0.; L.new(vo.outputs['Distance'], f3.inputs[0])
-    a = N.new('ShaderNodeMath'); a.operation = 'MAXIMUM'; L.new(f1.outputs[0], a.inputs[0]); L.new(f2.outputs[0], a.inputs[1])
-    b = N.new('ShaderNodeMath'); b.operation = 'MAXIMUM'; L.new(a.outputs[0], b.inputs[0]); L.new(f3.outputs[0], b.inputs[1])
-    base = N.new('ShaderNodeMath'); base.operation = 'ADD'; base.inputs[1].default_value = .03; base.use_clamp = True; L.new(b.outputs[0], base.inputs[0])
-    mx = N.new('ShaderNodeMixShader'); L.new(base.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(fr.outputs[0], mx.inputs[2])
-    bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = .25; L.new(n2.outputs['Fac'], bump.inputs['Height']); L.new(bump.outputs[0], fr.inputs['Normal'])
-    L.new(mx.outputs[0], out.inputs[0]); return m
+def mountains(c, cm, seed=3): NT.mountains(c, cm, obj, camonly)
+def ice_material(): return NT.ice_material()
 
 
 def ice(c, hole=None, scar=None, seed=5):
     """the lake. Outer annulus is plain; the inner 24-unit patch is fine and can carry a jagged hole with a thick edge.
     hole: (cx, cy, r). scar: refrozen hole, white."""
-    m = ice_material(); edge = mat('Ice break', (.62, .72, .82), .35, trans=.55, ior=1.31)
+    m = ice_material(); edge = NT.broken_ice('Ice break', .9)
     bm = bmesh.new(); R0, R1, seg = 24., 9000., 160
     ring = lambda r: [bm.verts.new((r*cos(2*pi*i/seg), r*sin(2*pi*i/seg), 0)) for i in range(seg)]
     a, b = ring(R0), ring(R1)
     for i in range(seg): bm.faces.new((a[i], a[(i+1) % seg], b[(i+1) % seg], b[i]))
     me = bpy.data.meshes.new('Lake'); bm.to_mesh(me); bm.free(); lake = obj('Lake', me, c, m)
     # inner patch, polar, with optional hole
-    rnd = random.Random(seed); bm = bmesh.new(); sg, rows = 96, 40; cx, cy, hr = hole if hole else (0, 0, 0)
-    jag = [hr*(1+.28*rnd.uniform(-1, 1)) for _ in range(sg)]
+    rnd = random.Random(seed); bm = bmesh.new(); sg, rows = 220, 40; cx, cy, hr = hole if hole else (0, 0, 0)
+    jag = NT.torn(sg, hr, seed) if hole else [0]*sg
     rows_v = []
     for j in range(rows+1):
         row = []
@@ -168,13 +118,14 @@ def ice(c, hole=None, scar=None, seed=5):
     p = bpy.data.objects.new('Ice patch', me); c.objects.link(p)
     if hole:
         s = p.modifiers.new('thick', 'SOLIDIFY'); s.thickness = .55; s.offset = -1; s.material_offset_rim = 1; s.use_rim = True
-    return lake, p
+    if hole: NT.wet_rim(c, obj, cx, cy, hr)
+    NT.deep_ice(c, obj, hole); return lake, p
 
 
 def water(c, cx, cy, r, z=-.32, rough=.04):
     m = mat('Lake water', (.004, .006, .009), rough, coat=0.)
     nt = m.node_tree; N, L = nt.nodes, nt.links; p = N['Principled BSDF']; tc = N.new('ShaderNodeTexCoord')
-    w = N.new('ShaderNodeTexWave'); w.wave_type = 'RINGS'; w.inputs['Scale'].default_value = .5; w.inputs['Distortion'].default_value = 6; w.inputs['Detail'].default_value = 6
+    w = N.new('ShaderNodeTexWave'); w.wave_type = 'RINGS'; w.name = 'Rings'; w.inputs['Scale'].default_value = .55; w.inputs['Distortion'].default_value = 1.6; w.inputs['Detail'].default_value = 3; w.rings_direction = 'Z'
     mp = N.new('ShaderNodeMapping'); mp.inputs['Location'].default_value = (-cx, -cy, 0); L.new(tc.outputs['Object'], mp.inputs[0]); L.new(mp.outputs[0], w.inputs['Vector'])
     bu = N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .35; L.new(w.outputs['Fac'], bu.inputs['Height']); L.new(bu.outputs[0], p.inputs['Normal'])
     bpy.ops.mesh.primitive_circle_add(vertices=64, radius=r*1.5, fill_type='NGON', location=(cx, cy, z)); o = bpy.context.active_object; o.name = 'Hole water'
@@ -219,7 +170,7 @@ def ice_ring(c, center, r=(3.5, 7.), n=46, size=(.5, 1.6), seed=40, height=(.3, 
     for i in range(n):
         a = 2*pi*i/n + rnd.uniform(-.08, .08); rr = rnd.uniform(*r); s = rnd.uniform(*size)
         bm = bmesh.new(); pts = [bm.verts.new((rnd.uniform(-1, 1)*s, rnd.uniform(-.25, .25)*s, rnd.uniform(-1, 1)*s*1.3)) for _ in range(10)]
-        bmesh.ops.convex_hull(bm, input=pts); me = bpy.data.meshes.new('Plate'); bm.to_mesh(me); bm.free(); o = obj('Plate', me, c, m)
+        bmesh.ops.convex_hull(bm, input=pts); me = bpy.data.meshes.new('Plate'); bm.to_mesh(me); bm.free(); o = NT.chip(obj('Plate', me, c, m), s)
         u = (rr - r[0])/(r[1]-r[0]); z = height[0] + (height[1]-height[0])*(1-abs(u-.35))*rnd.uniform(.4, 1.)
         o.location = (cx + rr*cos(a), cy + rr*sin(a), z)
         o.rotation_euler = (rnd.uniform(-.4, .4), radians(rnd.uniform(25, 65)), a)
@@ -228,7 +179,7 @@ def ice_ring(c, center, r=(3.5, 7.), n=46, size=(.5, 1.6), seed=40, height=(.3, 
 def shard_mat():
     m = bpy.data.materials.get('Shard ice')
     if m: return m
-    return mat('Shard ice', (.80, .90, 1.), .12, trans=.85, ior=1.31)
+    return NT.broken_ice('Shard ice', .5)
 
 
 def shards(c, center, n=30, spread=(4, 4, 3), size=(.2, 1.1), seed=2, flat=.35, up=0.):
@@ -238,7 +189,7 @@ def shards(c, center, n=30, spread=(4, 4, 3), size=(.2, 1.1), seed=2, flat=.35, 
         bm = bmesh.new(); s = rnd.uniform(*size)
         pts = [bm.verts.new((rnd.uniform(-1, 1)*s, rnd.uniform(-1, 1)*s, rnd.uniform(-1, 1)*s*flat)) for _ in range(9)]
         bmesh.ops.convex_hull(bm, input=pts); me = bpy.data.meshes.new('Shard'); bm.to_mesh(me); bm.free()
-        o = obj('Shard', me, c, m)
+        o = NT.chip(obj('Shard', me, c, m), s)
         o.location = Vector(center) + Vector((rnd.gauss(0, spread[0]), rnd.gauss(0, spread[1]), abs(rnd.gauss(0, spread[2]))+up))
         o.rotation_euler = (rnd.uniform(0, 6.3), rnd.uniform(0, 6.3), rnd.uniform(0, 6.3)); out.append(o)
     return out
@@ -314,7 +265,7 @@ def colder(m):
     c = m.copy(); c.name = m.name + ' (mirror)'; nt = c.node_tree
     for p in [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED']:
         if 'Eye glow' in m.name:
-            p.inputs['Base Color'].default_value = (.45, .62, .78, 1); p.inputs['Emission Color'].default_value = (.55, .86, 1., 1); p.inputs['Emission Strength'].default_value = 9.; continue
+            p.inputs['Base Color'].default_value = (.45, .62, .78, 1); p.inputs['Emission Color'].default_value = (.55, .86, 1., 1); p.inputs['Emission Strength'].default_value = 26.; continue
         if 'Rune glow' in m.name:
             p.inputs['Base Color'].default_value = (.25, .01, .01, 1); p.inputs['Emission Color'].default_value = (.9, .05, .03, 1); p.inputs['Emission Strength'].default_value = 1.8; continue
         bc = p.inputs['Base Color']; t = (.46, .54, .76)

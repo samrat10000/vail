@@ -6,7 +6,7 @@
 # WORK/print/NNNNN.png     developed frames in cut order
 # WORK/mirror-lake.mp4     1080x1920, 24 fps, silent        WORK/mirror-lake-720p.mp4  phone copy
 set -e
-HERE=$(cd "$(dirname "$0")" && pwd); W=${1:?work folder}; SC=${2:-1}; SA=${3:-128}; shift $(( $# > 3 ? 3 : $# )) || true
+HERE=$(cd "$(dirname "$0")" && { pwd -W 2>/dev/null || pwd; }); W=${1:?work folder}; SC=${2:-1}; SA=${3:-128}; shift $(( $# > 3 ? 3 : $# )) || true
 : "${BLENDER:?run: source skills/vail/tools/env.sh}"; PY=${PY:-python3}
 SHOTS=${*:-$("$PY" -c "import importlib.util as u; s=u.spec_from_file_location('s',r'$HERE/shots.py'); m=u.module_from_spec(s); s.loader.exec_module(m); print(' '.join(str(n) for n in sorted(m.S)))")}
 mkdir -p "$W/frames" "$W/print"

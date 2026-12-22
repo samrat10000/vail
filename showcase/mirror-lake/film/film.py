@@ -7,10 +7,12 @@ ME = Path(__file__).resolve().parent; sys.path.insert(0, str(ME))
 import bpy, numpy as np
 from mathutils import Vector, Matrix
 import lake as L
+bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
 sp = importlib.util.spec_from_file_location('mlshots', ME/'shots.py'); SH = importlib.util.module_from_spec(sp); sp.loader.exec_module(SH)
 ARGS = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]      # works as 'python3 film.py ...' (bpy module) and 'blender -b --python film.py -- ...'
 OUT = Path(ARGS[0]); SC = float(ARGS[1]); SA = int(ARGS[2]); WANT = ARGS[3:]; OUT.mkdir(parents=True, exist_ok=True)
 GPU = os.environ.get('GPU')            # GPU=OPTIX or GPU=CUDA on an NVIDIA card (Sam's RTX 3050)
+BLUR = os.environ.get('BLUR', '1') == '1'          # motion blur; BLUR=0 turns it off
 SKIP = os.environ.get('SKIP')          # SKIP=1: leave frames that already exist (resume a stopped render)
 G = 30.                                            # gravity, units/s^2 (1 unit is about 0.21 m; a little slow for weight)
 
@@ -36,18 +38,26 @@ class Particles:
         for o in objs: o.hide_render = True
 
     def at(s, t):
-        u = t - s.t0
         for i, o in enumerate(s.o):
+            u = t - s.t0; rest = 0.                                           # each piece has its own clock
             if u < 0: o.hide_render = True; continue
             p = s.p0[i] + s.v[i]*u + np.array([0, 0, -.5*G*u*u])
-            if p[2] < 0:
-                if not s.land: o.hide_render = True; continue
+            if not s.land:
+                if p[2] < 0: o.hide_render = True; continue
+            else:
                 tl = (s.v[i][2] + math.sqrt(max(0, s.v[i][2]**2 + 2*G*s.p0[i][2])))/G     # time it lands
-                p = s.p0[i] + s.v[i]*tl*np.array([1, 1, 0]) + np.array([0, 0, .02]); p[2] = .02; u = tl
+                sl = min(max(0., u-tl), .5); slide = sl-sl*sl                              # it skids a little on the ice, then lies still
+                if u > tl: p = s.p0[i] + s.v[i]*(tl+.35*slide); p[2] = .03; u = tl
+                p[2] = max(p[2], .03); rest = min(1., max(0., (t-s.t0-tl+.10)/.16))
             o.hide_render = False; o.location = p.tolist()
             if s.stretch:
                 vel = s.v[i] + np.array([0, 0, -G*u]); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(vel.tolist()))
-            elif s.r0[i] is not None: o.rotation_euler = [a + w*u for a, w in zip(s.r0[i], s.spin[i])]
+            elif s.r0[i] is not None:
+                e_ = [a + w*u for a, w in zip(s.r0[i], s.spin[i])]
+                if rest:                                                       # thrown ice ends lying on its flat side
+                    thin = math.pi/2 if o.name.startswith('Plate') else 0.; aim = (thin+.09*math.sin(i*3.1), .09*math.sin(i*1.7), e_[2])
+                    e_ = [a+((b-a+math.pi) % (2*math.pi)-math.pi)*rest for a, b in zip(e_, aim)]
+                o.rotation_euler = e_
 
 
 def burst_dirs(rnd, n, up=(.5, 1.), speed=(4, 10)):
@@ -97,14 +107,14 @@ def run(n, times, still=False):
             print(e['kind'], 'at', c.round(2))
             big = e['kind'] == 'slam'
             FXU.append(grow(L.cracks(FX, c[0], c[1], n=20 if big else 12, rmax=12 if big else 8, rings=2 if big else 1, seed=5 if big else 3, width=.05 if big else .04), c, t0))
-            sh_ = L.shards(FX, (c[0], c[1], .1), n=40 if big else 30, spread=(.4, .4, .05), size=(.25, 1.0) if big else (.15, .6), seed=31, flat=.3)
-            FXU.append(Particles(sh_, [o.location[:] for o in sh_], burst_dirs(rnd, len(sh_), (.6, 1.3), (5, 14) if big else (3, 9)), t0, [[rnd.uniform(-9, 9) for _ in range(3)] for _ in sh_]).at)
+            sh_ = L.shards(FX, (c[0], c[1], .1), n=70 if big else 34, spread=(.4, .4, .05), size=(.10, .5) if big else (.15*e.get('k', 1), .6*e.get('k', 1)), seed=31, flat=.3)
+            FXU.append(Particles(sh_, [o.location[:] for o in sh_], burst_dirs(rnd, len(sh_), (.6, 1.3), (5, 14) if big else (3*e.get('k', 1), 9*e.get('k', 1))), t0, [[rnd.uniform(-9, 9) for _ in range(3)] for _ in sh_]).at)
             if big:
-                pl = []; L.ice_ring(FX, (c[0], c[1]), r=(.8, 1.8), n=46, size=(.3, 1.1), height=(.1, .3))
+                pl = []; L.ice_ring(FX, (c[0], c[1]), r=(.8, 1.9), n=58, size=(.2, .75), height=(.08, .22))
                 pl = [o for o in FX.objects if o.name.startswith('Plate')]
                 vv = []
                 for o in pl:
-                    d = Vector((o.location.x-c[0], o.location.y-c[1], 0)).normalized(); sp_ = rnd.uniform(9, 17); vv.append([d.x*sp_, d.y*sp_, rnd.uniform(9, 16)])
+                    d = Vector((o.location.x-c[0], o.location.y-c[1], 0)).normalized(); sp_ = rnd.uniform(9, 17); vv.append([d.x*sp_, d.y*sp_*(.45 if d.y < 0 else 1.), rnd.uniform(9, 16)])
                 FXU.append(Particles(pl, [o.location[:] for o in pl], vv, t0, [[rnd.uniform(-5, 5) for _ in range(3)] for _ in pl]).at)
                 sp_o = spark_objs(FX, 28); FXU.append(spark_run(sp_o, (c[0], c[1], .4), t0, rnd, up=True))
                 lt = L.lamp(LT, 'Hit glow', 'POINT', (c[0], c[1], 1.2), (0, 0, 0), (1, .62, .3), 0); FXU.append(flash(lt, t0, 2600))
@@ -148,21 +158,28 @@ def run(n, times, still=False):
     dset = {o.name for o in DC.objects}
     for o in scn.objects:
         if o.type == 'MESH' and o.name not in dset: RL.objects.link(o)
+    BL = bpy.data.collections.new('Body receivers')                       # the studio lamps light the bodies and the flying ice only: no square lamp glare on the lake
+    keep_ = {o.name for o in SET.objects}
+    for o in RL.objects:
+        if o.name not in keep_: BL.objects.link(o)
     def link_d(mode):
         for o in DC.objects:
             if o.type != 'MESH': continue
             want, other = (ML, RL) if mode == 'below' else (RL, ML)
             if o.name not in want.objects: want.objects.link(o)
+            if (o.name in BL.objects) != (mode != 'below'): (BL.objects.link if mode != 'below' else BL.objects.unlink)(o)
             if o.name in other.objects: other.objects.unlink(o)
             o.visible_glossy = o.visible_diffuse = mode != 'below'
+        for o in KC.objects:
+            if o.type == 'MESH': o.visible_glossy = mode != 'below'          # under the ice the double IS his reflection: no second, true one
     cam0 = s['cam'][0]; cl, ct = Vector(cam0[1]), Vector(cam0[2]); side = cl-ct; side.z = 0; side = side.normalized()
     mir = 'below' in dmodes
     def both(name, kind, loc, to, col, e, size=1.):
-        L.lamp(LT, name, kind, loc, to, col, e, size, recv=RL)
-        if mir: L.lamp(LT, name+' mirror', kind, (loc[0], loc[1], -loc[2]), (to[0], to[1], -to[2]), col, e, size, recv=ML)
-    both('Moon', 'SUN', tuple(L.MOON*200), (0, 0, 0), (.70, .80, 1.), 3.2)
-    both('Fill', 'AREA', tuple(ct+side*16+Vector((0, 0, 10))), tuple(ct+Vector((0, 0, 3))), (.62, .74, 1.), 1500, 14)
-    both('Kick', 'AREA', tuple(ct-side*20+Vector((-4, 0, 5))), tuple(ct+Vector((0, 0, 3))), (.55, .66, 1.), 2600, 10)
+        L.lamp(LT, name, kind, loc, to, col, e, size, recv=RL if kind == 'SUN' else BL)
+        if mir: L.lamp(LT, name+' mirror', kind, (loc[0], loc[1], -loc[2]), (to[0], to[1], -to[2]), col, e*(1. if kind == 'SUN' else 1.7), size, recv=ML)     # seen through ice: a little more light
+    both('Moon', 'SUN', tuple(L.MOON*200), (0, 0, 0), (.74, .84, 1.), 4.6)
+    both('Fill', 'AREA', tuple(ct+side*16+Vector((0, 0, 10))), tuple(ct+Vector((0, 0, 3))), (.62, .74, 1.), 3000, 14)
+    both('Kick', 'AREA', tuple(ct-side*20+Vector((-4, 0, 5))), tuple(ct+Vector((0, 0, 3))), (.55, .66, 1.), 6500, 8)
     # ---- camera, render settings
     cd = bpy.data.cameras.new('Cam'); cam = bpy.data.objects.new('Cam', cd); scn.collection.objects.link(cam); scn.camera = cam
     cd.sensor_fit = 'AUTO'; cd.clip_start = .1; cd.clip_end = 20000; cd.dof.use_dof = True; cd.dof.aperture_fstop = 2.8
@@ -174,22 +191,54 @@ def run(n, times, still=False):
         c.device = 'GPU'; c.denoiser = 'OPTIX' if GPU == 'OPTIX' else 'OPENIMAGEDENOISE'
     c.use_denoising = True; c.samples = SA; c.max_bounces = 8; c.transparent_max_bounces = 32; c.transmission_bounces = 8; c.sample_clamp_indirect = 4
     c.use_adaptive_sampling = True; c.adaptive_threshold = .03
-    scn.view_settings.view_transform = 'AgX'; scn.view_settings.look = 'AgX - Medium High Contrast'; scn.view_settings.exposure = 1.0
-    r.image_settings.file_format = 'PNG'; r.image_settings.color_depth = '16'
+    scn.view_settings.view_transform = 'AgX'; scn.view_settings.look = 'AgX - Medium High Contrast'; scn.view_settings.exposure = 1.2
+    r.image_settings.file_format = 'PNG'; r.image_settings.color_depth = '8'; r.dither_intensity = 1.
     rs = random.Random(n)
     for f, t in times:
         dst = OUT/(f'shot_{n:02}.png' if still else f'{n:02}_{f:03}.png')
         if SKIP and dst.exists(): continue
-        pk, pd, mode = set_t(t); link_d(mode)
-        for u in FXU: u(t)
-        v = glide(s['cam'], t); loc, tgt, lens, roll = Vector(v[:3]), Vector(v[3:6]), v[6], v[7]
-        if 'shake' in s:
-            t0, a = s['shake']; u = t-t0
-            if u > 0: k = a*math.exp(-u*7); loc += Vector((math.sin(u*71)*.35, math.sin(u*53+1)*.2, math.sin(u*89+2)*.3))*k; tgt += Vector((math.sin(u*61+3)*.25, 0, math.sin(u*47)*.25))*k
-        cam.location = loc; cam.rotation_euler = (tgt-loc).to_track_quat('-Z', 'Y').to_euler(); cam.rotation_euler.rotate_axis('Z', math.radians(roll)); cd.lens = lens
+        def everything(t):
+            pk, pd, mode = set_t(t)
+            for u in FXU: u(t)
+            v = glide(s['cam'], t); loc, tgt, lens, roll = Vector(v[:3]), Vector(v[3:6]), v[6], v[7]
+            if 'shake' in s:
+                t0, a = s['shake']; u = t-t0
+                if u > 0: k = a*math.exp(-u*7); loc += Vector((math.sin(u*71)*.35, math.sin(u*53+1)*.2, math.sin(u*89+2)*.3))*k; tgt += Vector((math.sin(u*61+3)*.25, 0, math.sin(u*47)*.25))*k
+            cam.location = loc; e_ = (tgt-loc).to_track_quat('-Z', 'Y').to_euler(); e_.rotate_axis('Z', math.radians(roll)); cam.rotation_euler = e_; cd.lens = lens
+            wt = bpy.data.materials.get('Lake water')
+            if wt: wt.node_tree.nodes['Rings'].inputs['Phase Offset'].default_value = -9.*(t+s['t0'])       # rings run outwards
+            return pk, pd, mode, loc
+        MOV = [cam]+[o for R, J in ((K, JK), (D, JD)) for o in [R[n_] for n_ in L.JOINTS]+[j.low for j in J.values()]]+[o for o in FX.objects if o.parent is None]
+        fr = f+10; scn.frame_set(fr); A_ = C_ = None
+        if BLUR: everything(max(0., t-1/SH.FPS)); A_ = snap(MOV); everything(t+1/SH.FPS); C_ = snap(MOV)
+        pk, pd, mode, loc = everything(t); link_d(mode); keyed = key_blur(MOV, fr, A_, snap(MOV), C_) if BLUR else []
+        r.use_motion_blur = BLUR; r.motion_blur_shutter = .36
         bpy.context.view_layer.update()
-        hd = (K['Head'] if pk else D['Head']).matrix_world.translation; cd.dof.focus_distance = (hd-loc).length
+        hd = (K['Head'] if pk else D['Head']).matrix_world.translation; cd.dof.focus_distance = s.get('focus') or (hd-loc).length
         r.filepath = str(dst); bpy.ops.render.render(write_still=True); print('DONE', n, f, flush=True)
+        for o in keyed: o.animation_data_clear()
+
+
+def snap(objs):
+    """where everything is right now: (location, rotation, scale, hidden)"""
+    return [(o.location.copy(), (o.rotation_quaternion if o.rotation_mode == 'QUATERNION' else o.rotation_euler).copy(), o.scale.copy(), o.hide_render) for o in objs]
+
+
+def key_blur(objs, f, A, B, C):
+    """keys on f-1, f, f+1 so Cycles can blur the move. A thing that appears, vanishes, wraps or flips keeps still instead of streaking."""
+    out = []
+    for o, a, b, c in zip(objs, A, B, C):
+        if b[3]: continue
+        fix = lambda q: b if q[3] or (q[0]-b[0]).length > 2.5 or q[2].z*b[2].z < 0 else q
+        a, c = fix(a), fix(c); quat = o.rotation_mode == 'QUATERNION'; path = 'rotation_quaternion' if quat else 'rotation_euler'
+        if all((x[0]-b[0]).length < 1e-5 and (x[2]-b[2]).length < 1e-5 and sum(abs(p-q) for p, q in zip(x[1], b[1])) < 1e-5 for x in (a, c)): continue
+        for k, q in ((f-1, a), (f+1, c), (f, b)):
+            rot = q[1].copy()
+            if quat and rot.dot(b[1]) < 0: rot.negate()
+            o.location = q[0]; setattr(o, path, rot); o.scale = q[2]
+            for pth in ('location', path, 'scale'): o.keyframe_insert(pth, frame=k)
+        out.append(o)
+    return out
 
 
 def drop_objs(c, k):
