@@ -86,3 +86,77 @@ Single finished widescreen 16:9 image, edge to edge, largest resolution. Fix the
 Inputs — designs/family.png, A10-lineup
 
 Single finished widescreen 16:9 image, edge to edge, largest resolution. A haunting final cinematic frame. Only Mira, the small girl in yellow cable knit, straight glossy black bob with tiny sunflower clip, navy school backpack, charcoal block trousers and boots. Full body from behind near center left standing on the floor, her left square hand touching left wall mid tap. Low child height single vanishing point perspective. A very narrow modest lived-in 2030 apartment hallway has impossibly stretched a HUNDRED METRES. Incredible long uninterrupted run of worn honey oak floorboards, cream painted walls, elongated baseboards, repeated recessed ceiling lights diminishing to a pinpoint. A SINGLE TINY distant bright square of cold daylight outlining the apartment front door at the vanishing point, everything leads there. No nearer doors. Warm kitchen light spills from behind camera, rain-blue window reflections. Modern black glass smart home intercom with tiny green status LED on near wall and built-in floor-level LED guide strips. No people besides Mira, no red wrist thread, no visible face. Quiet uncanny emotional realism. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A01-veil-before-turnaround
+
+Inputs — A10-lineup, refs-v2/red-thread.jpg
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Exactly four complete full length views in one row front, side, back, three-quarter front. Feet aligned, arms slightly away from body. Replicate just the specified person from the lineup with identical hair and garments, no other person. Sixth from left Veil black messy fringe over entirely blank smooth face, hood down, charcoal zip hoodie thin dull gold seams, dark work trousers and black work boots. Remove pack and harness entirely. Thick two rows soft red knitted band only anatomical LEFT wrist, screen right in front and three-quarter, screen left in rear, show his left side facing screen left in profile. No ends charm knot or metal cuff. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A02-veil-before-details
+
+Inputs — A01-veil-before-turnaround, refs-v2/red-thread.jpg
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Veil before transformation. Separate enlarged detail studies on one grey ground of the zip hoodie with thin dull gold stitching, ribbed cuff with thick knitted double red cotton bracelet on left wrist with flat square hand, black boots, complete head front and profile showing black fringe and blank featureless skin. No metal wrist guard or charm. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A03-mira-turnaround
+
+Inputs — A10-lineup, E25-the-door
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Exactly four complete full length views in one row front, side, back, three-quarter front. Feet aligned, arms slightly away from body. Replicate just the specified person from the lineup with identical hair and garments, no other person. Seventh from left Mira, yellow cable knit and black bob hiding eyes, completely blank skin face. Small sunflower clip on her right temple. Navy schoolbag with brown leather buckles per rear reference. No red anywhere. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+Inputs — previous draft of A03-mira-turnaround
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Remove sunflower on SECOND figure only (side view) since hidden on far temple. Keep sunflower on first and fourth views. Preserve everything else. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A04-tess-turnaround
+
+Inputs — A10-lineup
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Exactly four complete full length views in one row front, side, back, three-quarter front. Feet aligned, arms slightly away from body. Replicate just the specified person from the lineup with identical hair and garments, no other person. Tess first woman burgundy rescue coat brass shoulder plates high bun body camera. Relaxed painted expression. No wrist accessories. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A05-bram-turnaround
+
+Inputs — A10-lineup
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Exactly four complete full length views in one row front, side, back, three-quarter front. Feet aligned, arms slightly away from body. Replicate just the specified person from the lineup with identical hair and garments, no other person. Bram second broadest bald deep brown bearded man orange work jacket tool harness. Relaxed painted expression. No wrist accessories. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A06-ines-turnaround
+
+Inputs — A10-lineup
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Exactly four complete full length views in one row front, side, back, three-quarter front. Feet aligned, arms slightly away from body. Replicate just the specified person from the lineup with identical hair and garments, no other person. Ines third woman cobalt blue rain shell long braid over her right shoulder no shawl. Relaxed painted expression. No wrist accessories. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A07-kit-turnaround
+
+Inputs — A10-lineup
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Exactly four complete full length views in one row front, side, back, three-quarter front. Feet aligned, arms slightly away from body. Replicate just the specified person from the lineup with identical hair and garments, no other person. Kit fourth young man curly hair yellow jacket climbing harness smart visor pushed up. Relaxed painted expression. No wrist accessories. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A08-yuna-turnaround
+
+Inputs — A10-lineup
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Exactly four complete full length views in one row front, side, back, three-quarter front. Feet aligned, arms slightly away from body. Replicate just the specified person from the lineup with identical hair and garments, no other person. Yuna fifth woman silver crop sea-green medic jacket white sling bag. Relaxed painted expression. No wrist accessories. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A09-crew-faces
+
+Inputs — A04-tess-turnaround, A05-bram-turnaround, A06-ines-turnaround, A07-kit-turnaround, A08-yuna-turnaround
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Exactly 30 separate heads in perfectly aligned FIVE horizontal rows of SIX heads each. Straight frontal painted faces. One identity per row in order of inputs: Tess bun, Bram bald beard, Ines braid, Kit curly raised visor, Yuna silver crop. Each row shows these six expressions in order calm, talking, smiling, worried, shocked, grieving. No bodies, no grid lines, no labels. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A11-transformation
+
+Inputs — A01-veil-before-turnaround, refs-v2/veil-final.jpg, refs-v2/veil-closeup.jpg, refs-v2/red-thread.jpg
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Five full front figures on one baseline, five sequential transformation steps of same faceless man, no pack. 1 first reference. 2 gold stitches illuminate. 3 fabric unfolds into hood and scarf. 4 riveted iron bands close on wrists. 5 exactly final hooded black outfit second reference, torn scarf, white fringe, blue chest star. ALL FIVE wear thick red knitted double band only viewer RIGHT wrist, no ends knot or charm. Blank skin throughout. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+Inputs — previous draft of A11-transformation, refs-v2/veil-final.jpg, refs-v2/red-thread.jpg
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Only change trousers and boots of far right white haired final character. Remove all cargo pockets and bulky boots on him, match straight blocky plain dark fabric legs with subtle gold grid seams and low flat black soles in second input. Keep both rows of thick red knit on viewer right wrist with no tails charm knot. Preserve five whole figures. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## A12-city-people
+
+Inputs — E01-bus, A10-lineup
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Ten different 2030 ordinary Halden citizens in one full length line on one baseline with relaxed painted faces and different ages and skin tones. Two students, three workers, three fans, a judge in smart charcoal jacket, and lastly the first image bus lifting teen in teal varsity jacket. No crew, no bus or setting, no red on wrists. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.

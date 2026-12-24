@@ -18,3 +18,25 @@ Measurements and lens heights are proposed build targets, not measurements taken
 - **E20-he-stays** — Iron link 0.12 m against rusted restraint. Still water radius 2 m. Upper rear light, camera 0.7 m. Gap hard to resolve at hand contact, hand blocks show seams. Recheck with B01.
 
 - **E25-the-door** — Hall 100 × 1.6 m. Oak, plaster and knit. Kitchen light behind left, camera 1 m.
+
+- **A01-veil-before-turnaround** — 1.78 m charcoal cotton and canvas. Soft front-left light, camera 0.9 m.
+
+- **A02-veil-before-details** — 0.07 m double cotton knit, rubber boots. Soft front-left light, camera 0.9 m.
+
+- **A03-mira-turnaround** — 1.55 m cable knit, canvas satchel. Clip on her right, adjust E25 in final pass. Soft front-left light, camera 0.9 m.
+
+- **A04-tess-turnaround** — 1.84 m nylon, brass finish plates. Soft front-left light, camera 0.9 m.
+
+- **A05-bram-turnaround** — 1.82 m coated canvas, steel tools. Soft front-left light, camera 0.9 m.
+
+- **A06-ines-turnaround** — 1.73 m cobalt laminate. Soft front-left light, camera 0.9 m.
+
+- **A07-kit-turnaround** — 1.81 m nylon, polycarbonate visor. Soft front-left light, camera 0.9 m.
+
+- **A08-yuna-turnaround** — 1.72 m nylon and white canvas. Soft front-left light, camera 0.9 m.
+
+- **A09-crew-faces** — Painted faces 0.32 m wide. Talking reads close to smiling. Soft front-left light, camera 1.6 m.
+
+- **A11-transformation** — 1.78–1.83 m woven cloth and riveted iron. Lower knit partly hidden by cuff. Use original model at finish. Soft front-left light, camera 0.9 m.
+
+- **A12-city-people** — 1.5–1.85 m cotton, wool and workwear. Soft front-left light, camera 0.9 m.
