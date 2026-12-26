@@ -1,0 +1,144 @@
+1A_0|Judge|Nine thousand kilos!
+1A_1|VO|In my city, everybody can lift something.
+1B_0|Judge|Ten! Eleven! Somebody stop this kid!
+1C_0|Judge|Eleven thousand, four hundred!
+1C_1|VO|Your number is your life.
+1D_0|Judge|Okay. Follow that. Next!
+1D_1|VO|This is me. This is what I can lift.
+1E_0|VO|One broken link from an old chain.
+1F_0|VO|Zero point nine kilos.
+1G_0|Judge|Sir, you can try again.
+1G_1|Veil|What time do you need the floor cleaned?
+1G_2|Judge|Why?
+1G_3|Veil|I'm on cleanup.
+1H_0|VO|So I took the job nobody wants.
+1H_1|VO|I became a carrier.
+2A_0|Mira|You sleep like a broken chair.
+2B_0|Mira|Two million people watched you drop it.
+2C_0|Veil|Two million and one.
+2C_1|Mira|I didn't laugh.
+2D_0|VO|My sister. Mira.
+2D_1|Mira|No water again. Whole building.
+2E_0|Mira|This is our last glass.
+2E_1|Mira|It goes in your bottle. You work.
+2K_0|Veil|Deepwell. They need a carrier.
+2K_1|Mira|Say yes. We need water money.
+2F_0|Mira|And take your lunch.
+2F_1|Veil|The hook. It broke.
+2G_0|Mira|Then use your link.
+2G_1|Veil|It's too weak. You saw the video.
+2G_2|Mira|Give me the link.
+2G_3|Veil|It doesn't hold anything.
+2H_0|Mira|It holds lunch.
+2I_0|Mira|Home for dinner?
+2I_1|Veil|When am I not?
+2J_0|VO|Two taps means: are you there?
+2J_1|VO|One long scrape means: I'm here.
+3A_0|VO|Six of us. Tess leads. Bram lifts. Ines flies.
+3A_1|VO|Yuna keeps us breathing. Kit goes first.
+3A_2|VO|And I carry the ropes.
+3A_3|Tess|Something is blocking the deep intake. We clear it. We come home.
+3B_0|Kit|You're point nine guy.
+3B_1|Veil|I'm the carrier.
+3C_0|Bram|Check your buckles. Then check them again.
+3D_0|Kit|Scanner says it's good.
+3D_1|Veil|Scanner's not going to be hanging on it.
+3E_0|Kit|Okay. That was my rope.
+3F_0|Tess|How long for another one?
+3F_1|Veil|Eight minutes.
+3F_2|Tess|Take ten.
+3F_3|Tess|Six go down. Six come back.
+3G_0|Kit|Ten minutes, he said. It was seven.
+4A_0|Kit|How deep does this thing go?
+4A_1|Tess|Deeper than anyone paid for.
+4B_0|Kit|What's that?
+4B_1|Veil|My sister. Two means, still there?
+4B_2|Kit|What do you say back?
+4C_0|Kit|I am stealing that.
+4D_0|Bram|Big hole for a small leak.
+4E_0|Kit|The plans say three metres down, then rock.
+4E_1|Veil|And?
+4E_2|Kit|I'm still waiting for the bottom.
+4F_0|VO|Water does not fall up.
+4F_1|Kit|Veil? You okay?
+5A_0|Bram|One bolt. Then we all go home.
+5B_0|Bram|Move! Move, move, move!
+5B_1|VO|They had lived down there for a hundred years.
+5C_0|Ines|Something scared them.
+5C_1|Veil|They're not coming in. They're getting out.
+5D_0|Tess|Ines, put it down!
+5D_1|Ines|That's not me.
+5E_0|Bram|Winches are gone!
+5E_1|Tess|Hold on to something!
+5F_0|Tess|I've got it! I've got it. Nobody touch me.
+6A_0|Kit|Tess!
+6B_0|VO|A carrier has one job.
+6C_0|Veil|I've got the rope. I've got it.
+6D_0|Kit|Veil! Are you there?
+6E_0|VO|Two pulls. Are you there?
+6E_1|VO|One long pull. I'm here.
+6F_0|Tess|Can you see him?
+6F_1|Veil|No.
+6F_2|Bram|Then how do you know he's alive?
+6F_3|Veil|He just asked if I'm still here.
+6G_0|Bram|Pull! Again! Pull!
+6G_1|Tess|Do not let go of that rope!
+6H_0|Kit|You answered.
+6H_1|Veil|You asked.
+6I_0|VO|I hung my lunch on an old iron loop.
+6I_1|VO|And the whole well felt it.
+6J_0|Veil|Did you see that? The water stopped.
+7A_0|Tess|The roof! Back! Get back!
+7A_1|VO|Then the roof came down.
+7A_2|Ines|That isn't rock behind there.
+7B_0|Yuna|What are they?
+7B_1|Kit|They're chained up.
+7P_0|Ines|How many are there?
+7P_1|Bram|Who chains up something like that?
+7G_0|Kit|It's the same iron as yours.
+7G_1|Veil|Mine is the piece that broke off.
+7C_0|Tess|Everybody back. Slowly.
+7D_0|Bram|It has no face. How is it looking at him?
+7E_0|Kit|Veil. Move again.
+7E_1|Veil|Why me?
+7E_2|Kit|It's following you.
+7F_0|Kit|It's bowing. To you.
+7F_1|VO|Nobody had ever bowed to me.
+8A_0|Bram|Something else just woke up.
+8B_0|Tess|Down is sideways! Grab something!
+8B_1|Kit|I got you! I got you!
+8C_0|VO|Everything was falling. Everything. Except my lunch.
+8D_0|VO|My link was holding the box. Near it, down was still down.
+8D_1|Veil|It's the link! It holds the floor!
+8E_0|Tess|The lift! Go! Go!
+8E_1|VO|Someone had to stay and hold it.
+8F_0|Kit|Come on!
+8F_1|Veil|If I let go, you fall.
+8F_2|Kit|How long can it hold?
+8F_3|Veil|Long enough.
+8G_0|Ines|It's building something above him!
+8G_1|Tess|Veil! Move! Now!
+8H_0|Yuna|It's trying to save him.
+8I_0|VO|Six go down. Six come back.
+8I_1|VO|Five in the lift. Good enough.
+8J_0|Tess|Veil! Let go!
+8J_1|Kit|No.
+9A_0|Kit|Veil?
+9A_1|Kit|Veil!
+9B_0|Tess|Is he breathing?
+9B_1|Yuna|No.
+9B_2|Tess|Then make him!
+9C_0|Kit|Two taps. Are you there?
+9C_1|Yuna|Kit. Stop.
+9C_2|Kit|Answer me.
+9D_0|VO|I was dead for four minutes.
+9D_1|VO|Then something remembered my name.
+10A_0|Mira|Come on. Pick up. Pick up.
+10B_0|Mira|Veil? Is that you?
+10B_1|Mira|What?
+10C_0|Mira|No. No, that is a hallway. It is just a hallway.
+10F_0|Mira|Veil!
+10F_1|VO|I told her I would be home for dinner.
+10G_0|Mira|That's mine. I dropped it back there.
+10H_0|Mira|There is no kitchen.
+10D_0|Mira|...Veil?

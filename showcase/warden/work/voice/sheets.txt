@@ -1,0 +1,68 @@
+## VO | Callum (narrator) | 1A_1 1C_1 1D_1 1E_0 1F_0 1H_0 1H_1 2D_0
+[calm] In my city, everybody can lift something. [flat] Your number is your life. [dry] This is me. This is what I can lift. [quiet] One broken link from an old chain. [dry] Zero point nine kilos. [tired] So I took the job nobody wants. [quiet pride] I became a carrier. [warm] My sister. Mira.
+
+## VO | Callum (narrator) | 2J_0 2J_1 3A_0 3A_1 3A_2 4F_0 5B_1
+[soft] Two taps means: are you there? [soft] One long scrape means: I'm here. [dry] Six of us. Tess leads. Bram lifts. Ines flies. [calm] Yuna keeps us breathing. Kit goes first. [dry] And I carry the ropes. [uneasy] Water does not fall up. [dark] They had lived down there for a hundred years.
+
+## VO | Callum (narrator) | 6B_0 6E_0 6E_1 6I_0 6I_1 7A_1 7F_1
+[determined] A carrier has one job. [quiet] Two pulls. Are you there? [quiet, firm] One long pull. I'm here. [low] I hung my lunch on an old iron loop. [awed] And the whole well felt it. [dark] Then the roof came down. [moved] Nobody had ever bowed to me.
+
+## VO | Callum (narrator) | 8C_0 8D_0 8E_1 8I_0 8I_1 9D_0
+[breathless] Everything was falling. Everything. Except my lunch. [realising] My link was holding the box. Near it, down was still down. [quiet] Someone had to stay and hold it. [quiet] Six go down. Six come back. [at peace] Five in the lift. Good enough. [very quiet] I was dead for four minutes.
+
+## VO | Callum (narrator) | 9D_1 10F_1
+[quiet, awed] Then something remembered my name. [sad] I told her I would be home for dinner.
+
+## Veil | Callum | 1G_1 1G_3 2C_0 2K_0 2F_1 2G_1 2G_3 2I_1 3B_1
+[calm] What time do you need the floor cleaned? [deadpan] I'm on cleanup. [dry] Two million and one. [reading] Deepwell. They need a carrier. [tired] The hook. It broke. [low] It's too weak. You saw the video. [quiet] It doesn't hold anything. [warm, smiling] When am I not? [flat] I'm the carrier.
+
+## Veil | Callum | 3D_1 3F_1 4B_1 4E_1 5C_1 6C_0 6F_1 6F_3
+[dry] Scanner's not going to be hanging on it. [calm] Eight minutes. [soft] My sister. Two means, still there? [flat] And? [realising] They're not coming in. They're getting out. [straining] I've got the rope. I've got it. [straining] No. [straining, certain] He just asked if I'm still here.
+
+## Veil | Callum | 6H_1 6J_0 7G_1 7E_1 8D_1 8F_1 8F_3
+[out of breath, warm] You asked. [whispers] Did you see that? The water stopped. [realising] Mine is the piece that broke off. [whispers] Why me? [shouting] It's the link! It holds the floor! [straining] If I let go, you fall. [calm, straining] Long enough.
+
+## Kit | Liam | 3B_0 3D_0 3E_0 3G_0 4A_0 4B_0 4B_2 4C_0
+[excited] You're point nine guy. [confident] Scanner says it's good. [shocked, quiet] Okay. That was my rope. [joking] Ten minutes, he said. It was seven. [nervous] How deep does this thing go? [curious] What's that? [curious] What do you say back? [grinning] I am stealing that.
+
+## Kit | Liam | 4E_0 4E_2 4F_1 6A_0 6D_0 6H_0 7B_1 7G_0
+[joking] The plans say three metres down, then rock. [uneasy] I'm still waiting for the bottom. [worried] Veil? You okay? [screaming] Tess! [scared, shouting] Veil! Are you there? [out of breath] You answered. [awed] They're chained up. [awed] It's the same iron as yours.
+
+## Kit | Liam | 7E_0 7E_2 7F_0 8B_1 8F_0 8F_2 8J_1 9A_0 9A_1 9C_0
+[whispers] Veil. Move again. [awed] It's following you. [awed] It's bowing. To you. [straining, shouting] I got you! I got you! [pleading, shouting] Come on! [scared] How long can it hold? [whispers, broken] No. [small voice] Veil? [screaming] Veil! [crying] Two taps. Are you there?
+
+## Kit | Liam | 9C_2
+[crying, begging] Answer me.
+
+## Tess | Matilda | 3A_3 3F_0 3F_2 3F_3 4A_1 5D_0 5E_1
+[commanding] Something is blocking the deep intake. We clear it. We come home. [commanding] How long for another one? [calm] Take ten. [serious] Six go down. Six come back. [low] Deeper than anyone paid for. [shouting] Ines, put it down! [shouting] Hold on to something!
+
+## Tess | Matilda | 5F_0 6F_0 6G_1 7A_0 7C_0 8B_0 8E_0
+[straining, shouting] I've got it! I've got it. Nobody touch me. [urgent] Can you see him? [shouting] Do not let go of that rope! [screaming] The roof! Back! Get back! [whispers] Everybody back. Slowly. [shouting] Down is sideways! Grab something! [shouting] The lift! Go! Go!
+
+## Tess | Matilda | 8G_1 8J_0 9B_0 9B_2
+[screaming] Veil! Move! Now! [screaming] Veil! Let go! [urgent] Is he breathing? [shouting, breaking] Then make him!
+
+## Bram | Brian | 3C_0 4D_0 5A_0 5B_0 5E_0 6F_2 6G_0
+[gruff] Check your buckles. Then check them again. [gruff] Big hole for a small leak. [straining] One bolt. Then we all go home. [shouting, panicked] Move! Move, move, move! [shouting] Winches are gone! [doubtful] Then how do you know he's alive? [shouting] Pull! Again! Pull!
+
+## Bram | Brian | 7P_1 7D_0 8A_0
+[low, afraid] Who chains up something like that? [low, afraid] It has no face. How is it looking at him? [low, afraid] Something else just woke up.
+
+## Ines | Lily | 5C_0 5D_1 7A_2 7P_0 8G_0
+[whispers] Something scared them. [frightened] That's not me. [frightened] That isn't rock behind there. [whispers] How many are there? [shouting] It's building something above him!
+
+## Yuna | Lily (softer) | 7B_0 8H_0 9B_1 9C_1
+[whispers] What are they? [awed] It's trying to save him. [crying] No. [softly] Kit. Stop.
+
+## Mira | choose: young girl | 2A_0 2B_0 2C_1 2D_1 2E_0 2E_1 2K_1 2F_0
+[teasing] You sleep like a broken chair. [worried] Two million people watched you drop it. [soft] I didn't laugh. [sighs] No water again. Whole building. [serious] This is our last glass. [firm] It goes in your bottle. You work. [quick] Say yes. We need water money. [warm] And take your lunch.
+
+## Mira | choose: young girl | 2G_0 2G_2 2H_0 2I_0 10A_0 10B_0 10B_1 10C_0 10F_0
+[firm] Then use your link. [firm] Give me the link. [proud] It holds lunch. [hopeful] Home for dinner? [worried] Come on. Pick up. Pick up. [hopeful] Veil? Is that you? [confused] What? [trying to stay calm] No. No, that is a hallway. It is just a hallway. [screaming] Veil!
+
+## Mira | choose: young girl | 10G_0 10H_0 10D_0
+[frightened] That's mine. I dropped it back there. [whispers, afraid] There is no kitchen. [whispers, trembling] ...Veil?
+
+## Judge | choose: stadium announcer | 1A_0 1B_0 1C_0 1D_0 1G_0 1G_2
+[excited announcer, shouting] Nine thousand kilos! [shouting, amazed] Ten! Eleven! Somebody stop this kid! [shouting] Eleven thousand, four hundred! [amused] Okay. Follow that. Next! [awkward] Sir, you can try again. [confused] Why?

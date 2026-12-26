@@ -1,0 +1,222 @@
+# Episode 1, version 3: shot and dialogue list
+
+102 shots, 10:46. Made from showcase/warden/film/cut3.py on 25 December 2026.
+
+- **0:00 1A** (5.6 s, 2 camera angles) A bus is already in the air
+  - Judge: "Nine thousand kilos!"
+- **0:05 1B** (4.2 s, 2 camera angles) The score climbs
+  - Judge: "Ten! Eleven! Somebody stop this kid!"
+- **0:09 1C** (5.1 s, 2 camera angles) It drops one metre and stops dead
+  - Judge: "Eleven thousand, four hundred!"
+- **0:14 1D** (5.8 s, 2 camera angles) Same platform, small man
+  - Judge: "Okay. Follow that. Next!"
+- **0:20 1E** (4.6 s, 1 camera angles) The link bounces twice. All sound cuts on the second bounce
+- **0:25 1F** (4.3 s, 1 camera angles) 0.9 KG
+- **0:29 1G** (8.3 s, 3 camera angles) No self pity. Dry
+  - Judge: "Sir, you can try again."
+  - Veil: "What time do you need the floor cleaned?"
+  - Judge: "Why?"
+  - Veil: "I'm on cleanup."
+- **0:37 1H** (6.0 s, 2 camera angles) Empty stadium. He mops under his own number
+- **0:43 2A** (4.3 s, 2 camera angles) Before sunrise. Asleep in his work clothes
+  - Mira: "You sleep like a broken chair."
+- **0:48 2B** (5.4 s, 2 camera angles) 2.1M views. "0.9 guy." His clip on her cracked phone
+  - Mira: "Two million people have no jobs."
+- **0:53 2C** (5.2 s, 2 camera angles) She turns the phone face down
+  - Veil: "You're up early."
+  - Mira: "You're up late."
+- **0:58 2D** (4.7 s, 1 camera angles) The tap coughs and runs dry
+  - Mira: "Seriously? Again?"
+- **1:03 2E** (5.6 s, 2 camera angles) Last glass goes in his bottle. She hides the empty one
+  - Mira: "Full bottle. Don't argue."
+- **1:09 2F** (6.0 s, 1 camera angles) DEEPWELL. CARRIER NEEDED. 40 MIN. The lunch clip snaps
+  - Veil: "No. No, no. Not today."
+- **1:15 2G** (9.0 s, 4 camera angles) Test still 2: kitchen
+  - Mira: "Give me the link."
+  - Veil: "You saw the video."
+  - Mira: "Everyone saw the video. Give me the link."
+  - Veil: "It doesn't hold anything."
+- **1:24 2H** (7.6 s, 3 camera angles) She lets go. It stays
+  - Mira: "It holds lunch."
+- **1:31 2I** (5.8 s, 1 camera angles) The door shuts
+  - Mira: "Home for dinner?"
+  - Veil: "When am I not?"
+- **1:37 2J** (7.6 s, 1 camera angles) Two taps. One long scrape answers. She smiles
+- **1:45 3A** (10.1 s, 4 camera angles) The crew, in one line
+  - Ines: "Three districts with no water now."
+  - Tess: "Something is blocking the deep intake. We clear it. We come home."
+  - Bram: "She makes it sound like laundry."
+- **1:55 3B** (5.2 s, 2 camera angles) Kit stares. Veil does not move
+  - Kit: "You're point nine guy."
+  - Veil: "I'm the carrier."
+- **2:00 3C** (4.5 s, 2 camera angles) Deepwell entrance. Buckles make a rhythm
+  - Bram: "Check your buckles. Then check them again."
+- **2:04 3D** (6.2 s, 2 camera angles) Green light. His hands say no
+  - Kit: "Scanner says it's good."
+  - Veil: "Scanner's not going to be hanging on it."
+- **2:11 3E** (4.9 s, 2 camera angles) The core splits open. All sound stops
+  - Kit: "Okay. That was my rope."
+- **2:15 3F** (9.2 s, 4 camera angles) She looks at the rope, then at him
+  - Tess: "How long for another one?"
+  - Veil: "Eight minutes."
+  - Tess: "Take ten."
+  - Tess: "Six go down. Six come back."
+- **2:25 3G** (4.8 s, 1 camera angles) Six walk in
+  - Kit: "Ten minutes, he said. It was seven."
+- **2:29 4A** (6.0 s, 2 camera angles) Down. Rings of light pass
+  - Kit: "How deep does this thing go?"
+  - Tess: "Deeper than anyone paid for."
+- **2:35 4B** (7.8 s, 3 camera angles) He taps back without thinking
+  - Kit: "What's that?"
+  - Veil: "My sister. Two means, still there?"
+  - Kit: "What do you say back?"
+- **2:43 4C** (7.0 s, 2 camera angles) One long scrape. Kit tries it and grins
+  - Kit: "I am stealing that."
+- **2:50 4D** (6.2 s, 2 camera angles) First look at the whole shaft
+  - Bram: "Big hole for a small leak."
+- **2:56 4E** (8.8 s, 3 camera angles) His smile goes
+  - Kit: "The plans say three metres down, then rock."
+  - Veil: "And?"
+  - Kit: "I'm still waiting for the bottom."
+- **3:05 4F** (6.0 s, 1 camera angles) A drop falls upward. Only we see it
+- **3:11 5A** (6.6 s, 2 camera angles) A pearl animal is jammed in the grille
+  - Bram: "One bolt. Then we all go home."
+- **3:18 5B** (6.3 s, 1 camera angles) It rushes past. Then dozens more
+  - Bram: "Move! Move, move, move!"
+- **3:24 5C** (5.9 s, 2 camera angles) He reads it before anyone
+  - Ines: "Something scared them."
+  - Veil: "They're not coming in. They're getting out."
+- **3:30 5D** (8.2 s, 3 camera angles) The whole pool climbs through the lights
+  - Tess: "Ines, put it down!"
+  - Ines: "That's not me."
+- **3:38 5E** (5.3 s, 2 camera angles) Drones drop. Winches spin the wrong way
+  - Bram: "Winches are gone!"
+- **3:44 5F** (8.8 s, 2 camera angles) She holds up the whole shaft. She cannot let go
+  - Tess: "I've got it! I've got it. Nobody touch me."
+- **3:52 6A** (4.0 s, 1 camera angles) The floor opens under Kit. His motor line is dead
+  - Kit: "Tess!"
+- **3:56 6B** (4.0 s, 1 camera angles) He drops his pack and dives
+- **4:00 6C** (5.5 s, 2 camera angles) Test still 1: rope. Plain black below
+  - Veil: "I've got the rope. I've got it."
+- **4:06 6D** (5.2 s, 2 camera angles) Two short jerks on the rope
+- **4:11 6E** (7.4 s, 1 camera angles) He shuts out everything. One long pull. No other sound
+- **4:19 6F** (9.0 s, 3 camera angles) The line of the episode
+  - Tess: "Can you see him?"
+  - Veil: "No."
+  - Bram: "Then how do you know he's alive?"
+  - Veil: "He just asked if I'm still here."
+- **4:28 6G** (8.8 s, 2 camera angles) Together they haul him over the edge
+  - Bram: "Pull! Again! Pull!"
+- **4:36 6H** (5.6 s, 3 camera angles) New beat: the two of them, alone for ten seconds
+  - Kit: "You answered."
+  - Veil: "You asked."
+- **4:42 6I** (6.0 s, 1 camera angles) The link touches old iron. Every floating drop falls. Then they float again
+- **4:48 6J** (5.0 s, 1 camera angles) Only Veil notices
+  - Veil: "Did you see that? The water stopped."
+- **4:53 7A** (8.8 s, 3 camera angles) The far wall folds away like paper
+  - Ines: "That isn't rock behind there."
+- **5:02 7B** (5.0 s, 1 camera angles) Mountains under an ocean where the sky should be
+  - Yuna: "What are they?"
+  - Kit: "They're chained up."
+- **5:07 7P** (10.4 s, 1 camera angles) One look through the valley: five gods, chained through mountains
+  - Ines: "How many are there?"
+  - Bram: "Who chains up something like that?"
+- **5:17 7G** (6.4 s, 1 camera angles) The little link touches. Light runs up the whole chain and wakes the giant
+  - Kit: "It's the same iron as yours."
+  - Veil: "Mine is the piece that broke off."
+- **5:24 7C** (6.1 s, 2 camera angles) A mountain moves. First stars, inside its head
+  - Tess: "Everybody back. Slowly."
+- **5:30 7D** (9.5 s, 3 camera angles) He steps left. It turns left. He steps right. It turns right
+  - Bram: "It has no face. How is it looking at him?"
+- **5:39 7E** (6.9 s, 3 camera angles) They whisper
+  - Kit: "Veil. Move again."
+  - Veil: "Why me?"
+  - Kit: "It's following you."
+- **5:46 7F** (12.2 s, 3 camera angles) Test still 3: the bow. Total silence when the head touches
+  - Kit: "It's bowing. To you."
+- **5:58 8A** (7.0 s, 2 camera angles) The ocean dents. Bronze jaws open. Gravity is awake
+  - Bram: "Something else just woke up."
+- **6:05 8B** (7.1 s, 1 camera angles) "Down" turns sideways
+  - Kit: "I got you! I got you!"
+- **6:12 8C** (5.0 s, 2 camera angles) Everything slides. The lunch box stands perfectly still
+- **6:17 8D** (7.2 s, 2 camera angles) He understands. Two hands on the iron. The floor becomes a floor
+  - Veil: "The link. It holds the floor."
+- **6:25 8E** (5.8 s, 3 camera angles) They run. Veil does not
+  - Tess: "The lift! Go! Go!"
+- **6:30 8F** (10.2 s, 3 camera angles) The trade
+  - Kit: "Come on!"
+  - Veil: "If I let go, you fall."
+  - Kit: "How long can it hold?"
+  - Veil: "Long enough."
+- **6:41 8G** (6.0 s, 1 camera angles) Rock and clear water gather above him in one column
+  - Ines: "It's building something above him!"
+- **6:47 8H** (6.5 s, 1 camera angles) Distance throws out a hand to cover him. Its chain stops it short
+  - Yuna: "It's trying to save him."
+- **6:53 8I** (5.8 s, 1 camera angles) The last one crosses the line. He looks at the red thread. He does not let go
+- **6:59 8J** (4.0 s, 1 camera angles) It lands. Everything cuts to nothing
+- **7:03 9A** (5.2 s, 1 camera angles) One loose buckle, dripping water. He is still holding on
+- **7:08 9B** (8.0 s, 3 camera angles) Her hand on his chest
+  - Tess: "Can you hold him?"
+  - Yuna: "There's nothing to hold."
+- **7:16 9C** (12.8 s, 4 camera angles) Tap tap. He waits. Tap tap
+  - Yuna: "Kit. Stop."
+- **7:29 9D** (6.8 s, 1 camera angles) A drop rises off the red thread. Gold stitches light one at a time
+- **7:36 9H** (5.2 s, 1 camera angles) The giant gives it back. Light runs down the chain to the dead boy
+- **7:41 9I** (5.0 s, 1 camera angles) The chain bursts link by link, all the way to the ledge
+  - Bram: "Down! Get down!"
+- **7:46 9J** (7.4 s, 1 camera angles) The chain is gone. Its light is in him. He rises, and every drop in the shaft circles him
+  - Yuna: "His heart. I can hear it from here."
+- **7:53 9K** (9.6 s, 1 camera angles) The water closes. Left iron. Right iron. The star. White hair in a hood. The whole man
+- **8:03 9L** (6.0 s, 1 camera angles) The water bursts outward and stops in the air. He lands
+- **8:09 9M** (6.2 s, 2 camera angles) Got you
+  - Warden: "Got you."
+  - Kit: "You were dead. You were actually dead."
+- **8:15 11A** (5.2 s, 1 camera angles) Gravity opens. It pulls pieces off the mountains
+  - Bram: "It isn't done with us."
+- **8:20 11B** (5.0 s, 1 camera angles) The lift tears loose and falls sideways, with the crew inside
+  - Tess: "Hold on! Hold on!"
+- **8:25 11C** (4.6 s, 1 camera angles) One throw. The chain grows as it flies
+- **8:30 11E** (5.6 s, 1 camera angles) Hanging over nothing. Two taps on the rail
+  - Yuna: "He can't see us. Tap! Two taps!"
+  - Tess: "Come on. Come on."
+- **8:35 11F** (6.0 s, 1 camera angles) Two taps travel down the chain as light. He answers with one long pull
+  - Warden: "I've got you."
+- **8:41 11G** (6.0 s, 1 camera angles) Mountains come at them. Two chains break every one
+  - Kit: "Veil! Go! We are fine!"
+- **8:47 11H** (5.4 s, 1 camera angles) He leaves the ledge. One swing across the whole valley
+- **8:53 11I** (4.6 s, 1 camera angles) He runs up the falling rocks
+- **8:57 11J** (3.6 s, 1 camera angles) Gravity hits back. He goes into a mountain
+- **9:01 11K** (5.6 s, 1 camera angles) Face down on the mountain. From very far away: tap tap
+- **9:07 11T** (2.8 s, 1 camera angles) Kit, on his knees, tapping the stone
+  - Kit: "Still there?"
+- **9:09 11L** (5.4 s, 1 camera angles) Two chains, one in each hand, into the jaws of a god
+  - Warden: "Still here."
+- **9:15 11M** (5.0 s, 1 camera angles) The same pull. The one he used for Kit
+- **9:20 11N** (2.4 s, 1 camera angles) The crew shout the only thing that helps
+  - Bram: "Pull! Again! Pull!"
+- **9:22 11O** (5.0 s, 1 camera angles) The jaws slam shut. Everything that was falling up falls down
+- **9:27 11P** (8.0 s, 1 camera angles) What is he? He's the carrier
+  - Tess: "What is he?"
+  - Kit: "He's the carrier."
+- **9:35 11Q** (9.4 s, 2 camera angles) The giant is free. It looks at its own hand. Gone
+  - Yuna: "Its chains broke too."
+  - Kit: "Where did it go?"
+- **9:45 11R** (4.6 s, 1 camera angles) He hears two taps that nobody else can hear
+  - Warden: "Mira."
+- **9:49 10A** (6.0 s, 1 camera angles) Same morning. NO SIGNAL
+  - Mira: "Come on. Pick up. Pick up."
+- **9:55 10B** (6.4 s, 1 camera angles) She reaches for the handle. The door is one step further away
+  - Mira: "Veil? Is that you?"
+  - Mira: "What?"
+- **10:02 10C** (7.0 s, 1 camera angles) The hall stretches to a hundred metres
+  - Mira: "No. No, that is a hallway. It is just a hallway."
+- **10:09 10F** (5.6 s, 1 camera angles) She runs. The door runs too. Her sunflower falls
+  - Mira: "Veil!"
+- **10:14 10G** (6.2 s, 1 camera angles) The flower she dropped is lying in front of her. The hall is a circle
+  - Mira: "That's mine. I dropped it back there."
+- **10:20 10H** (5.0 s, 1 camera angles) Behind her: the same hall, the same small door
+  - Mira: "There is no kitchen."
+- **10:25 10D** (8.4 s, 1 camera angles) She taps twice. Something very big answers with one long scrape
+  - Mira: "...Veil?"
+- **10:34 10I** (7.4 s, 1 camera angles) The door comes to her, stops at her face, and opens on stars
+- **10:41 10E** (5.0 s, 1 camera angles) Title
