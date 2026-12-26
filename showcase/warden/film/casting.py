@@ -6,7 +6,11 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import people
 a = sys.argv[sys.argv.index('--')+1:]; name, out = a[0], a[1]; views = (a[2] if len(a) > 2 else 'front,q,back,face').split(','); size = int(a[3]) if len(a) > 3 else 480; spp = int(a[4]) if len(a) > 4 else 32; dev = a[5] if len(a) > 5 else 'cpu'
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-t0 = time.time(); p = getattr(people, name)(); bpy.context.view_layer.update(); print('BUILD %.1fs tris %d' % (time.time()-t0, sum(len(o.data.loop_triangles) or len(o.data.polygons)*2 for o in p.col.objects if o.type == 'MESH')), flush=True)
+t0 = time.time()
+if name in ('rosa', 'soren', 'dash'): os.environ['OPEN'] = '1'; import cast5, types; cast5.ON = True; cast5.before(types.SimpleNamespace(KIT={'Teen': 0}), people)
+p = getattr(people, name)()
+if os.environ.get('OPEN') == '1': import faces5; faces5.apply(p, people, name.capitalize())
+if 1: bpy.context.view_layer.update(); print('BUILD %.1fs tris %d' % (time.time()-t0, sum(len(o.data.loop_triangles) or len(o.data.polygons)*2 for o in p.col.objects if o.type == 'MESH')), flush=True)
 S = bpy.context.scene; S.render.engine = 'CYCLES'; C = S.cycles; C.samples = spp; C.use_denoising = True; C.denoiser = 'OPENIMAGEDENOISE'; C.max_bounces = 6
 if dev == 'gpu':
     P = bpy.context.preferences.addons['cycles'].preferences; P.compute_device_type = 'OPTIX'; P.get_devices(); [setattr(d, 'use', d.type == 'OPTIX') for d in P.devices]; C.device = 'GPU'

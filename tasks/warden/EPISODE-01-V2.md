@@ -13,30 +13,23 @@ Halden is an invented hillside city by the sea. It belongs to no real country. P
 
 **What we see:** glass and concrete towers, electric buses, delivery drones, phones held up everywhere, giant screens, smart glasses, LED safety strips, cable cars. It rains a lot, so the streets shine. It is a lived-in city, with laundry, stickers, scratches and noodle shops. No neon cyberpunk.
 
-**Everybody has a power, and the city scores it by weight.** The number is your **Load**: how many kilograms your power can hold.
+**Everybody has their own power.** No two are the same, and nobody measures them. Once a year, on **Power Night**, people show their power in the stadium. A strong or strange power brings crowds, sponsors and good jobs. Veil's power is one broken chain link. Nobody knows what it is, including Veil.
 
-| Load | Life it buys |
-|---|---|
-| Under 10 kg | Ordinary jobs |
-| Hundreds of kg | Paid trade work |
-| Tonnes | Rescue crews, sponsors, fans |
-| Hundreds of tonnes | A few people in the world, famous everywhere |
-
-Veil's Load is **0.9 kg**. This replaces the letter ranks completely.
+(Changed on 26 December 2026. The old idea, a score in kilograms called Load, is gone.)
 
 **The place under the city:** the **Deepwell**, a round concrete water shaft 65 m across, with ring lights, steel walkways, pipes and a freight lift. It looks fully modern. The ancient prison is hidden behind the concrete, and we see nothing old until the wall breaks.
 
 ## 2. The people
 
-| Now | Was | Load | Job and look |
+| Now | Was | Power | Job and look |
 |---|---|---|---|
-| **Veil**, 21 | Veil | 0.9 kg | Gear carrier. Black fringe over a hidden face, charcoal hoodie with thin gold stitching, worn work pack, red thread on the left wrist |
-| **Mira**, 13 | Mira | 0.2 kg | His sister. Black bob, sunflower clip, yellow knit, school bag, cracked phone |
-| **Tess**, 34 | Tara | 60 t | Captain. Burgundy rescue coat, brass shoulder plates, bun, body camera. Holds up one structure while she touches it |
-| **Bram**, 39 | Kabir | 4 t | Orange work jacket, bald, beard. Pushes heat into metal |
-| **Ines**, 27 | Nila | 6 t | Cobalt rain shell, long braid. Steers water that is already moving |
-| **Kit**, 20 | Dev | 300 kg | Yellow jacket, curly hair, smart visor pushed up. Finds hidden spaces by tapping and listening |
-| **Yuna**, 29 | Isha | 80 kg | Medic. Sea-green jacket, silver crop, white bag. Feels and steadies a pulse by touch |
+| **Veil**, 21 | Veil | One broken chain link | Gear carrier. Black fringe over a hidden face, charcoal hoodie with thin gold stitching, worn work pack, red thread on the left wrist |
+| **Mira**, 13 | Mira | Not shown yet | His sister. Black bob, sunflower clip, yellow knit, school bag, cracked phone |
+| **Tess**, 34 | Tara | Holds up a structure | Captain. Burgundy rescue coat, brass shoulder plates, bun, body camera. Holds up one structure while she touches it |
+| **Bram**, 39 | Kabir | Heats metal | Orange work jacket, bald, beard. Pushes heat into metal |
+| **Ines**, 27 | Nila | Steers moving water | Cobalt rain shell, long braid. Steers water that is already moving |
+| **Kit**, 20 | Dev | Hears hidden spaces | Yellow jacket, curly hair, smart visor pushed up. Finds hidden spaces by tapping and listening |
+| **Yuna**, 29 | Isha | Feels and steadies a pulse | Medic. Sea-green jacket, silver crop, white bag. Feels and steadies a pulse by touch |
 
 The crew keep their colours and outlines from `designs/cast.png`, so they still read at phone size. The clothes become modern rescue gear with zips, reflective strips, harnesses and radios. No patterned shawl. Give them varied skin tones and faces, and a relaxed resting face for each. They should not all frown.
 
@@ -45,7 +38,7 @@ The crew keep their colours and outlines from `designs/cast.png`, so they still 
 ## 3. Props that must never change
 
 - **The link:** 12 cm oval of dark pitted iron, with one rough gap in its side. It never becomes a round C, a silver ring or a climbing clip.
-- **The lunch box:** a dented steel box with a folding handle and one peeling sunflower sticker from Mira. It weighs 0.9 kg when full. This replaces the tiffin.
+- **The lunch box:** a dented steel box with a folding handle and one peeling sunflower sticker from Mira. This replaces the tiffin.
 - **The rope:** plain orange hand rope. Everyone else uses motor winches.
 - **The red thread:** the same one the engine already uses for Veil, on the left wrist, in every shot of him.
 - **The signal:** two short taps mean "Still there?" One long pull means "I've got you."
@@ -64,30 +57,38 @@ The audience is told none of this in Episode 1. They only need to see the link t
 
 ## 5. The script
 
-### 1 / Point nine · 0:00–0:55
-**Halden Stadium, evening, light rain.**
+### 1 / Power Night · 0:00–0:59
+**Halden Stadium, night, rain, every seat full.**
 
-First frame: a full-size electric bus is already lifting off the ground. A teenager stands under it with both arms up. Thousands of phones follow it. The giant screen climbs: 9,000 kg, 10,000, **11,400 KG**. The bus drops a metre and stops dead. The crowd explodes.
+1. A girl, Rosa, throws a delivery truck into the sky.
+   > **Judge:** Sixteen years old, and she throws trucks!
+   > **Veil (telling the story):** In my city, everyone is born with something.
+2. A boy, Soren, stops the rain. The truck comes down on the hanging drops, and they hold it.
+   > **Judge:** He stopped the rain!
+3. A runner, Dash, sprints up the drops and lands on the roof of the truck.
+   > **Judge:** He's on the roof!
+4. The rain falls again. Behind the three winners, small and sharp, Veil is mopping.
+   > **Veil (telling the story):** I mop the floor. Yes, in the rain.
+5. The judge reads the list. A spotlight hits the cleaner.
+   > **Judge:** One name left. ...Veil.
+6. > **Veil:** I'm just here for the floor.
+   > **Judge:** Everyone shows their power. City rules.
+7. Veil opens his hand. Silence. Clink. One broken link lies on the wet floor.
+8. > **Judge:** Did that... fall out of your pocket?
+   > **Veil:** No. That's it. That's my power.
+9. The whole stadium laughs. He picks up the link and takes his mop.
+   > **Veil:** You're standing on the wet part.
+10. The stadium is empty. He mops alone.
+    > **Veil (telling the story):** So I took the job nobody wants. I became a carrier.
 
-Next in line is Veil. The same platform, the same screen. He opens his hand and one broken iron link falls out. It bounces twice. The screen thinks about it.
+    Behind his back, where the link fell, the drops on the floor tremble. They rise and hang for a moment in the shape of a chain link. Then they fall. Only the viewer sees it.
 
-**0.9 KG**
-
-Somebody laughs. A drone camera drifts closer to him.
-
-> **Judge:** Sir, you can try again.
-> **Veil:** What time do you need the floor cleaned?
-> **Judge:** ...Why?
-> **Veil:** I'm on cleanup.
-
-Cut to the empty stadium. Veil mops the platform under his own number, still glowing.
-
-*Sound:* crowd and drums, all cut on the second bounce. Then one mop.
+*Sound:* crowd and rain. The rain stops dead when Soren stops it. Silence before the clink.
 
 ### 2 / It holds lunch · 0:55–2:05
 **Small apartment kitchen, before sunrise. Towers and rain outside.**
 
-Veil is asleep sitting up, still in his work clothes. Mira watches his clip on her cracked phone. *2.1M views. "0.9 guy."* She turns the phone face down when he wakes.
+Veil is asleep sitting up, still in his work clothes. Mira watches his clip on her cracked phone. *BROKEN CHAIN. 2.1M views. "Worst power ever?"* She turns the phone face down when he wakes.
 
 The tap coughs and runs dry. She has one glass of water left. She pours it into his bottle and hides the empty glass.
 
@@ -111,7 +112,7 @@ He goes out and the door shuts. She taps twice on the wood. From the other side 
 
 Phones show three districts without water. Tess gives the job in one breath: something is blocking the deep intake, clear it, come home. Kit stares at Veil.
 
-> **Kit:** You're point nine guy.
+> **Kit:** You're the broken chain guy!
 > **Veil:** I'm the carrier.
 
 At the entrance, Kit scans a coil of rope. Green light. Veil runs it through his hands, stops and puts it aside.
@@ -283,7 +284,7 @@ Cut to black.
 
 | # | Title | Scene | Ends on |
 |---|---|---|---|
-| 1 | The bus and the 0.9 | 1 | "I'm on cleanup." |
+| 1 | Power Night and the broken link | 1 | "You're standing on the wet part." |
 | 2 | It holds lunch | 2 | The long scrape |
 | 3 | The scanner was wrong | 3 | "Six come back." |
 | 4 | That's not me | 5 | Tess holding the shaft |

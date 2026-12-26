@@ -32,7 +32,7 @@ def arena(w):
     m = w.old('ledt', (1, .55, .12), .4, 0, 5.); m2 = w.old('ledc', (.15, .55, 1), .4, 0, 4.)
     n = 40
     for i in range(n):   # advertising wall round the stage
-        a = 2*pi*i/n; R = 15.4; o = w.box('adv', (2*R*math.tan(pi/n)-.04, .16, .95), (cos(a)*R, sin(a)*R, .35), D, .02); o.rotation_euler = (0, 0, a-pi/2); a2 = a; t = w.text('advt', ('LIFT NIGHT 2030', 'HOW MUCH CAN YOU HOLD?')[i % 2], .30 if i % 2 == 0 else .2, (cos(a)*(R-.10), sin(a)*(R-.10), .28), m if i % 2 == 0 else m2); t.rotation_euler = (pi/2, 0, a-pi/2)
+        a = 2*pi*i/n; R = 15.4; o = w.box('adv', (2*R*math.tan(pi/n)-.04, .16, .95), (cos(a)*R, sin(a)*R, .35), D, .02); o.rotation_euler = (0, 0, a-pi/2); a2 = a; t = w.text('advt', (('POWER NIGHT 2030', 'WHAT CAN YOU DO?') if __import__('os').environ.get('OPEN') == '1' else ('LIFT NIGHT 2030', 'HOW MUCH CAN YOU HOLD?'))[i % 2], .30 if i % 2 == 0 else .2, (cos(a)*(R-.10), sin(a)*(R-.10), .28), m if i % 2 == 0 else m2); t.rotation_euler = (pi/2, 0, a-pi/2)
     for k in range(3):   # front rows, close enough to see people
         R = 17.2+k*1.5
         for i in range(int(2*pi*R/.95)): a = i*.95/R+r.random()*.02; world.person(I, cos(a)*R, sin(a)*R, -.55+k*.45, r, r.random() < .55)

@@ -6,6 +6,8 @@ if CINE: import cine; cine.patch(world)
 from world import *
 if CINE: import moon; world.Final = moon.Final
 A = sys.argv[sys.argv.index('--')+1:]; OUT = os.path.abspath(A[0]); STILL = 'still' in A; WANT = [a for a in A[1:] if a != 'still']; os.makedirs(OUT, exist_ok=True)
+import cast5
+if CINE: import people; cast5.before(world, people)
 T0 = time.time(); CH = build_all(); sc = bpy.context.scene; FPS = 12; FAR = (0, -9999, 0); print('BUILT %.0fs' % (time.time()-T0), flush=True)
 sc.render.engine = 'BLENDER_EEVEE_NEXT'; e = sc.eevee; e.taa_render_samples = 8; e.use_shadows = True; e.use_raytracing = False; e.shadow_ray_count = 1; e.shadow_step_count = 3; e.shadow_pool_size = '1024'; e.use_shadow_jitter_viewport = False
 sc.render.resolution_x, sc.render.resolution_y = (960, 540) if STILL else (640, 360); sc.render.fps = FPS; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .35
@@ -25,7 +27,7 @@ for k in range(9): gold.append(tube('stitch', SQ(1.015, .5, .15+.21*k), .007, GO
 if CINE:
     import dress
     for g in gold: bpy.data.objects.remove(g)
-    dress.all_(world); import gods; gods.build(world); import set4; set4.build(world, CH, DIST); moon.build(world, CH, DIST); gold[:] = dress.stitchgold(world, V, GOLD)
+    dress.all_(world); import gods; gods.build(world); import set4; set4.build(world, CH, DIST); cast5.build(world, people); shots.OPEN and [__import__('faces5').apply(c.P, people, n) for n, c in CH.items() if hasattr(c, 'P')]; moon.build(world, CH, DIST); gold[:] = dress.stitchgold(world, V, GOLD)
 def rot(o, r): o.rotation_euler = [radians(a) for a in r]
 WH = [o for o, a, *_ in WALL]; HOME = {k: (o.location.copy(), o.rotation_euler.copy()) for k, o in SET.items() if hasattr(o, 'rotation_euler')}
 class World:
@@ -105,7 +107,7 @@ def show(q):
     for n, c in COLS.items(): c.hide_render = not (n.startswith('P_') or n in on)
     if q['id'] == '10E': COLS['S_kitchen'].hide_render = True
     for o in COLS['S_stadium'].objects:
-        if o.name.startswith('crowd'): o.hide_render = q['id'] == '1H'
+        if o.name.startswith('crowd'): o.hide_render = q['id'] in ('1H', '1S')
     for o in COLS['S_kitchen'].objects:
         if o.type == 'LIGHT' and o.name.split('.')[0] == 'W': o.data.energy = WLAMP[0]*(.28 if q['id'] in ('2D', '2E') else 1)
     BG.inputs[0].default_value = SKY[q['sets'][-1]]; BG.inputs[1].default_value = 0 if q['id'] == '10E' else 1
@@ -188,7 +190,8 @@ def frame(q, t):
     if RB: look5.near(q, CLIPT[0], cam)
     if RB and os.environ.get('PROBE'): import storm5; storm5.probe(q)
     if W._black: black.matrix_world = cam.matrix_world @ Matrix.Translation((0, 0, -.1))
-BLUR = set('1A 1B 1D 1E 2J 3E 4A 5A 5B 5C 5D 5E 5F 6A 6B 6C 6D 6E 6G 7A 7D 8B 8C 8E 8F 8G 8H 8J 9H 9I 9J 9K 9L 11A 11B 11C 11E 11F 11G 11H 11I 11J 11L 11M 11O 11Q 10B 10C 10F 10G 10H 10I'.split())
+if CINE and shots.OPEN: cine.ACT.update({k: dict(x.split('=') for x in v.split()) for k, v in shots.O5['ACTS'].items()})
+BLUR = set('1J 1K 1L 1M 1P 1A 1B 1D 1E 2J 3E 4A 5A 5B 5C 5D 5E 5F 6A 6B 6C 6D 6E 6G 7A 7D 8B 8C 8E 8F 8G 8H 8J 9H 9I 9J 9K 9L 11A 11B 11C 11E 11F 11G 11H 11I 11J 11L 11M 11O 11Q 10B 10C 10F 10G 10H 10I'.split())
 FOC = {}; CLIPT = [0.]; WLAMP = [next((o.data.energy for o in COLS['S_kitchen'].objects if o.type == 'LIGHT' and o.name.split('.')[0] == 'W'), 32)]; MOONS = [(l, l.energy) for l in bpy.data.lights if l.name.startswith('moon')]
 def focus(q, p, ax, D, on=None):
     """the lens is sharp on the person nearest to the middle of the picture, everything else falls off softly"""

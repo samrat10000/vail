@@ -5,7 +5,7 @@ Draft, 26 December 2026. These rules keep the next episodes at the same quality,
 ## Story
 
 1. **One episode first, reels later.** Make the full 16:9 episode. Cut reels from the finished episode, never as separate pieces.
-2. **Every shot says one thing, and the danger keeps growing.** The first second moves and asks a question. Veil tells the story in short, dry lines.
+2. **Every shot says one thing, and the danger keeps growing.** The first second moves and asks a question. Veil tells the story in short, dry lines. Everyone in the city has a different power. Nobody measures it and there is no score.
 
 ## Picture
 

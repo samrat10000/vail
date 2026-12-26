@@ -186,6 +186,8 @@ exec(compile(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'cut3
 exec(compile(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'cut4.py'), encoding='utf-8').read(), 'cut4.py', 'exec'))
 exec(compile(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'fx4.py'), encoding='utf-8').read(), 'fx4.py', 'exec'))
 if _o.environ.get('REEL'): exec(compile(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'reel4.py'), encoding='utf-8').read(), 'reel4.py', 'exec'))
+OPEN = _o.environ.get('OPEN') == '1'
+if OPEN: O5 = dict(globals()); exec(compile(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'open5.py'), encoding='utf-8').read(), 'open5.py', 'exec'), O5)   # its own names, same shot list
 T0 = 0
 for q in SH: q['t0'] = T0; T0 += q['d']
 TOTAL = T0

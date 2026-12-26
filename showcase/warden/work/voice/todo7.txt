@@ -1,0 +1,14 @@
+1J_0|Judge|Sixteen years old, and she throws trucks!
+1K_0|Judge|He stopped the rain!
+1L_0|Judge|He's on the roof!
+1N_0|Judge|One name left.
+1N_1|Judge|Veil.
+1O_1|Judge|Everyone shows their power. City rules.
+1Q_0|Judge|Did that... fall out of your pocket?
+1J_1|VO|In my city, everyone is born with something.
+1M_0|VO|I mop the floor. Yes, in the rain.
+1O_0|Veil|I'm just here for the floor.
+1Q_1|Veil|No. That's it. That's my power.
+1R_0|Veil|You're standing on the wet part.
+3B_0|Kit|Wait. You're the broken chain guy.
+3B_9|Kit|You're the broken chain guy!
