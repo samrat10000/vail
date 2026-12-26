@@ -114,7 +114,7 @@ def main():
     r = np.random.default_rng(5); t = np.arange(int(2.6*SR))/SR; ir = np.stack([r.standard_normal(len(t)) for _ in (0, 1)], 1)*(np.exp(-t/.62)*np.minimum(1, t/.02))[:, None]; ir[:int(.03*SR)] = 0; ir = cut(ir, 120, 3800); ir /= np.sqrt((ir**2).sum(0)); ir = ir.astype('f4'); W = np.stack([fftconvolve(E[:, c], ir[:, c])[:N] for c in (0, 1)], 1); X = F+W*.55
     for th, w in HOLD:
         b = int((th-T0)*SR); a = max(0, b-int((w+.12)*SR)); m = np.full(b-a, .05); k = int(.12*SR); m[:k] = np.linspace(1, .05, k); m[-130:] = np.linspace(.05, 1, 130); X[a:b] *= m[:, None]
-    w = wave.open(HERE+'/../work/audio5/voices.wav'); w.setpos(int(T0*w.getframerate())); V = np.frombuffer(w.readframes(N), np.int16)/32000.; V = np.pad(V, (0, N-len(V)))
+    w = wave.open(HERE+'/../work/'+('audio7' if os.environ.get('OPEN') == '1' else 'audio5')+'/voices.wav'); w.setpos(int(T0*w.getframerate())); V = np.frombuffer(w.readframes(N), np.int16)/32000.; V = np.pad(V, (0, N-len(V)))
     H = SR//50; nb = N//H; on = np.convolve((V[:nb*H].reshape(nb, H)**2).mean(1)**.5, np.ones(9)/9, 'same') > .010; eb = np.convolve((X[:nb*H]**2).mean(1).reshape(nb, H).mean(1), np.ones(9)/9, 'same')**.5; g = np.where(np.convolve(on, np.ones(11), 'same') > 0, np.minimum(1, .034/np.maximum(eb, 1e-5)), 1.); g = np.array([g[max(0, j-4):j+7].min() for j in range(nb)]); g = np.convolve(np.pad(g, 8, 'edge'), np.hanning(17)/np.hanning(17).sum(), 'valid'); X *= np.interp(np.arange(N), np.arange(nb)*H+H/2, g)[:, None]
     M = X*.62+V[:, None]*1.2; e = np.abs(M).max(1); from_ = np.maximum(1, e/.80); k = int(.004*SR)
     from scipy.ndimage import maximum_filter1d, uniform_filter1d

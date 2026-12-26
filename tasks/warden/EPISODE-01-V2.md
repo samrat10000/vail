@@ -68,7 +68,7 @@ The audience is told none of this in Episode 1. They only need to see the link t
 3. A runner, Dash, sprints up the drops and lands on the roof of the truck.
    > **Judge:** He's on the roof!
 4. The rain falls again. Behind the three winners, small and sharp, Veil is mopping.
-   > **Veil (telling the story):** I mop the floor. Yes, in the rain.
+   > **Veil (telling the story):** Me? I clean the floor. Yes, in the rain.
 5. The judge reads the list. A spotlight hits the cleaner.
    > **Judge:** One name left. ...Veil.
 6. > **Veil:** I'm just here for the floor.

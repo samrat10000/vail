@@ -1,8 +1,11 @@
 ## Judge2 | x | 1J_0 1K_0 1L_0 1N_0 1N_1 1O_1 1Q_0
 [shouting] [shouting] [shouting] [calm] [puzzled] [firm] [confused]
 
-## VO5 | x | 1J_1 1M_0 1O_0 1Q_1 1R_0
+## VO5 | x | 1J_1 1O_0 1Q_1 1R_0
 [calm] [dry] [awkward] [quiet] [dry]
 
 ## Kit5 | x | 3B_0 3B_9
 [excited] [excited]
+
+## VO6 | x | 1M_0
+[dry]

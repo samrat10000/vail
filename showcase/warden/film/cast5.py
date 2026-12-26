@@ -1,5 +1,6 @@
 """cast5.py: people and things of the new opening (OPEN=1): Rosa, Soren, Dash, the truck, the hanging rain, the list, the puddle."""
 import os, random
+import numpy as np
 from math import sin, cos, pi, radians
 ON = os.environ.get('OPEN') == '1'
 def before(world, people):
@@ -23,28 +24,29 @@ def before(world, people):
         return s
     P.rosa = lambda: act('Rosa', .98, (.42, .018, .03), (.03, .028, .035), (.40, .215, .125), ((.085, .022, .010), (.30, .085, .035)), (.75, .48, .10), 'girl')
     P.soren = lambda: act('Soren', .93, (.16, .30, .42), (.05, .06, .08), (.66, .45, .35), ((.55, .56, .60), (.85, .88, .92)), (.75, .82, .88), 'hood', 9)
-    P.dash = lambda: act('Dash', .97, (.03, .032, .036), (.028, .03, .036), (.20, .10, .06), ((.014, .010, .009), (.05, .03, .02)), (.45, .75, .06), 'curl')
+    P.dash = lambda: act('Dash', .97, (.17, .05, .36), (.028, .03, .036), (.20, .10, .06), ((.014, .010, .009), (.05, .03, .02)), (.45, .75, .06), 'curl')
 def build(w, people):
     """call after set4.build, before HOME is saved"""
     if not ON: return
     import bpy, dress, cine; P = people; w.POSE.update(
         load=w.ps(al=(150, 26, 60), ar=(150, 26, 60), ll=(40, 16, 62), lr=(40, 16, 62), t=(6, 0, 0), h=(-18, 0, 0)), stop=w.ps(al=(98, 14, 16), ar=(98, 14, 16), ll=(26, 8, 22), lr=(-20, 8, 8), t=(8, 0, 0), h=(-8, 0, 0)),
         leap=w.ps(al=(140, 30, 20), ar=(-30, 30, 40), ll=(70, 6, 60), lr=(-30, 6, 40), t=(10, 0, 0), h=(-6, 0, 0)), mopup=w.ps(al=(52, -16, 30), ar=(38, -14, 44), t=(4, 0, 0), h=(-16, 0, 0), ll=(6, 4, 4), lr=(-6, 4, 4)),
-        mop1=w.ps(ar=(46, 8, 62), al=(4, 5, 12), h=(4, 0, 0), lr=(4, 3, 4)), list=w.ps(al=(52, -4, 70), ar=(-4, 5, 14), h=(8, 0, 0)), bend=w.ps(t=(30, 0, 0), h=(16, 0, 0), al=(34, 6, 40), ar=(34, 6, 40), ll=(10, 5, 14), lr=(6, 5, 14)), pick=w.ps(ll=(78, 10, 112), lr=(66, 10, 112), t=(34, 0, 0), al=(36, 0, 40), ar=(62, 0, 4), h=(10, 0, 0)))
+        mop1=w.ps(ar=(30, 8, 46), al=(4, 5, 12), h=(4, 0, 0), lr=(4, 3, 4)), list=w.ps(al=(52, -4, 70), ar=(-4, 5, 14), h=(8, 0, 0)), bend=w.ps(t=(30, 0, 0), h=(16, 0, 0), al=(34, 6, 40), ar=(34, 6, 40), ll=(10, 5, 14), lr=(6, 5, 14)), pick=w.ps(ll=(78, 10, 112), lr=(66, 10, 112), t=(34, 0, 0), al=(36, 0, 40), ar=(62, 0, 4), h=(10, 0, 0)))
     dress.into(w, 'S_stadium'); w.CUR[0] = w.COLS['S_stadium']; truck(w, bpy, P)
-    D = w.old('dropm', (.50, .72, 1.), .03, 0, .22); r = random.Random(8)
+    D = water(w, 'dropm', .16); D2 = water(w, 'dropm2', .015); r = random.Random(8)
     def ball(p, a, b, k=6, n=8): return P.sweep([(p[0], p[1], p[2]-b*cos(pi*i/k)) for i in range(k+1)], lambda u: max(.0006, a*sin(pi*u)**(.75 if u < .5 else 1.0)), n)
     def froz(e):
         L = []
-        for i in range(1500):
+        for i in range(1300):
             x, y, z = r.uniform(-11, 9), r.uniform(-9, 9), r.uniform(.15, 9.5)
             if abs(x) < 3.4 and abs(y) < 1.4 and 3.1 < z < 9: continue
-            a = r.uniform(.014, .034)*(1.5 if r.random() < .12 else 1); L.append(ball((x, y, z), a, a*r.uniform(1.0, 1.5)))
+            if -3.4 < x < .2 and y < 1 and 5.6 < z < 8.4: continue   # nothing in front of the runner on the roof
+            a = r.uniform(.028, .060)*(1.5 if r.random() < .12 else 1); L.append(ball((x, y, z), a, a*r.uniform(1.0, 1.5)))
         for i in range(260): x, y = r.uniform(-3.2, 3.2), r.uniform(-1.2, 1.2); a = r.uniform(.03, .075); L.append(ball((x, y, 3.0+.30-r.random()**2*.8), a, a*.9))   # the bed that carries the truck
         P.merge('fz', L, D, e)
     w.prop('froz', froz)
-    for i in range(13): w.prop('stp%d' % i, lambda e: P.merge('sp', [ball((0, 0, 0), .24, .075, 10, 20)]+[ball((.30*cos(k*1.3), .30*sin(k*1.3), .03*sin(k*5)), .03, .03) for k in range(5)], D, e))
-    for i in range(24): w.prop('td%d' % i, lambda e, i=i: P.merge('tdm', [ball((0, 0, 0), .0125+.004*(i % 3), .015+.004*(i % 3), 12, 16)], D, e))
+    for i in range(13): w.prop('stp%d' % i, lambda e: P.merge('sp', [ball((0, 0, 0), .34, .10, 10, 20)]+[ball((.30*cos(k*1.3), .30*sin(k*1.3), .03*sin(k*5)), .03, .03) for k in range(5)], D, e))
+    for i in range(24): w.prop('td%d' % i, lambda e, i=i: P.merge('tdm', [ball((0, 0, 0), .0125+.004*(i % 3), .015+.004*(i % 3), 12, 16)], D2, e))
     w.prop('puddle', lambda e: w.cyl('pd', .95, .006, (0, 0, 0), w.old('puddlem', (.010, .014, .020), .025, 0), 64, par=e))
     pa = w.old('listp', (.80, .78, .70), .7); bk = w.old('listb', (.10, .055, .03), .6); ink = w.old('listi', (.03, .03, .035), .8)
     def lst(e):
@@ -52,6 +54,16 @@ def build(w, people):
         for k in range(8): w.box('l', (.10+.02*(k % 3), .001, .006), (-.03, -.003, .085-.026*k), ink, 0, par=e); w.box('t', (.012, .001, .012), (.08, -.003, .085-.026*k), ink, 0, par=e)
         w.text('lv', 'VEIL', .022, (-.02, -.004, -.146), ink, par=e)
     w.prop('list', lst)
+    def beam(e):   # the light of the stadium lamp in the wet air, and its pool on the floor. Light only
+        m = bpy.data.materials.new('beamm'); m.use_nodes = True; t = m.node_tree; N = t.nodes; N.clear(); o = N.new('ShaderNodeOutputMaterial'); mx = N.new('ShaderNodeMixShader'); tr = N.new('ShaderNodeBsdfTransparent'); em = N.new('ShaderNodeEmission'); em.inputs[0].default_value = (1, .93, .78, 1); em.inputs[1].default_value = .55; lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; iv = N.new('ShaderNodeMath'); iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1; pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.2; ml = N.new('ShaderNodeMath'); ml.operation = 'MULTIPLY'; ml.inputs[1].default_value = .11; L = t.links.new
+        L(lw.outputs['Facing'], iv.inputs[1]); L(iv.outputs[0], pw.inputs[0]); L(pw.outputs[0], ml.inputs[0]); L(ml.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0])
+        a = np.linspace(0, 2*pi, 64); top = (-1.5, -6., 13.); V = np.array([[(top[0]*u+cos(q)*(1.25-1.15*u), top[1]*u+sin(q)*(1.25-1.15*u), .01+top[2]*u) for q in a] for u in np.linspace(0, 1, 24)]); c = P.link(P.grid('beamc', V, m), e); c.visible_shadow = c.visible_diffuse = c.visible_glossy = False
+    w.prop('beam', beam)
+def water(w, n, glow):
+    """clear water: dark in the middle, bright at the rim"""
+    m = w.old(n, (.80, .90, 1.), .0, 0, glow); b = next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); b.inputs['Transmission Weight'].default_value = 1.; b.inputs['IOR'].default_value = 1.333; b.inputs['Roughness'].default_value = .02; b.inputs['Specular IOR Level'].default_value = 1.
+    for x in ('Emission Color',): b.inputs[x].default_value = (.45, .70, 1., 1)
+    return m
 def truck(w, bpy, P):
     """a film-size delivery truck. Origin below the wheels. Front is +X"""
     e = w.empty('truck', (0, 40, -30)); w.SET['truck'] = e; b = lambda *a, **k: w.box(*a, par=e, **k); W_ = w.old('trw', (.62, .62, .58), .38); C = w.old('trc', (.50, .035, .025), .28); K = w.old('trk', (.018, .019, .022), .55); G = w.old('trg', (.015, .022, .03), .05); S = w.STEEL(); Y = w.old('trl', (1, .92, .74), .3, 0, 9.); R = w.old('trr', (1, .03, .015), .3, 0, 5.); A = w.old('tra', (1, .42, .03), .3, 0, 4.); T = w.old('trt', (.012, .012, .012), .85)

@@ -6,7 +6,7 @@
 1O_1|Judge|Everyone shows their power. City rules.
 1Q_0|Judge|Did that... fall out of your pocket?
 1J_1|VO|In my city, everyone is born with something.
-1M_0|VO|I mop the floor. Yes, in the rain.
+1M_0|VO|Me? I clean the floor. Yes, in the rain.
 1O_0|Veil|I'm just here for the floor.
 1Q_1|Veil|No. That's it. That's my power.
 1R_0|Veil|You're standing on the wet part.
