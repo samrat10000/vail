@@ -37,24 +37,24 @@ def N(i, d, cast, L, fx, do, pts=None, camf=None, eff=None, note='', lit=None):
     def do_(W, t, u, do=do): W.set('bus', (0, 60, -40)); do(W, t, u)
     q['do'] = do_; wrap4(q, [eff] if eff else []); NEW.append(q); return q
 TH = 1.55
-def tz(e): return 1.46+8.2*e-.5*GRAV_*e*e
+def tz(e): return 1.84+8.2*e-.5*GRAV_*e*e
 def f(W, t, u):
-    e = t-TH; z = tz(e) if e > 0 else lp(1.46, 1.12, ss(t, .55, 1.2)) if t < 1.25 else lp(1.12, 1.46, ss(t, 1.25, TH)); W.set('truck', (.1, 0, z+.010*sin(t*31)*(e < 0)), (5*sin(t*1.3) if e < 0 else 26*min(1, e/2.4), 1.5*sin(t*1.7) if e < 0 else -13*min(1, e/2), 0 if e < 0 else 16*min(1, e/2.5)))
+    e = t-TH; z = tz(e) if e > 0 else lp(1.84, 1.46, ss(t, .55, 1.2)) if t < 1.25 else lp(1.46, 1.84, ss(t, 1.25, TH)); W.set('truck', (.1, 0, z+.010*sin(t*31)*(e < 0)), (5*sin(t*1.3) if e < 0 else 26*min(1, e/2.4), 1.5*sin(t*1.7) if e < 0 else -13*min(1, e/2), 0 if e < 0 else 16*min(1, e/2.5)))
     W.score('ROSA'); W.rain(t); W.put('drone0', (-3.4+t*.35, -3.2, 3.6), (0, 0, 150)); W.shake = .035*exp(-abs(e)*5); W.light((-1.6, -3.4, .7), 95); W.light((0, -.9, .5), 14, True)
 def fx_(W, t):
     e = t-TH; k = ss(t, .2, 1.4)*(1-.7*ss(e, .1, .8)); both(W, 'Rosa', .5+.8*k); hit(W, t, TH, (0, 0, .06), 1.3); E(W, 'mote', p=(0, 0, 1.1), b=(2.2, 2.2, 1.1), v=(0, 0, 1.6), k=.9*k, c=AMB, n=150)
-    [E(W, 'arc', p=W.hand('Rosa', d), q=(x, -.2, 1.85), k=1.1*k, c=AMB, n=3, j=.35, s=2.) for d, x in (('r', 2.2), ('l', -2.2)) if e < 0]
-N('1J', 5.4, {'Rosa': [(0, 0, 0, 0, 'armsup'), (.5, 0, 0, 0, 'armsup'), (1.2, 0, 0, 0, 'load'), (TH+.12, 0, 0, 0, 'armsup'), (2.6, 0, 0, 0, 'armsup'), (3.3, 0, 0, 0, 'up')]}, [(.25, 'Judge', 'Sixteen years old, and she throws trucks!'), (3.25, 'VO', 'In my city, everyone is born with something.')], [(0, 'crowd'), (0, 'busgroan'), (TH, 'heave'), (TH+.02, 'whoosh'), (TH+.05, 'thud'), (TH+.5, 'cheer')], f,
+    [E(W, 'arc', p=W.hand('Rosa', d), q=(x, -.2, 2.2), k=1.1*k, c=AMB, n=3, j=.35, s=2.) for d, x in (('r', 2.2), ('l', -2.2)) if e < 0]
+N('1J', 5.4, {'Rosa': [(0, 0, 0, 0, 'hold5'), (.5, 0, 0, 0, 'hold5'), (1.2, 0, 0, 0, 'load'), (TH+.12, 0, 0, 0, 'hold5'), (2.6, 0, 0, 0, 'armsup'), (3.3, 0, 0, 0, 'up')]}, [(.25, 'Judge', 'Sixteen years old, and she throws trucks!'), (3.25, 'VO', 'In my city, everyone is born with something.')], [(0, 'crowd'), (0, 'busgroan'), (TH, 'heave'), (TH+.02, 'whoosh'), (TH+.05, 'thud'), (TH+.5, 'cheer')], f,
   camf=lambda t: (keys((0, (1.7, -3.7, .42)), (1.4, (1.5, -3.5, .40)), (2.6, (2.6, -6.4, .45)), (5, (3.1, -7.4, .55)))(t), (.1, 0, 1.5 if t < TH else lp(1.5, .53*tz(t-TH)+.8, ss(t, TH, TH+.7))), keys((0, 21.), (1.4, 22.), (2.6, 16.), (5, 15.5))(t), 2*sin(t*.8)), eff=fx_, note='A girl throws a truck into the sky')
 TF = 1.15
 def f(W, t, u):
-    e = t-TF; z = 7.6-2.0*t*t if e < 0 else TZ+(7.6-2.0*TF*TF-TZ)*spring(e, 3.2, 3.6); k = ss(e, 0, 1.6); W.set('truck', (.1, 0, max(2.55, z)), (lp(24, 0, k), lp(-13, 3, k), 0)); W.score('SOREN'); W.rain(min(t, TF)); W.put('froz', (0, 0, 0) if e > -.04 else FARP, (0, 0, max(0, e)*.35)); W.light((FR[0]-1.6, FR[1]+1.5, 1.7), 60)
+    e = t-TF; z = 7.6-2.0*t*t if e < 0 else TZ+(7.6-2.0*TF*TF-TZ)*spring(e, 3.2, 3.6); k = ss(e, 0, 1.6); W.set('truck', (.1, 0, max(2.55, z)), (lp(24, 0, k), lp(-13, 3, k), 0)); W.score('SOREN'); W.rain(min(t, TF)); W.put('froz', (0, 0, 0) if e > -.04 else FARP, (0, 0, max(0, e)*.35)); W.light((FR[0]-1.6, FR[1]+1.5, 1.7), 60) if t < 1.95 else W.light((FR[0]-1.3, FR[1]-2.2, 1.9), 240)
     if e > .05: W.put('rain', FARP); W.put('rain2', FARP)
     W.shake = .03*exp(-abs(t-TF-.75)*5)*(e > 0)
 def fx_(W, t): e = t-TF; both(W, 'Soren', .5+.9*ss(t, .5, TF), .18, ICE_); c = (FR[0], FR[1], 1.2); [E(W, 'wave', p=c, r=.3+11*(1-exp(-e*1.6)), k=1.5*exp(-e*1.8)) if e > 0 else 0]; E(W, 'flash', p=c, k=1.1*exp(-abs(e)*5), r=1.0, c=ICE_); E(W, 'flash', p=(.1, 0, TZ+.3), k=.6*exp(-abs(t-TF-.75)*4), r=2.4, c=ICE_)
 SY = yaw(FR, PR0)
 N('1K', 5.0, {'Rosa': [(0, 0, 0, 0, 'up'), (2.6, 0, 0, 0, 'up'), (3.3, 0, 0, 40, 'hips')], 'Soren': [(0, *FR, SY, 'relaxed'), (.45, *FR, SY, 'relaxed'), (TF, *FR, SY, 'stop')]}, [(2.2, 'Judge', 'He stopped the rain!')], [(0, 'crowdlow'), (0, 'rain'), (TF, 'freeze'), (TF+.75, 'boomsoft'), (2.6, 'cheer')], f,
-  pts=[(0, 1.95, (2.15, -2.35, 1.02), (2.35, -2.45, 1.05), (FR[0], FR[1], 1.42), (FR[0], FR[1], 1.45), 32, 36), (1.95, 9, (1.9, -9.4, .75), (1.2, -10.0, .95), (1.3, -1.0, 2.70), (1.2, -1.0, 2.75), 25, 24)], eff=fx_, note='A boy stops the rain. The truck lies on the hanging drops')
+  pts=[(0, 1.95, (2.15, -2.35, 1.02), (2.35, -2.45, 1.05), (FR[0], FR[1], 1.42), (FR[0], FR[1], 1.45), 32, 36), (1.95, 5.4, (3.6, -9.0, .45), (-3.4, -8.6, 1.7), (1.4, -1.0, 2.60), (.3, -.6, 2.65), 25, 25)], eff=fx_, note='A boy stops the rain. The truck lies on the hanging drops')
 FARP = (0, -9999, 0)
 def f(W, t, u):
     W.set('truck', (.1, 0, TZ-.10*exp(-max(0, t-3.0)*4)*(t > 3.0)), (0, 3, 0)); W.score('DASH'); W.put('froz', (0, 0, 0), (0, 0, .5)); steps_(W, t); p = way(t)
@@ -73,7 +73,7 @@ def fx_(W, t): both(W, 'Rosa', .8); hit(W, t, RL+.62, (-2, -2, .05), .5, ICE_, 1
 def rf(t): return ROOF+max(0, max(1.46, TZ-2.4*max(0, t-RL)**2)-TZ+0)
 N('1M', 6.0, {'Dash': [(0, -1.7, 0, 20, 'armsup', ROOF), (RL, -1.7, 0, 20, 'armsup', ROOF), (TC, -1.7, 0, 20, 'crouch', ROOF-1.54), (2.4, -1.7, 0, 20, 'armsup', ROOF-1.54)], 'Rosa': [(0, 0, 0, 0, 'armsup')], 'Soren': [(0, *FR, 20, 'armsup')], 'Veil': [(0, V0[0]+.9, V0[1], 8, 'mop')]}, [(2.15, 'VO', 'Me? I clean the floor. Yes, in the rain.')], [(0, 'crowd'), (RL, 'rainback'), (TC, 'thud'), (TC, 'busgroan'), (3.0, 'mop')], f,
   pts=[(0, 2.05, (-5.0, -5.2, .75), (-4.6, -5.4, .75), (-.9, 0, 4.7), (-.9, 0, 4.0), 24, 25), (2.05, 9, (2.45, -5.6, .66), (2.25, -4.9, .70), (V0[0]+.9, V0[1]-.3, .95), (V0[0]+.9, V0[1]-.3, 1.02), 50, 74)], eff=fx_, lit=lambda W, t, L5: (L5.lamp('back', (V0[0]+2.6, V0[1]+3.2, 3.2), (V0[0]+.9, V0[1], 1.0), 1500, (.30, .74, 1)), L5.lamp('rim', (V0[0]-1.2, V0[1]+3.0, 2.6), (V0[0]+.9, V0[1], 1.0), 900, (1, .22, .50)), L5.lamp('torch1', (V0[0]-2, V0[1]-6, 9), (V0[0]+.9, V0[1], .9), 11000, (1, .86, .66)), L5.lamp('key', (V0[0]-1.4, V0[1]-3.0, 2.4), (V0[0]+.9, V0[1], 1.1), 330, (1, .82, .62))) if t > 2.05 else None, note='Behind them all, the cleaner')
-def spot(k=1.): return lambda W, t, L5: (L5.lamp('torch1', (V0[0]-1.5, V0[1]-6, 13), (V0[0], V0[1], .4), 15000*k, (1, .95, .86)), L5.lamp('rim', (V0[0]+1.8, V0[1]+3.4, 3.4), (V0[0], V0[1], 1.0), 260, (.45, .68, 1)))
+def spot(k=1.): return lambda W, t, L5: (L5.lamp('torch1', (V0[0]-1.5, V0[1]-6, 13), (V0[0], V0[1], .4), 15000*k, (1, .95, .86)), L5.lamp('rim', (V0[0]+1.8, V0[1]+3.4, 3.4), (V0[0], V0[1], 1.0), 820, (.30, .70, 1)), L5.lamp('key', (V0[0]-2.2, V0[1]-3.0, 2.5), (V0[0], V0[1], 1.05), 300*max(k, .5) if k < 2 else 300, (1, .84, .64)))
 SP = 2.35; JD = (4.7, 1.8)
 def f(W, t, u): W.rain(t); W.score('LAST ONE' if t < SP else 'VEIL'); mopat(W, 'Veil', (V0[0]+.22*sin(min(t, SP+.1)*2.4), V0[1]-.72, 0)); W.hold('list', 'Judge', 'r', (-38, 0, yaw(JD, (3.4, -.6))+180), off=(-.05, -.10, .10)); W.light((JD[0]-1.6, JD[1]-2.2, 1.9), 150) if t < 1.95 else (W.light((V0[0]+1.2, V0[1]-2.6, 2.2), 620*(t > SP)), W.put('beam', V0+(0,)) if t > SP else None)
 def fx_(W, t): E(W, 'flash', p=(V0[0]-1.2, V0[1]-4.6, 10.2), k=.5*(t > SP)*(1+exp(-(t-SP)*5) if t > SP else 0), r=.8, c=(.9, .85, .7))
@@ -82,13 +82,13 @@ N('1N', 4.8, {'Judge': [(0, *JD, yaw(JD, (3.4, -.6)), 'phone'), (1.95, *JD, yaw(
 JP = (1.55, V0[1]-.95); JY = yaw(JP, V0); VY_ = yaw(V0, JP)
 def f(W, t, u): W.rain(t); W.score('VEIL'); h = W.hand('Veil', 'r'); W.put('mop', (h[0]-.10, h[1]-.10, 0), (-4, 5, 0)); W.hold('list', 'Judge', 'l', (-38, 0, JY+180), off=(-.10, .04, .12)); W.light((V0[0]+2.2, V0[1]-2.6, 1.7), 26) if t < 2.7 else W.light((V0[0]-.6, V0[1]-2.2, 1.9), 40)
 N('1O', 6.2, {'Veil': [(0, *V0, VY_-12, 'mop1'), (.5, *V0, VY_-6, 'mop1')], 'Judge': [(0, JP[0]+2.5, JP[1]-1, JY, 'list'), (2.66, JP[0]+2.5, JP[1]-1, JY, 'list'), (2.69, *JP, JY, 'list'), (3.0, *JP, JY, 'list')]}, [(.5, 'Veil', "I'm just here for the floor."), (3.05, 'Judge', 'Everyone shows their power. City rules.')], [(0, 'crowdlow'), (0, 'rain')], f,
-  pts=[(0, 2.7, (.62, V0[1]-2.75, 1.18), (.55, V0[1]-2.5, 1.20), (V0[0], V0[1], 1.36), (V0[0], V0[1], 1.40), 40, 45), (2.7, 9, (-.38, V0[1]+1.32, 1.50), (-.30, V0[1]+1.26, 1.48), (JP[0], JP[1], 1.40), (JP[0], JP[1], 1.43), 36, 41)], lit=spot(), note="I'm just here for the floor")
+  pts=[(0, 2.7, (.62, V0[1]-2.75, 1.18), (.55, V0[1]-2.5, 1.20), (V0[0], V0[1], 1.36), (V0[0], V0[1], 1.40), 40, 45), (2.7, 9, (-.38, V0[1]+1.32, 1.50), (-.30, V0[1]+1.26, 1.48), (JP[0], JP[1], 1.40), (JP[0], JP[1], 1.43), 36, 41)], lit=lambda W, t, L5: (spot()(W, t, L5), L5.lamp('rim', (V0[0]+3.4, V0[1]+1.6, 3.0), (JP[0], JP[1], 1.2), 170, (.45, .70, 1)), L5.lamp('key', (V0[0]-.2, V0[1]-3.2, 2.3), (JP[0], JP[1], 1.3), 95, (1, .82, .62))) if t > 2.7 else spot()(W, t, L5), note="I'm just here for the floor")
 DR = 2.0
 def f(W, t, u):
     W.rain(t); W.score('VEIL'); e = t-DR; q = min(max(0, e), 1.25); W.put('link', (V0[0]+.32+q*.12, V0[1]-.55-q*.1, fallz(e)), (90 if e > 1.25 else e*420, 0, e*60 if e < 1.25 else 75)) if e > 0 else W.hold('link', 'Veil', 'r', (80, 0, 30))
     if t < DR: W.light((V0[0]+1.4, V0[1]-1.9, 1.5), 34)
 def fx_(W, t): p = lambda q: (V0[0]+.32+min(q, 1.25)*.12, V0[1]-.55-min(q, 1.25)*.1, .08); tapr(W, t, DR+.5, p(.5), .5, s=.5); tapr(W, t, DR+.95, p(.95), .9, s=.7)
-def lit_(W, t, L5): spot(.8 if t < DR else .3)(W, t, L5); L5.lamp('pass', (LK[0]+.55, LK[1]-.10, .85), (LK[0], LK[1], .05), 5*(t > DR), (1, .80, .55)); L5.lamp('back', (LK[0]-.75, LK[1]-.55, .5), (LK[0], LK[1], .05), 7*(t > DR), (.5, .72, 1))
+def lit_(W, t, L5): spot(.8 if t < DR else .3)(W, t, L5); L5.lamp('pass', (LK[0]+.55, LK[1]-.10, .85), (LK[0], LK[1], .05), 13*(t > DR), (1, .80, .55)); L5.lamp('back', (LK[0]-.75, LK[1]-.55, .5), (LK[0], LK[1], .05), 16*(t > DR), (.5, .72, 1))
 N('1P', 5.8, {'Veil': [(0, *V0, 20, 'stand'), (.35, *V0, 20, 'stand'), (1.25, *V0, 20, 'open')]}, [], [(DR+.5, 'clink'), (DR+.95, 'clink2')], f,
   pts=[(0, DR+.12, (V0[0]+1.05, V0[1]-1.85, 1.10), (V0[0]+.98, V0[1]-1.70, 1.08), (V0[0]-.02, V0[1]-.25, 1.24), (V0[0]+.05, V0[1]-.30, 1.16), 36, 40), (DR+.12, DR+1.4, (V0[0]+1.45, V0[1]-2.0, .42), (V0[0]+1.35, V0[1]-1.85, .34), (V0[0]+.40, V0[1]-.60, .36), (V0[0]+.44, V0[1]-.66, .14), 45, 52), (DR+1.4, 9, (V0[0]+1.30, V0[1]-1.70, .74), (V0[0]+1.08, V0[1]-1.46, .62), (LK[0]-.02, LK[1], .05), (LK[0]-.02, LK[1], .05), 72, 82)], eff=fx_, lit=lit_, note='One broken link')
 def f(W, t, u): W.rain(t); W.score('VEIL ?'); W.put('link', LK, (90, 0, 75)); W.light((LK[0]-1.0, LK[1]-1.5, 1.2), 85) if t < 3.1 else W.light((V0[0]+2.0, V0[1]-2.2, 1.6), 26)
@@ -100,7 +100,7 @@ def f(W, t, u):
     if t < 1.9: W.light((-2.2, 4.4, 1.9), 60)
     else: W.light((V0[0]-.9, V0[1]-2.6, 1.7), 30)
 N('1R', 6.0, {**{n: [(0, *p, yaw(p, V0), y0), (.8, *p, yaw(p, V0)+a, y1)] for (n, p), y0, y1, a in zip(CW.items(), ('bend', 'clap', 'point'), ('hips', 'relaxed', 'cross'), (0, 14, -10))}, 'Veil': [(0, *V0, 30, 'stand'), (1.6, *V0, 30, 'stand'), (2.6, V0[0]+.05, V0[1]-.12, 36, 'pick'), (3.4, *V0, VY_, 'stand')], 'Judge': [(0, *JP, JY, 'hips'), (4.9, *JP, JY, 'hips'), (5.5, JP[0]+.25, JP[1]-.2, JY, 'down')]}, [(3.45, 'Veil', "You're standing on the wet part.")], [(0, 'biglaugh'), (2.65, 'clinksoft')], f,
-  pts=[(0, 1.9, (-1.9, 4.9, 1.05), (-1.75, 5.1, 1.05), (-3.75, 2.2, 1.18), (-3.75, 2.2, 1.18), 31, 33), (1.9, 9, (-1.55, V0[1]-2.5, .82), (-1.30, V0[1]-2.6, 1.0), (.72, V0[1]-.45, 1.20), (.78, V0[1]-.45, 1.26), 31, 34)], lit=spot(), note='The whole city laughs. He cleans')
+  pts=[(0, 1.9, (-1.9, 4.9, 1.05), (-1.75, 5.1, 1.05), (-3.75, 2.2, 1.18), (-3.75, 2.2, 1.18), 31, 33), (1.9, 9, (-1.55, V0[1]-2.5, .82), (-1.30, V0[1]-2.6, 1.0), (.72, V0[1]-.45, 1.20), (.78, V0[1]-.45, 1.26), 31, 34)], lit=lambda W, t, L5: spot()(W, t, L5) if t > 1.9 else None, note='The whole city laughs. He cleans')
 T1, T2, T3 = 5.0, 5.9, 7.35                         # the drops tremble, hang as a link, fall
 def oval_(k, n=24):
     """24 points of a chain link, upright, one gap"""
