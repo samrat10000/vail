@@ -41,6 +41,7 @@ def build(w, people):
             x, y, z = r.uniform(-11, 9), r.uniform(-9, 9), r.uniform(.15, 9.5)
             if abs(x) < 3.4 and abs(y) < 1.4 and 3.1 < z < 9: continue
             if -3.4 < x < .2 and y < 1 and 5.6 < z < 8.4: continue   # nothing in front of the runner on the roof
+            if -6 < x < -.6 and -6.2 < y < 1 and abs((x+1.7)-(y*.65)) < 1.5 and z > 5.8: continue   # the line from the lens to the roof stays free
             a = r.uniform(.028, .060)*(1.5 if r.random() < .12 else 1); L.append(ball((x, y, z), a, a*r.uniform(1.0, 1.5)))
         for i in range(260): x, y = r.uniform(-3.2, 3.2), r.uniform(-1.2, 1.2); a = r.uniform(.03, .075); L.append(ball((x, y, 3.0+.30-r.random()**2*.8), a, a*.9))   # the bed that carries the truck
         P.merge('fz', L, D, e)
@@ -55,7 +56,7 @@ def build(w, people):
         w.text('lv', 'VEIL', .022, (-.02, -.004, -.146), ink, par=e)
     w.prop('list', lst)
     def beam(e):   # the light of the stadium lamp in the wet air, and its pool on the floor. Light only
-        m = bpy.data.materials.new('beamm'); m.use_nodes = True; t = m.node_tree; N = t.nodes; N.clear(); o = N.new('ShaderNodeOutputMaterial'); mx = N.new('ShaderNodeMixShader'); tr = N.new('ShaderNodeBsdfTransparent'); em = N.new('ShaderNodeEmission'); em.inputs[0].default_value = (1, .93, .78, 1); em.inputs[1].default_value = .55; lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; iv = N.new('ShaderNodeMath'); iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1; pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.2; ml = N.new('ShaderNodeMath'); ml.operation = 'MULTIPLY'; ml.inputs[1].default_value = .11; L = t.links.new
+        m = bpy.data.materials.new('beamm'); m.use_nodes = True; t = m.node_tree; N = t.nodes; N.clear(); o = N.new('ShaderNodeOutputMaterial'); mx = N.new('ShaderNodeMixShader'); tr = N.new('ShaderNodeBsdfTransparent'); em = N.new('ShaderNodeEmission'); em.inputs[0].default_value = (1, .93, .78, 1); em.inputs[1].default_value = .55; lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; iv = N.new('ShaderNodeMath'); iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1; pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.2; ml = N.new('ShaderNodeMath'); ml.operation = 'MULTIPLY'; ml.inputs[1].default_value = .055; L = t.links.new
         L(lw.outputs['Facing'], iv.inputs[1]); L(iv.outputs[0], pw.inputs[0]); L(pw.outputs[0], ml.inputs[0]); L(ml.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0])
         a = np.linspace(0, 2*pi, 64); top = (-1.5, -6., 13.); V = np.array([[(top[0]*u+cos(q)*(1.25-1.15*u), top[1]*u+sin(q)*(1.25-1.15*u), .01+top[2]*u) for q in a] for u in np.linspace(0, 1, 24)]); c = P.link(P.grid('beamc', V, m), e); c.visible_shadow = c.visible_diffuse = c.visible_glossy = False
     w.prop('beam', beam)

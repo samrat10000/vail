@@ -64,7 +64,7 @@ def rock(n, s, loc, m, seed=0, par=None, rot=(0, 0, 0), j=.09):
             if e > 0: p = p-d*e*.96
         w = Vector((p.x*S.x, p.y*S.y, p.z*S.z)); n3 = noise.fractal(w*9+o, .8, 2.1, 5); st = noise.noise(Vector((w.x*.7, w.y*.7, w.z*21))+o); ch = min(0, noise.noise(w*6.5+o*2)+.3); v.co = p+p.normalized()*(n3*.016+st*.007+ch*.075)
     bmesh.ops.scale(bm, vec=s, verts=bm.verts); me = world.mesh(n, bm, m, True); me.data.set_sharp_from_angle(angle=radians(28)); return world.add(me, loc, rot, par)
-AIR = dict(prison=(300, 7000, (.02, .055, .09), .72), stadium=(25, 700, (.03, .045, .08), .75), kitchen=(12, 300, (.045, .06, .10), .8), entrance=(18, 260, (.055, .055, .080), .75) if __import__('os').environ.get('RB') == '1' else (18, 260, (.27, .31, .36), .85), van=(8, 200, (.2, .24, .3), .7), deep=(16, 130, (.12, .15, .175), .5), lift=(8, 60, (.12, .15, .175), .4))
+AIR = dict(prison=(300, 7000, (.02, .055, .09), .72), stadium=(20, 300, (.075, .040, .12), .75) if __import__('os').environ.get('OPEN') == '1' else (25, 700, (.03, .045, .08), .75), kitchen=(12, 300, (.045, .06, .10), .8), entrance=(18, 260, (.055, .055, .080), .75) if __import__('os').environ.get('RB') == '1' else (18, 260, (.27, .31, .36), .85), van=(8, 200, (.2, .24, .3), .7), deep=(16, 130, (.12, .15, .175), .5), lift=(8, 60, (.12, .15, .175), .4))
 def haze(sc, sets, clear=False):
     """air between the camera and far things, from the depth pass. Gives size without any smoke"""
     near, far, col, k = AIR['prison' if 'prison' in sets else sets[-1]]; on = True

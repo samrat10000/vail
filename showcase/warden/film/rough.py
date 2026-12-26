@@ -27,7 +27,7 @@ for k in range(9): gold.append(tube('stitch', SQ(1.015, .5, .15+.21*k), .007, GO
 if CINE:
     import dress
     for g in gold: bpy.data.objects.remove(g)
-    dress.all_(world); import gods; gods.build(world); import set4; set4.build(world, CH, DIST); cast5.build(world, people); shots.OPEN and [__import__('faces5').apply(c.P, people, n) for n, c in CH.items() if hasattr(c, 'P')]; moon.build(world, CH, DIST); gold[:] = dress.stitchgold(world, V, GOLD)
+    dress.all_(world); import gods; gods.build(world); import set4; set4.build(world, CH, DIST); cast5.build(world, people); __import__('show5').build(world, people, bpy); __import__('deep5').build(world, people, bpy); shots.OPEN and [__import__('faces5').apply(c.P, people, n) for n, c in CH.items() if hasattr(c, 'P')]; moon.build(world, CH, DIST); gold[:] = dress.stitchgold(world, V, GOLD)
 def rot(o, r): o.rotation_euler = [radians(a) for a in r]
 WH = [o for o, a, *_ in WALL]; HOME = {k: (o.location.copy(), o.rotation_euler.copy()) for k, o in SET.items() if hasattr(o, 'rotation_euler')}
 class World:

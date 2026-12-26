@@ -65,12 +65,15 @@ def scatter(name, protos, items, m):
     V, F, C = np.concatenate(V), np.concatenate(F), np.concatenate(C); me = bpy.data.meshes.new(name); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.ravel()); me.loops.add(len(F)*3); me.loops.foreach_set('vertex_index', F.ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start', np.arange(len(F))*3); me.polygons.foreach_set('use_smooth', [True]*len(F)); me.update(); a = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', C.ravel()); me.materials.append(m); return people.link(bpy.data.objects.new(name, me))
 def crowdmat():
     M, t, b, N, l = nodes('crowdm'); a = N('VertexColor', layer_name='Col'); l(a.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .8; l(a.outputs[0], b.inputs['Emission Color']); l(mth(N, l, 'MULTIPLY', mth(N, l, 'SUBTRACT', 1., a.outputs[1]), 14.), b.inputs['Emission Strength']); return M
+PRS = []
 def stadium(w):
     into(w, 'S_stadium'); [kill(o) for o in named(w, 'S_stadium', 'crowd')]; U = .31; r = random.Random(5)
     B = lambda s, l, b=.03: rbox(tuple(x*U for x in s), b*U*3, 2, tuple(x*U for x in l)); body = [(B((2, 1, 2), (0, 0, 1)), 0), (B((1.25, 1.2, 1.2), (0, 0, 2.7), .12), 1), (B((1.32, 1.26, .62), (0, .04, 3.12), .1), 2), (B((2, 1.5, .9), (0, -.5, -.1)), 3)]; dn = lambda x: [(B((.9, .9, 1.7), (x*1.5, 0, 1.1)), 0), (B((.8, .8, .5), (x*1.5, 0, .1)), 1)]; up = lambda x: [(B((.9, .9, 1.7), (x*1.45, -.3, 2.5)), 0), (B((.8, .8, .5), (x*1.45, -.35, 3.5)), 1)]; ph = [(B((.62, .10, 1.0), (1.45, -.85, 3.75), .01), 4)]
     PR = [body+dn(1)+dn(-1), body+up(1)+dn(-1)+ph, body+up(1)+up(-1)]; I = []; tops = [(.03, .035, .05), (.07, .05, .05), (.12, .12, .13), (.10, .03, .03), (.03, .08, .09), (.16, .11, .04), (.05, .06, .11)]; sk = [(.5, .3, .19), (.32, .17, .1), (.14, .07, .045), (.6, .4, .28)]; ha = [(.012, .01, .009), (.04, .022, .012), (.14, .08, .03), (.3, .29, .28)]
-    for k in range(16):
-        R = 24+k*1.7; z = -1+k*1.05; n = int(2*pi*R/.98)
+    NEW_ = __import__('os').environ.get('OPEN') == '1'; PRS[:] = [PR]
+    if NEW_: tops = [tuple(min(1, x*2.1+.01) for x in c) for c in tops]+[(.42, .05, .08), (.05, .22, .38), (.45, .27, .04), (.36, .36, .34)]
+    for k in range(-3 if NEW_ else 0, 16):
+        R = 24+k*1.7 if k >= 0 else 21.4+(k+1)*1.55; z = -1+k*1.05 if k >= 0 else -.75+(k+3)*.32; n = int(2*pi*R/.98)
         for i in range(n):
             a = 2*pi*(i+r.uniform(-.12, .12))/n
             if r.random() < .84: p = r.choices((0, 1, 2), (.52, .34, .14))[0]; j = r.uniform(.8, 1.2); I.append((p, (cos(a)*R, sin(a)*R, z+.35), a-pi/2+r.uniform(-.25, .25), r.uniform(.9, 1.06), [(*[x*j for x in r.choice(tops)], 1), (*r.choice(sk), 1), (*r.choice(ha), 1), (.02, .02, .025, 1), (.62, .78, 1, 0)]))
@@ -147,7 +150,7 @@ def lights(w):
             if o.type == 'LIGHT' and o.data.type in ('POINT', 'AREA'): o.visible_glossy = o.data.type != 'POINT'; o.visible_camera = False
             if o.type == 'LIGHT' and o.name.startswith('C') and c == 'S_kitchen': o.location.y = 2.7; o.data.energy *= .8
 def all_(w):
-    props(w); stadium(w); shaft(w); giant(w); kitchen(w); lights(w); sky(w, 'S_stadium', (.035, .05, .09), (.004, .008, .02), (.05, .055, .075)); sky(w, 'S_kitchen', (.045, .06, .10), (.01, .02, .05), (.06, .075, .11)); sky(w, 'S_entrance', *(((.075, .06, .075), (.008, .013, .035), (.10, .085, .10)) if __import__('os').environ.get('RB') == '1' else ((.30, .33, .38), (.10, .14, .20), (.38, .40, .43))), dens=.44); sky(w, 'S_van', (.2, .24, .3), (.08, .11, .16), (.28, .3, .33))
+    props(w); stadium(w); shaft(w); giant(w); kitchen(w); lights(w); sky(w, 'S_stadium', *(((.30, .10, .16), (.018, .014, .060), (.17, .060, .14)) if __import__('os').environ.get('OPEN') == '1' else ((.035, .05, .09), (.004, .008, .02), (.05, .055, .075)))); sky(w, 'S_kitchen', (.045, .06, .10), (.01, .02, .05), (.06, .075, .11)); sky(w, 'S_entrance', *(((.075, .06, .075), (.008, .013, .035), (.10, .085, .10)) if __import__('os').environ.get('RB') == '1' else ((.30, .33, .38), (.10, .14, .20), (.38, .40, .43))), dens=.44); sky(w, 'S_van', (.2, .24, .3), (.08, .11, .16), (.28, .3, .33))
 _all = all_
 def all_(w):
     _all(w)   # tiny or far glows are seen but do not count as lamps: much faster, no visible change
