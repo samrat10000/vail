@@ -23,4 +23,4 @@ for f,i in (('ep-a',os.environ['F1']),('ep-b','7A'),('scene','9H'),('ep-c','10A'
 o.close()
 P
 grep -vE ",(Info|Mus)," ../work/$AU/rough.ass > $G/$N.ass; cd $G
-ffmpeg -v error -y -f concat -safe 0 -i $N.txt -ss $T0 -t $D -i $N.wav -vf "scale=1280:720:flags=lanczos,setpts=PTS+$T0/TB,ass=$N.ass,setpts=PTS-STARTPTS" -r 24 -c:v libx264 -crf ${CRF:-23} -preset medium -maxrate ${MAX:-1500k} -bufsize 3000k -pix_fmt yuv420p -c:a aac -b:a 160k -t $D -movflags +faststart "$O"; rm $N.*; ffprobe -v error -show_entries format=duration,size -of csv=p=0 "$O"
+ffmpeg -v error -y -f concat -safe 0 -i $N.txt -ss $T0 -t $D -i $N.wav -vf "scale=1280:720:flags=lanczos,setpts=PTS+$T0/TB,ass=$N.ass,setpts=PTS-$T0/TB" -r 24 -c:v libx264 -crf ${CRF:-23} -preset medium -maxrate ${MAX:-1500k} -bufsize 3000k -pix_fmt yuv420p -c:a aac -b:a 160k -t $D -movflags +faststart "$O"; rm $N.*; ffprobe -v error -show_entries format=duration,size -of csv=p=0 "$O"
