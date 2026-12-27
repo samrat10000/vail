@@ -92,6 +92,8 @@ def light(q, W, t, CH, BG):
     if q['id'] == '3G': t3 = t-.6; u = min(1, t3/2.7); L5.lamp('pass', (10.4, 7.0+1.8*u, 2.5), (8.0, 3.9+1.9*u, 1.25), 420*(t3 < 2.3), (1, .74, .46)); L5.lamp('back', (5.6, 0+1.9*u, 3.0), (8.0, 3.9+1.9*u, 1.2), 520*(t3 < 2.3), (.35, .65, 1))
     if q['id'] == '3G' and t-.6 >= 2.3: L5.lamp('pass', (5.2, 2.2, 3.4), (8.4, 6.0, 1.2), 420, (1, .74, .46)); L5.lamp('back', (12.0, 9.2, 4.2), (8.4, 6.0, 1.3), 900, (.40, .68, 1))   # the backs get an edge while they walk to the door
     if q['id'] == '4A' and t < 2.8: L5.lamp('key', (-1.5, -3.3, 2.3), (0, -.2, 1.35), 150, (1, .76, .50)); L5.lamp('rim', (1.7, 1.5, 2.7), (0, -.3, 1.4), 90, (.45, .70, 1))
+    if q['id'] == '8F': L5.lamp('back', (-5.0, -14.4, 3.0), (-3.1, -17, 1.0), 520, (.35, .66, 1)); L5.lamp('pass', (-3.9, -19.6, 1.9), (-3.1, -17, 1.0), 38, (1, .72, .44))   # Veil at the anchor was a black shape
+    if q['id'] == '10H': L5.lamp('pass', (41.6, -.7, 2.05), (38.5, -1.0, .9), 46, (1, .74, .46))
     if q['id'] == '2D' and t < 1.9: L5.lamp('back', (-.9, 2.3, 2.1), (-1.55, 1.05, 1.35), 26, (1, .78, .52))   # soft light on the hair, so no hard shadow line crosses it
     import deep5; deep5.light(q, W, t)
     import show5; show5.light(q, W, t, CH, L5)
