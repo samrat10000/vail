@@ -182,6 +182,7 @@ def frame(q, t):
     if W.shake: p = p+Vector((sin(T*41), sin(T*37), sin(T*53)))*W.shake
     cam.location = p; qn = (g-p).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.matrix_world = Matrix.Translation(p) @ qn @ Matrix.Rotation(radians(lp(r(a), r(b), ss(v))), 4, 'Z'); cam.data.lens = lp(a[3], b[3], v)
     if q.get('camf') or alt: cam.matrix_world = Matrix.Translation(p) @ qn @ Matrix.Rotation(radians(roll_), 4, 'Z'); cam.data.lens = lens_
+    if TALL: cam.data.lens *= reels5.TALL.get(q['id'], .86)
     for n in W.push: l = PROP[n].location; l += (p-l).normalized()*.045
     if CINE: focus(q, p, (g-p).normalized(), (g-p).length, (g-p).length if q['id'] == '2K' else (g-p).length-q.get('foc5', .16) if alt else None)
     if CINE and RAW[0]:
@@ -191,6 +192,7 @@ def frame(q, t):
     if RB and os.environ.get('PROBE'): import storm5; storm5.probe(q)
     if W._black: black.matrix_world = cam.matrix_world @ Matrix.Translation((0, 0, -.1))
 if CINE and shots.OPEN: cine.ACT.update({k: dict(x.split('=') for x in v.split()) for k, v in shots.O5['ACTS'].items()})
+TALL = sc.render.resolution_y > sc.render.resolution_x; import reels5; SEG = reels5.segs(os.environ['SEG']) if os.environ.get('SEG') else {}   # reels: tall picture, only the seconds the reel needs
 BLUR = set('1J 1K 1L 1M 1P 1A 1B 1D 1E 2J 3E 4A 5A 5B 5C 5D 5E 5F 6A 6B 6C 6D 6E 6G 7A 7D 8B 8C 8E 8F 8G 8H 8J 9H 9I 9J 9K 9L 11A 11B 11C 11E 11F 11G 11H 11I 11J 11L 11M 11O 11Q 10B 10C 10F 10G 10H 10I'.split())
 FOC = {}; CLIPT = [0.]; WLAMP = [next((o.data.energy for o in COLS['S_kitchen'].objects if o.type == 'LIGHT' and o.name.split('.')[0] == 'W'), 32)]; MOONS = [(l, l.energy) for l in bpy.data.lights if l.name.startswith('moon')]
 def focus(q, p, ax, D, on=None):
@@ -267,6 +269,7 @@ for q in shots.SH:
     elif fxs:
         r.image_settings.file_format = 'PNG'; r.image_settings.compression = 15; step = int(os.environ.get('CSTEP', 1))
         for k in range(1, n+1, step):
+            if SEG and not any(a*FPS < k <= b*FPS for a, b in SEG.get(q['id'], ())): continue
             if os.path.exists('%s/%04d.png' % (RAW[0], k)): continue
             sc.frame_set(k); r.filepath = '%s/%04d.tmp.png' % (RAW[0], k); bpy.ops.render.render(write_still=True); os.replace(r.filepath, '%s/%04d.png' % (RAW[0], k))
         finish(); BGC.append((subprocess.Popen([os.environ['PY'], os.path.join(os.path.dirname(os.path.abspath(__file__)), 'auracomp.py'), RAW[0], f+'.part.mp4', str(FPS//step)]), f, RAW[0]))   # the effects run on the processor while the card starts the next shot
