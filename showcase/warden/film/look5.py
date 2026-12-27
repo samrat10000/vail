@@ -27,7 +27,8 @@ def act(M, name, pose, t, lines):
         parts = max(1, line.count('.')+line.count('?')+line.count('!')+line.count(',')); step = L/parts; i = min(parts-1, max(0, int(e/step))); f = e-i*step; r = zlib.crc32((line+str(i)).encode()); sgn = 1 if r & 1 else -1
         g = snap((f+.2)/.6)*(1-ss(f, max(.55, step-.35), step+.05)); add = lambda k, v: M.__setitem__(k, tuple(a+b*g for a, b in zip(M[k], v)))
         add('h', (-5+(r >> 2) % 9, 9*sgn, 4*sgn)); add('t', (6, 5*sgn, 0))
-        if pose not in BUSY: add('ar' if (r >> 1) & 1 else 'al', (34+(r >> 3) % 16, 8, 34))
+        if pose in ('sit', 'kneel'): add('ar' if (r >> 1) & 1 else 'al', (9, 6, 6))   # seated hands stay low, or the block hand hides the face
+        elif pose not in BUSY: add('ar' if (r >> 1) & 1 else 'al', (34+(r >> 3) % 16, 8, 34))
         return
 # ------------------------------------------------------------ lamps and the dark shape near the lens
 G = {}
