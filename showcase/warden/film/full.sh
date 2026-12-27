@@ -7,6 +7,6 @@ while :; do
   L=(); while read -r i; do i=${i%$'\r'}; [ -n "$i" ] && [ ! -f $O/$i.mp4 ] && L+=("$i"); done < $O/ready.txt; [ ${#L[@]} = 0 ] && { echo "$(date +%F\ %T) all ready shots are done" >> $O/state.txt; break; }
   [ "$(free)" -lt 8 ] && { echo "$(date +%F\ %T) STOPPED: less than 8 GB free" >> $O/state.txt; exit 2; }
   B=("${L[@]:0:4}"); a=$(ls $O/*.mp4 $O/raw_*/*.png 2>/dev/null | wc -l); echo "$(date +%F\ %T) start ${B[*]} | left ${#L[@]} | free $(free) GB" >> $O/state.txt
-  OPEN=1 RB=1 CFPS=24 CINE=1920x1080x$SPP bash run.sh $O "${B[@]}" >> $O/log.txt 2>&1
+  BGCOMP=1 OPEN=1 RB=1 CFPS=24 CINE=1920x1080x$SPP bash run.sh $O "${B[@]}" >> $O/log.txt 2>&1
   b=$(ls $O/*.mp4 $O/raw_*/*.png 2>/dev/null | wc -l); [ "$a" = "$b" ] && { f=$((f+1)); sleep 60; [ ${f:-0} -ge 3 ] && { echo "$(date +%F\ %T) STOPPED: three tries without a new frame" >> $O/state.txt; exit 3; }; } || f=0
 done

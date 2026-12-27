@@ -239,6 +239,14 @@ if os.environ.get('DRY'):   # play every shot without a picture: finds errors, a
             print('SHOT PICK', ok and (ob.name, [c.name for c in ob.users_collection], ob.parent and ob.parent.name), tuple(round(v, 2) for v in loc))
         print('SHOT', q['id'], ' ## '.join(note) if os.environ['DRY'] == '2' else '', flush=True)
     print('ALLDONE', flush=True); os._exit(0)
+BGC = []
+def finish():
+    """wait for the effects of the shot before, then give the film its real name and remove its raw frames"""
+    while BGC:
+        p, f, raw = BGC.pop()
+        if p.wait() != 0: print('COMPFAIL Error', f, flush=True); continue   # raw frames stay, so the next run can do it again
+        os.replace(f+'.part.mp4', f)
+        if not os.environ.get('CRAW'): import shutil; shutil.rmtree(raw)
 for q in shots.SH:
     if WANT and q['id'] not in WANT: continue
     n = min(int(q['d']*FPS), int(os.environ.get('CLIM', 99999))); f = os.path.join(OUT, q['id']+('.jpg' if STILL else '.mp4'))
@@ -261,9 +269,9 @@ for q in shots.SH:
         for k in range(1, n+1, step):
             if os.path.exists('%s/%04d.png' % (RAW[0], k)): continue
             sc.frame_set(k); r.filepath = '%s/%04d.tmp.png' % (RAW[0], k); bpy.ops.render.render(write_still=True); os.replace(r.filepath, '%s/%04d.png' % (RAW[0], k))
-        comp(f, FPS//step)
-        import shutil; shutil.rmtree(RAW[0]) if os.path.exists(f) and not os.environ.get('CRAW') else None
+        finish(); BGC.append((subprocess.Popen([os.environ['PY'], os.path.join(os.path.dirname(os.path.abspath(__file__)), 'auracomp.py'), RAW[0], f+'.part.mp4', str(FPS//step)]), f, RAW[0]))   # the effects run on the processor while the card starts the next shot
+        if os.environ.get('BGCOMP') != '1': finish()
     else:
         r.image_settings.file_format = 'FFMPEG'; r.ffmpeg.format = 'MPEG4'; r.ffmpeg.codec = 'H264'; r.ffmpeg.constant_rate_factor = 'HIGH'; r.ffmpeg.gopsize = 12; r.filepath = f+'.part.mp4'; r.use_file_extension = False; bpy.ops.render.render(animation=True); os.replace(f+'.part.mp4', f)
     print('SHOT %s %.1fs %d' % (q['id'], time.time()-t1, n), flush=True)
-print('ALLDONE', flush=True); os._exit(0)
+finish(); print('ALLDONE', flush=True); os._exit(0)
