@@ -37,13 +37,13 @@ def N(i, d, cast, L, fx, do, pts=None, camf=None, eff=None, note='', lit=None):
     def do_(W, t, u, do=do): W.set('bus', (0, 60, -40)); do(W, t, u)
     q['do'] = do_; wrap4(q, [eff] if eff else []); NEW.append(q); return q
 TH = 1.55
-def tz(e): return 1.84+8.2*e-.5*GRAV_*e*e
+def tz(e): return 1.50+8.2*e-.5*GRAV_*e*e
 def f(W, t, u):
-    e = t-TH; z = tz(e) if e > 0 else lp(1.84, 1.46, ss(t, .55, 1.2)) if t < 1.25 else lp(1.46, 1.84, ss(t, 1.25, TH)); W.set('truck', (.1, 0, z+.010*sin(t*31)*(e < 0)), (5*sin(t*1.3) if e < 0 else 26*min(1, e/2.4), 1.5*sin(t*1.7) if e < 0 else -13*min(1, e/2), 0 if e < 0 else 16*min(1, e/2.5)))
+    e = t-TH; z = tz(e) if e > 0 else lp(1.36, 1.22, ss(t, .55, 1.2)) if t < 1.25 else lp(1.22, 1.50, ss(t, 1.25, TH)); W.set('truck', (.1, 0, z+.010*sin(t*31)*(e < 0)), (5*sin(t*1.3) if e < 0 else 26*min(1, e/2.4), 1.5*sin(t*1.7) if e < 0 else -13*min(1, e/2), 0 if e < 0 else 16*min(1, e/2.5)))
     W.score('ROSA'); W.rain(t); W.put('drone0', (-3.4+t*.35, -3.2, 3.6), (0, 0, 150)); W.shake = .035*exp(-abs(e)*5); W.light((-1.6, -3.4, .7), 95); W.light((0, -.9, .5), 14, True)
 def fx_(W, t):
     e = t-TH; k = ss(t, .2, 1.4)*(1-.7*ss(e, .1, .8)); both(W, 'Rosa', .5+.8*k); hit(W, t, TH, (0, 0, .06), 1.3); E(W, 'mote', p=(0, 0, 1.1), b=(2.2, 2.2, 1.1), v=(0, 0, 1.6), k=.9*k, c=AMB, n=150)
-    [E(W, 'arc', p=W.hand('Rosa', d), q=(x, -.2, 2.2), k=1.1*k, c=AMB, n=3, j=.35, s=2.) for d, x in (('r', 2.2), ('l', -2.2)) if e < 0]
+    [E(W, 'arc', p=W.hand('Rosa', d), q=(x, -.2, 1.86), k=1.1*k, c=AMB, n=3, j=.35, s=2.) for d, x in (('r', 2.2), ('l', -2.2)) if e < 0]
 N('1J', 5.4, {'Rosa': [(0, 0, 0, 0, 'hold5'), (.5, 0, 0, 0, 'hold5'), (1.2, 0, 0, 0, 'load'), (TH+.12, 0, 0, 0, 'hold5'), (2.6, 0, 0, 0, 'armsup'), (3.3, 0, 0, 0, 'up')]}, [(.25, 'Judge', 'Sixteen years old, and she throws trucks!'), (3.25, 'VO', 'In my city, everyone is born with something.')], [(0, 'crowd'), (0, 'busgroan'), (TH, 'heave'), (TH+.02, 'whoosh'), (TH+.05, 'thud'), (TH+.5, 'cheer')], f,
   camf=lambda t: (keys((0, (1.7, -3.7, .42)), (1.4, (1.5, -3.5, .40)), (2.6, (2.6, -6.4, .45)), (5, (3.1, -7.4, .55)))(t), (.1, 0, 1.5 if t < TH else lp(1.5, .53*tz(t-TH)+.8, ss(t, TH, TH+.7))), keys((0, 21.), (1.4, 22.), (2.6, 16.), (5, 15.5))(t), 2*sin(t*.8)), eff=fx_, note='A girl throws a truck into the sky')
 TF = 1.15
