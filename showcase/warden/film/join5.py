@@ -70,7 +70,10 @@ for t, f, text, gap, lv, vo in SAY:
     if len(st) != len(tw): print('WORDS', text, len(st), len(tw)); st = list(np.linspace(t, end-.2, len(tw)))
     print('%5.2f-%5.2f %s%s' % (t, end, text, '  OVERLAP' if t < prev-.02 else '')); prev = end; CAP.append((tw, st, end, vo))
 H = SR//50; nb = N//H; pw = lambda x: np.convolve((x[:nb*H].reshape(nb, H)**2).mean(1), np.ones(9)/9, 'same')**.5; on = pw(V) > .010; eb = pw(X.mean(1)*1.); g = np.where(np.convolve(on, np.ones(11), 'same') > 0, np.minimum(1, .036/np.maximum(eb, 1e-5)), 1.); g = np.array([g[max(0, j-4):j+7].min() for j in range(nb)]); h = np.hanning(17); g = np.convolve(np.pad(g, 8, 'edge'), h/h.sum(), 'valid')
-X *= np.interp(np.arange(N), np.arange(nb)*H+H/2, g)[:, None]; M = X*.62+V[:, None]*1.25; tmp = out[:-4]; w = wave.open(tmp+'-raw.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((M/max(1, np.abs(M).max())*32000).astype(np.int16).tobytes()); w.close(); print('missing sounds', sorted(sfx5.MISS))
+X *= np.interp(np.arange(N), np.arange(nb)*H+H/2, g)[:, None]; M = X*.62+V[:, None]*1.25; tmp = out[:-4]; 
+if os.environ.get('STEMS'):   # separate tracks at the level they have in the mix, for whoever writes the music
+    for n_, y_ in (('voices', np.repeat(V[:, None]*1.25, 2, 1)), ('effects', X*.62)): w = wave.open(tmp+'-'+n_+'.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y_/max(1, np.abs(M).max())*32000).astype(np.int16).tobytes()); w.close()
+w = wave.open(tmp+'-raw.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((M/max(1, np.abs(M).max())*32000).astype(np.int16).tobytes()); w.close(); print('missing sounds', sorted(sfx5.MISS))
 # captions: up to three words at a time, the word being said is coloured
 ts = lambda t: '%d:%02d:%05.2f' % (t//3600, t//60 % 60, t % 60); L = []
 for ci, (tw, st, end, vo) in enumerate(CAP):
