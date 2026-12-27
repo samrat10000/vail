@@ -32,6 +32,16 @@ def build(w):
     w.tube('lampc', [(0, .1, 2.70), (0, .1, 2.36)], .008, BLK); w.cyl('lampsh', .19, .16, (0, .1, 2.33), OR, 32, .06, cap=False)
     for x, y, h in ((-.30, .12, .11), (.52, -.12, .11)): w.cyl('cup', .042, h, (x, y, .77+h/2), WH, 22, .036)
     w.cyl('bowl', .13, .06, (.33, .18, .80), WOO, 28, .07); [w.ball('fruit', .045, (.33+.06*cos(a), .18+.06*sin(a), .845), OR) for a in (0, 2.1, 4.2)]; w.cyl('buck', .15, .27, (1.35, 1.35, .135), BLU, 26, .12)
+    # right wall: a low cupboard with a lamp, a plant and a radio; above it family pictures, Mira's sunflower drawings and a string of small lamps
+    w.box('sidb', (.40, 1.30, .66), (2.34, 1.05, .37), WOO, .012); w.box('sidt', (.44, 1.38, .035), (2.33, 1.05, .715), m('wood2', (.13, .062, .028), .4), .006)
+    for y in (.62, 1.05, 1.48): w.box('sidd', (.012, .40, .54), (2.136, y, .38), m('wood3', (.25, .13, .06), .5), .008); w.ball('sidk', .016, (2.122, y+.14, .42), S)
+    w.cyl('tlb', .07, .16, (2.34, 1.50, .81), GRN, 26, .045); w.cyl('tls', .15, .17, (2.34, 1.50, 1.00), m('tlamp', (1, .66, .34), .8, 0., 2.2), 30, .10, cap=False)
+    w.box('rdo', (.13, .30, .17), (2.36, 1.08, .82), RED, .025); w.cyl('rdg', .055, .012, (2.29, 1.02, .82), BLK, 22, rot=(0, 90, 0)); w.ball('rdk', .017, (2.29, 1.17, .85), S); w.tube('rda', [(2.38, 1.20, .90), (2.40, 1.30, 1.16)], .004, S)
+    plant(w, r, (2.34, .62, .735), .075, CR, GRN, 26, .30)
+    for i, (y, z, a, h, c) in enumerate(((1.62, 1.62, .34, .44, m('pic1', (.10, .22, .30), .5)), (1.18, 1.74, .28, .22, m('pic2', (.42, .20, .10), .5)), (1.18, 1.44, .28, .22, m('pic3', (.10, .20, .12), .5)))): w.box('rfr', (.03, a+.05, h+.05), (2.535, y, z), WOO if i else BLK, .006); w.box('rpm', (.034, a, h), (2.532, y, z), PAP); w.box('rpi', (.038, a*.72, h*.68), (2.530, y, z), c)
+    for y, z, q in ((.80, 1.66, 5), (.52, 1.52, -7), (.24, 1.68, 4)):   # drawings held with tape
+        w.box('drw', (.004, .24, .30), (2.546, y, z), PAP, 0, (q, 0, 0)); w.box('tape', (.006, .07, .025), (2.543, y, z+.15), YE, 0, (q, 0, 0)); w.box('stem', (.006, .012, .12), (2.543, y, z-.07), GRN); w.ball('sfc', .026, (2.543, y, z+.03), BLK, (.2, 1, 1)); [w.ball('sfp', .021, (2.543, y+.048*cos(a), z+.03+.048*sin(a)), YE, (.2, 1, 1)) for a in [2*pi*k/9 for k in range(9)]]
+    pt = [(2.52, .05+i*.105, 2.20-.10*sin(pi*((i % 6)/6))) for i in range(19)]; w.tube('strg', pt, .005, BLK); [w.ball('strb', .020, (p[0], p[1], p[2]-.03), m('strg', (1, .62, .28), .4, 0., 7)) for p in pt[::2]]
     # ---- the hall behind the door frame, seen when the door opens
     d = w.SET['door']
     for i, (x, c) in enumerate(((.55, BLK), (.80, OR), (1.06, m('coat', (.05, .10, .14), .9)))): w.ball('hook', .02, (x, .635, 1.72), S, par=d); w.box('coat', (.20, .10, .62), (x, .59, 1.38), c, .045, par=d)

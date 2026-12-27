@@ -94,8 +94,11 @@ def light(q, W, t, CH, BG):
     if q['id'] == '4A' and t < 3.2: L5.lamp('key', (-1.5, -3.3, 2.3), (0, -.2, 1.35), 150, (1, .76, .50)); L5.lamp('rim', (1.7, 1.5, 2.7), (0, -.3, 1.4), 90, (.45, .70, 1))
     if q['id'] == '8F': L5.lamp('back', (-5.0, -14.4, 3.0), (-3.1, -17, 1.0), 520, (.35, .66, 1)); L5.lamp('pass', (-3.9, -19.6, 1.9), (-3.1, -17, 1.0), 38, (1, .72, .44))   # Veil at the anchor was a black shape
     if q['id'] == '10H': L5.lamp('pass', (41.6, -.7, 2.05), (38.5, -1.0, .9), 46, (1, .74, .46))
+    if q['id'] == '3E' and t < 3.5: L5.lamp('key', (-2.3, -1.5, 2.5), (-.6, .6, 1.15), 150, (1, .74, .48))   # his body was black behind the rope
     if q['id'] == '4C' and t < 2.4: L5.lamp('key', (-1.0, -2.1, 2.4), (-.3, 0, 1.25), 80, (1, .76, .50)); L5.lamp('rim', (1.6, 1.5, 2.7), (-.3, 0, 1.4), 80, (.45, .70, 1))
-    if q['id'] == '2D' and t < 2.2: L5.lamp('back', (-.1, .3, 2.2), (-1.55, 1.05, 1.35), 60, (1, .78, .52))   # soft light on the hair, so no hard shadow line crosses it
+    for o in L5.G['bpy'].data.objects:   # the hanging lamp's shade cut a straight shadow line across Mira's hair
+        if o.name.split('.')[0] in ('shade', 'bulb'): o.visible_shadow = q['id'] != '2D'
+    if q['id'] == '2D' and t < 2.2: L5.lamp('back', (-.7, .95, 2.55), (-1.5, 1.05, 1.5), 9, (1, .78, .52))
     import deep5; deep5.light(q, W, t)
     import show5; show5.light(q, W, t, CH, L5)
     if q.get('lit'): q['lit'](W, t, L5)
