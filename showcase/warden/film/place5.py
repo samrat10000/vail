@@ -90,15 +90,16 @@ def light(q, W, t, CH, BG):
         d = (c-h); d.z = 0; d.normalize(); L5.lamp('pass', h+d*1.1+type(h)((.35, 0, .45)), h, 16, (1, .76, .50))
     if q['id'] == '7A': L5.lamp('key', (-6, -26, 6.5), (1.5, -18, 1.0), 1500, (1, .70, .42)); L5.lamp('rim', (8, -13, 5), (1.5, -18, 1.2), 900, (.25, .75, 1))
     if q['id'] == '3G': t3 = t-.6; u = min(1, t3/2.7); L5.lamp('pass', (10.4, 7.0+1.8*u, 2.5), (8.0, 3.9+1.9*u, 1.25), 420*(t3 < 2.3), (1, .74, .46)); L5.lamp('back', (5.6, 0+1.9*u, 3.0), (8.0, 3.9+1.9*u, 1.2), 520*(t3 < 2.3), (.35, .65, 1))
-    if q['id'] == '3G' and t-.6 >= 2.3: L5.lamp('pass', (5.2, 2.2, 3.4), (8.4, 6.0, 1.2), 420, (1, .74, .46)); L5.lamp('back', (12.0, 9.2, 4.2), (8.4, 6.0, 1.3), 900, (.40, .68, 1))   # the backs get an edge while they walk to the door
+    if q['id'] == '3G' and t-.6 >= 2.3: L5.lamp('pass', (5.2, 2.2, 3.4), (8.4, 6.0, 1.2), 950, (1, .74, .46)); L5.lamp('back', (12.0, 9.2, 4.2), (8.4, 6.0, 1.3), 900, (.40, .68, 1))   # the backs get an edge while they walk to the door
     if q['id'] == '4A' and t < 3.2: L5.lamp('key', (-1.5, -3.3, 2.3), (0, -.2, 1.35), 150, (1, .76, .50)); L5.lamp('rim', (1.7, 1.5, 2.7), (0, -.3, 1.4), 90, (.45, .70, 1))
     if q['id'] == '8F': L5.lamp('back', (-5.0, -14.4, 3.0), (-3.1, -17, 1.0), 520, (.35, .66, 1)); L5.lamp('pass', (-3.9, -19.6, 1.9), (-3.1, -17, 1.0), 38, (1, .72, .44))   # Veil at the anchor was a black shape
     if q['id'] == '10H': L5.lamp('pass', (41.6, -.7, 2.05), (38.5, -1.0, .9), 46, (1, .74, .46))
     if q['id'] == '3E' and t < 3.5: L5.lamp('key', (-2.3, -1.5, 2.5), (-.6, .6, 1.15), 150, (1, .74, .48))   # his body was black behind the rope
     if q['id'] == '4C' and t < 2.4: L5.lamp('key', (-1.0, -2.1, 2.4), (-.3, 0, 1.25), 80, (1, .76, .50)); L5.lamp('rim', (1.6, 1.5, 2.7), (-.3, 0, 1.4), 80, (.45, .70, 1))
-    for o in L5.G['bpy'].data.objects:   # the hanging lamp's shade cut a straight shadow line across Mira's hair
-        if o.name.split('.')[0] in ('shade', 'bulb'): o.visible_shadow = q['id'] != '2D'
-    if q['id'] == '2D' and t < 2.2: L5.lamp('back', (-.7, .95, 2.55), (-1.5, 1.05, 1.5), 9, (1, .78, .52))
+    for o in L5.G['bpy'].data.objects:   # the strip over the sink shines only downward: her head reached its level and a hard line crossed the hair. In 2D it hangs higher
+        if o.type == 'LIGHT' and o.name.split('.')[0] == 'W':
+            if 'z0' not in o: o['z0'] = o.location.z
+            o.location.z = o['z0']+(.75 if q['id'] == '2D' else 0)
     import deep5; deep5.light(q, W, t)
     import show5; show5.light(q, W, t, CH, L5)
     if q.get('lit'): q['lit'](W, t, L5)

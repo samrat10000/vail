@@ -109,7 +109,7 @@ def show(q):
     for o in COLS['S_stadium'].objects:
         if o.name.startswith('crowd'): o.hide_render = q['id'] in ('1H', '1S')
     for o in COLS['S_kitchen'].objects:
-        if o.type == 'LIGHT' and o.name.split('.')[0] == 'W': o.data.energy = WLAMP[0]*(.28 if q['id'] in ('2D', '2E') else 1)
+        if o.type == 'LIGHT' and o.name.split('.')[0] == 'W': o.data.energy = WLAMP[0]*(.75 if q['id'] == '2D' else .28 if q['id'] == '2E' else 1)
     BG.inputs[0].default_value = SKY[q['sets'][-1]]; BG.inputs[1].default_value = 0 if q['id'] == '10E' else 1
 def w0_(P, Q): return P is not Q
 def castat(q, t):
