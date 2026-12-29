@@ -160,3 +160,49 @@ Single finished widescreen 16:9 image, edge to edge, largest resolution. Only ch
 Inputs — E01-bus, A10-lineup
 
 Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Ten different 2030 ordinary Halden citizens in one full length line on one baseline with relaxed painted faces and different ages and skin tones. Two students, three workers, three fans, a judge in smart charcoal jacket, and lastly the first image bus lifting teen in teal varsity jacket. No crew, no bus or setting, no red on wrists. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## B01-link
+
+Inputs — E05-holds-lunch
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Only the small broken iron link on backpack. Show front, thin edge, top, three quarter and magnified fracture ends. One long narrow oval chain link three times taller than wide, dark pitted iron rod with ONE rough jagged missing segment halfway up RIGHT long side. No latch or clip or silver. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+Inputs — previous draft of B01-link
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Remove the entire upper row with bag and characters. Only show the bottom row enlarged and centered on seamless grey, one dark pitted oval broken iron link front, side, top, 3/4 and close up jagged gap on long side. No other objects. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## B02-lunch-box
+
+Inputs — E05-holds-lunch
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Isolate the exact dented steel lunch box with rounded corners, one peeling sunflower sticker at lower right front, wire folding handle. Front side top, open with food, handle up and folded down. No link or bag. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## B04-rope
+
+Inputs — E13-still-there
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Only the orange braided hand rope. Beautiful practical studies of coil, weave macro, end loop, and a sample bent open splitting to reveal rotten dark frayed core. No hands. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## B05-rescue-gear
+
+Inputs — A04-tess-turnaround, A07-kit-turnaround
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. No people. Isolated gear studies of black rescue harness, portable motor winch with steel wire working then same winch burnt out, handheld rope scanner with green lamp, blue smart visor, radio, body camera. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## B06-drones
+
+Inputs — E01-bus
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Only drones. Isolate black stadium camera quadcopter and yellow caged industrial inspection drone. Each seen from front and above three quarter. No scenery. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## B07-creature
+
+Inputs — boards/04.png
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Isolate iridescent pearl shell animal behind grille from bottom reference only. Reproduce same overlapping shell plates, pink fan gills and articulated legs. Show front side rear and three quarter plus one curled up, one swimming with smaller juvenile. No water, scenery, grille or extra species. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
+
+## B08-bus-and-van
+
+Inputs — E01-bus, C05-shaft-cutaway
+
+Single finished widescreen 16:9 image, edge to edge, largest resolution. Orthographic builder reference on seamless plain mid-grey, even diffuse studio light, subtle contact shadows only. Same scale and height across views. Only vehicles. Two rows, top exact teal white electric bus, bottom white and lime rescue van. Front pure side and rear views each, all wheels grounded. Blank destination displays and blank plates. High-end cinematic 3D animated feature rendering, tactile worn materials, fine grain, softly filled shadows, clean silhouettes. Absolutely no smoke, haze, fog, steam, mist, logos, UI, captions, borders, panels or additional lettering. Never crop heads or hands. All human characters follow the chunky blocky reference proportions, flat square solid hand blocks with ZERO fingers or thumbs. No text whatsoever.
