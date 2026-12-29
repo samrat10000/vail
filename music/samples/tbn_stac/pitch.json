@@ -1,0 +1,80 @@
+{
+ "tenortbn_stac_A#0_v4_rr1.wav": {
+  "midi": 34.0,
+  "rms": 0.0151,
+  "peak_at": 0.138,
+  "dur": 0.37
+ },
+ "tenortbn_stac_A#0_v4_rr2.wav": {
+  "midi": 34.14,
+  "rms": 0.0164,
+  "peak_at": 0.122,
+  "dur": 0.35
+ },
+ "tenortbn_stac_A#1_v4_rr1.wav": {
+  "midi": 46.0,
+  "rms": 0.0709,
+  "peak_at": 0.067,
+  "dur": 0.23
+ },
+ "tenortbn_stac_A#1_v4_rr2.wav": {
+  "midi": 45.95,
+  "rms": 0.0839,
+  "peak_at": 0.035,
+  "dur": 0.22
+ },
+ "tenortbn_stac_A#2_v4_rr1.wav": {
+  "midi": 58.01,
+  "rms": 0.1013,
+  "peak_at": 0.037,
+  "dur": 0.21
+ },
+ "tenortbn_stac_D3_v4_rr1.wav": {
+  "midi": 62.0,
+  "rms": 0.0995,
+  "peak_at": 0.037,
+  "dur": 0.18
+ },
+ "tenortbn_stac_D3_v4_rr2.wav": {
+  "midi": 61.98,
+  "rms": 0.1047,
+  "peak_at": 0.029,
+  "dur": 0.18
+ },
+ "tenortbn_stac_F1_v4_rr1.wav": {
+  "midi": 41.06,
+  "rms": 0.0228,
+  "peak_at": 0.034,
+  "dur": 0.27
+ },
+ "tenortbn_stac_F1_v4_rr2.wav": {
+  "midi": 41.16,
+  "rms": 0.0293,
+  "peak_at": 0.083,
+  "dur": 0.26
+ },
+ "tenortbn_stac_F2_v4_rr1.wav": {
+  "midi": 52.99,
+  "rms": 0.0521,
+  "peak_at": 0.034,
+  "dur": 0.2
+ },
+ "tenortbn_stac_F2_v4_rr2.wav": {
+  "midi": 53.0,
+  "rms": 0.053,
+  "peak_at": 0.051,
+  "dur": 0.21
+ },
+ "tenortbn_stac_F3_v4_rr1.wav": {
+  "midi": 64.98,
+  "rms": 0.0966,
+  "peak_at": 0.052,
+  "dur": 0.19
+ },
+ "tenortbn_stac_F3_v4_rr2.wav": {
+  "midi": 64.99,
+  "rms": 0.1103,
+  "peak_at": 0.05,
+  "dur": 0.18
+ }
+}

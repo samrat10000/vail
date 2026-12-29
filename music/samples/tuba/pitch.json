@@ -1,0 +1,56 @@
+{
+ "Tuba3_sus_A#0_v3_rr1_Mid.wav": {
+  "midi": 33.97,
+  "rms": 0.0355,
+  "peak_at": 0.124,
+  "dur": 3.0
+ },
+ "Tuba3_sus_A#1_v3_rr1_Mid.wav": {
+  "midi": 46.03,
+  "rms": 0.0729,
+  "peak_at": 0.139,
+  "dur": 2.93
+ },
+ "Tuba3_sus_A#2_v3_rr1_Mid.wav": {
+  "midi": 57.99,
+  "rms": 0.1126,
+  "peak_at": 0.259,
+  "dur": 4.28
+ },
+ "Tuba3_sus_D#1_v3_rr1_Mid.wav": {
+  "midi": 39.05,
+  "rms": 0.0472,
+  "peak_at": 0.269,
+  "dur": 2.42
+ },
+ "Tuba3_sus_D2_v3_rr1_Mid.wav": {
+  "midi": 49.99,
+  "rms": 0.0718,
+  "peak_at": 0.315,
+  "dur": 3.35
+ },
+ "Tuba3_sus_D3_v1_rr1_Mid.wav": {
+  "midi": 61.97,
+  "rms": 0.0067,
+  "peak_at": 0.114,
+  "dur": 8.79
+ },
+ "Tuba3_sus_F0_v1_rr1_Mid.wav": {
+  "midi": 28.84,
+  "rms": 0.0098,
+  "peak_at": 0.108,
+  "dur": 3.51
+ },
+ "Tuba3_sus_F1_v3_rr1_Mid.wav": {
+  "midi": 41.04,
+  "rms": 0.08,
+  "peak_at": 0.186,
+  "dur": 2.23
+ },
+ "Tuba3_sus_F2_v3_rr1_Mid.wav": {
+  "midi": 52.97,
+  "rms": 0.1506,
+  "peak_at": 0.176,
+  "dur": 2.37
+ }
+}

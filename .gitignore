@@ -5,3 +5,23 @@ __pycache__/
 # Masters above GitHub's 100 MB limit. The 720p copies are in git
 showcase/moonfall/moonfall.mp4
 showcase/skybreak/skybreak.mp4
+
+# Render folders: frames, tests and drafts. Finished videos go to GitHub Releases
+**/work/
+social/work[0-9]*/
+*.exr
+*.bak
+*.bak[0-9]
+.claude/*.lock
+
+# Not ours to share on a public repo, or easy to download again (music/get_samples.py, music/get_guitar.py)
+music/ncs-*/*.mp3
+music/samples/**/*.wav
+music/samples/**/*.flac
+social/pinterest/refs/**/*.jpg
+social/pinterest/refs/**/*.png
+
+# Big copies: the mp3 versions are in git
+music/**/*.wav
+tasks/**/*.wav
+tasks/*.zip

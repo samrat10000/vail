@@ -1,0 +1,146 @@
+{
+ "chorus-male-a#2.wav": {
+  "midi": 45.93,
+  "rms": 0.2016,
+  "peak_at": 0.218,
+  "dur": 8.4
+ },
+ "chorus-male-a#3.wav": {
+  "midi": 57.97,
+  "rms": 0.181,
+  "peak_at": 0.345,
+  "dur": 8.36
+ },
+ "chorus-male-a2.wav": {
+  "midi": 45.0,
+  "rms": 0.1547,
+  "peak_at": 0.245,
+  "dur": 8.37
+ },
+ "chorus-male-a3.wav": {
+  "midi": 56.91,
+  "rms": 0.1397,
+  "peak_at": 0.224,
+  "dur": 8.31
+ },
+ "chorus-male-b2.wav": {
+  "midi": 47.03,
+  "rms": 0.15,
+  "peak_at": 0.448,
+  "dur": 8.35
+ },
+ "chorus-male-b3.wav": {
+  "midi": 59.02,
+  "rms": 0.2403,
+  "peak_at": 0.242,
+  "dur": 8.34
+ },
+ "chorus-male-c#3.wav": {
+  "midi": 49.12,
+  "rms": 0.1598,
+  "peak_at": 0.247,
+  "dur": 8.39
+ },
+ "chorus-male-c#4.wav": {
+  "midi": 61.07,
+  "rms": 0.1805,
+  "peak_at": 0.192,
+  "dur": 8.38
+ },
+ "chorus-male-c3.wav": {
+  "midi": 47.93,
+  "rms": 0.1728,
+  "peak_at": 0.225,
+  "dur": 8.37
+ },
+ "chorus-male-c4.wav": {
+  "midi": 59.98,
+  "rms": 0.1773,
+  "peak_at": 0.173,
+  "dur": 8.27
+ },
+ "chorus-male-d#3.wav": {
+  "midi": 50.99,
+  "rms": 0.1631,
+  "peak_at": 0.505,
+  "dur": 8.32
+ },
+ "chorus-male-d#4.wav": {
+  "midi": 63.03,
+  "rms": 0.1801,
+  "peak_at": 0.247,
+  "dur": 8.31
+ },
+ "chorus-male-d3.wav": {
+  "midi": 49.95,
+  "rms": 0.1256,
+  "peak_at": 0.333,
+  "dur": 8.31
+ },
+ "chorus-male-d4.wav": {
+  "midi": 61.94,
+  "rms": 0.2057,
+  "peak_at": 0.164,
+  "dur": 8.29
+ },
+ "chorus-male-e3.wav": {
+  "midi": 51.95,
+  "rms": 0.1681,
+  "peak_at": 0.385,
+  "dur": 8.29
+ },
+ "chorus-male-e4.wav": {
+  "midi": 63.9,
+  "rms": 0.1834,
+  "peak_at": 0.159,
+  "dur": 8.29
+ },
+ "chorus-male-f#3.wav": {
+  "midi": 54.04,
+  "rms": 0.1588,
+  "peak_at": 0.368,
+  "dur": 8.39
+ },
+ "chorus-male-f#4.wav": {
+  "midi": 65.89,
+  "rms": 0.1618,
+  "peak_at": 0.221,
+  "dur": 8.39
+ },
+ "chorus-male-f3.wav": {
+  "midi": 52.98,
+  "rms": 0.1737,
+  "peak_at": 0.368,
+  "dur": 8.32
+ },
+ "chorus-male-f4.wav": {
+  "midi": 64.92,
+  "rms": 0.1517,
+  "peak_at": 0.479,
+  "dur": 8.33
+ },
+ "chorus-male-g#2.wav": {
+  "midi": 44.01,
+  "rms": 0.1571,
+  "peak_at": 0.188,
+  "dur": 8.38
+ },
+ "chorus-male-g#3.wav": {
+  "midi": 56.04,
+  "rms": 0.1925,
+  "peak_at": 0.285,
+  "dur": 8.38
+ },
+ "chorus-male-g2.wav": {
+  "midi": 43.01,
+  "rms": 0.1726,
+  "peak_at": 0.392,
+  "dur": 8.36
+ },
+ "chorus-male-g3.wav": {
+  "midi": 54.93,
+  "rms": 0.1218,
+  "peak_at": 0.356,
+  "dur": 8.34
+ }
+}

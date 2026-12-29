@@ -1,0 +1,13 @@
+1 zb=.10 px=.5 py=.34 gy=.16 skye=.45
+2 zb=.12 px=.5 py=.40 rrad=1 ry=.45
+3 zb=.13 px=.42 py=.42 ra=.5 ev=.64
+4 zb=.05 px=.5 py=.45 dk=.9 rn=.6 ts=16 rain=.25
+5 zb=.10 px=.5 py=.40
+6 zb=0 rl=.5
+7 zb=0 rl=.6 rn=.5
+8 zb=.05 px=.55 py=.35 ra=-.2
+9 zb=.05 px=.5 py=.35 rrad=1 ry=.2 ev=.74
+10 zb=.05 px=.5 py=.7 ev=.74
+11 zb=0 rn=.45 skye=.8 gy=.24 glow=.7 ev=.74
+12 bolts=0 rain=0 zb=0 ev=1.1
+13 bolts=0 rain=0 zb=0 ev=1.1

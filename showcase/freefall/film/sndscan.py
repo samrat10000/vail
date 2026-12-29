@@ -1,0 +1,8 @@
+import subprocess, numpy as np, sys
+R='../../warden/work/sfx/raw/'
+for n in 'metalhit_1 metalhit_2 metalhit_3 metalhit_4 metalhit_5 metalslam_1 metalslam_2 metaltap_1 metaltap_2 metaltap_3 whoosh_1 whoosh_2 whoosh_3 whoosh_4 whoosh_5 whoosh_6 thud_1 thud_2 thud_3 thud_4 boom_1 boom_2 boom_3 boom_4 explosion_1 explosion_2 explosion_3 subdrop_1 subdrop_2 subdrop_3 rockcrack_1 rockcrack_2 rockcrack_3 rockcrack_4 rockfall_1 rockfall_2 rockfall_3 rockhit_1 rockhit_2 rockhit_3 zap_1 zap_2 zap_3 zap_4 zap_5 creature_1 creature_2 creature_3 creature_4 chainrattle_1 chainrattle_2 chainrattle_3 cablesnap_1 cablesnap_2 shimmer_1 shimmer_2 reverseswell_1 reverseswell_2 windflight_1 windflight_2 windflight_3 concrete_1 steps_1 steps_2 thunder_1 thunder_2 thunder_3 thunder_4 rain_1'.split():
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',R+n+'.mp3','-ac','1','-ar','22050','-f','f32le','-'],stdout=subprocess.PIPE).stdout,'f4'); e=np.abs(x[:len(x)//220*220]).reshape(-1,220).max(1); p=e.argmax(); on=np.where(e>.3*e.max())[0][0]; s=x[p*220:p*220+8192]; F=np.abs(np.fft.rfft(s*np.hanning(len(s)))); f=np.fft.rfftfreq(len(s),1/22050); a=np.where(e>.1*e.max())[0][-1]
+    print('%-15s len %5.1f on %5.2f peak %5.2f end %5.2f amp %.2f cent %5.0f'%(n,len(x)/22050,on/100,p/100,a/100,e.max(),(F*f).sum()/F.sum()))
+x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','../../../music/ncs-killzone/killzone-slowed.mp3','-ac','1','-ar','22050','-af','lowpass=f=160','-f','f32le','-'],stdout=subprocess.PIPE).stdout,'f4')
+for a,b in ((20.2,21.6),(45,46.6),(85.9,89.2),(101,103)):
+    e=np.abs(x[int(a*22050):int(b*22050)]); e=e[:len(e)//441*441].reshape(-1,441).max(1); print(a,' '.join('%d'%(v*100) for v in e))

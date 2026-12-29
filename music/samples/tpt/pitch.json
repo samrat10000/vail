@@ -1,0 +1,62 @@
+{
+ "Sum_SHTrumpet_sus_A#3_v3_rr1.wav": {
+  "midi": 70.01,
+  "rms": 0.1579,
+  "peak_at": 0.019,
+  "dur": 8.43
+ },
+ "Sum_SHTrumpet_sus_A2_v3_rr1.wav": {
+  "midi": 56.97,
+  "rms": 0.0894,
+  "peak_at": 0.032,
+  "dur": 4.98
+ },
+ "Sum_SHTrumpet_sus_A4_v3_rr1.wav": {
+  "midi": 81.01,
+  "rms": 0.298,
+  "peak_at": 0.048,
+  "dur": 8.55
+ },
+ "Sum_SHTrumpet_sus_C3_v3_rr1.wav": {
+  "midi": 59.99,
+  "rms": 0.0978,
+  "peak_at": 0.031,
+  "dur": 6.01
+ },
+ "Sum_SHTrumpet_sus_C5_v3_rr1.wav": {
+  "midi": 83.97,
+  "rms": 0.2396,
+  "peak_at": 0.032,
+  "dur": 6.38
+ },
+ "Sum_SHTrumpet_sus_D#3_v3_rr1.wav": {
+  "midi": 62.99,
+  "rms": 0.1777,
+  "peak_at": 0.143,
+  "dur": 8.13
+ },
+ "Sum_SHTrumpet_sus_D4_v3_rr1.wav": {
+  "midi": 74.04,
+  "rms": 0.2687,
+  "peak_at": 0.03,
+  "dur": 6.84
+ },
+ "Sum_SHTrumpet_sus_F2_v3_rr1.wav": {
+  "midi": 52.96,
+  "rms": 0.0995,
+  "peak_at": 0.129,
+  "dur": 4.54
+ },
+ "Sum_SHTrumpet_sus_F4_v3_rr1.wav": {
+  "midi": 76.96,
+  "rms": 0.2319,
+  "peak_at": 0.126,
+  "dur": 6.05
+ },
+ "Sum_SHTrumpet_sus_G3_v3_rr1.wav": {
+  "midi": 67.05,
+  "rms": 0.2544,
+  "peak_at": 0.184,
+  "dur": 8.12
+ }
+}

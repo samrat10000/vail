@@ -97,6 +97,7 @@ The engines are in `skills/vail/engine/`. Use `sky` for daylight and flight, `cl
 
 ## Other material in this repository
 
+- `docs/TEAM.md`: the other AI chats working for Sam on this PC, what each one owns, and what the YouTube research says. Read it before you change files outside your own job.
 - `docs/CHAPTER-1-HANDOFF.md`: the older web studio and the Chapter 1 film ("The Red Thread") in `dist/`. Read it only for work on that studio.
 - `tasks/`: briefs handed to other AIs, with their reference photos and checkers.
 - `showcase/villains/`: villains that are ready but not yet in a reel.

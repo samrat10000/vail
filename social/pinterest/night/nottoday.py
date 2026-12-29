@@ -1,0 +1,67 @@
+import sys; from pathlib import Path; R_ = Path(sys.argv[-1])
+for f_ in ('kit.py', 'folk.py', 'flora.py'): exec(compile((R_/f_).read_text(encoding='utf8'), f_, 'exec'))
+q = rnd(51); npa = np.array; g = np.random.default_rng(6)
+YL = (.93, .52, .035)
+cloth('shirt', (.80, .78, .72), (.50, .48, .44), weave=60, r=.7); cloth('navy', (.018, .030, .085), (.008, .013, .040), weave=55, r=.75, sheen=.15); cloth('bag', (.62, .035, .025), (.32, .014, .012), weave=40, r=.6); cloth('sock', (.82, .80, .76), weave=45); pbr('shoe', (.045, .022, .014), .25, 0, .5, coat=.6); pbr('rubber', (.02, .02, .02), .6); skinmat('skin', (.60, .36, .24)); hairmat('hair', (.014, .009, .008), (.05, .03, .02), .3); facemats((.10, .055, .025), 0.); metal('brass', (.80, .55, .20), scale=4, r=.28); pbr('straw', (.85, .10, .08), .3); pbr('white', (.85, .84, .80), .5); pbr('green', (.06, .42, .10), .4); pbr('orange', (.95, .30, .03), .4); pbr('stripe', (.80, .05, .04), .55); pbr('plaster', (.70, .48, .33), .7)
+# monster hide: dark teal with worn ridges, pale pads
+k = pbr('hide', (.03, .10, .10), .55, 0, .45); n = k.noise(.55, 7, rough=.6); n2 = k.noise(5, 7, rough=.7); vo = k.n('TexVoronoi'); vo.inputs['Scale'].default_value = 5.5; vo.feature = 'DISTANCE_TO_EDGE'; k.l(k.coord(), vo.inputs['Vector']); e_ = k.ramp(vo.outputs['Distance'], 0, .10); c = k.mix(k.ramp(n, .35, .65), (.016, .070, .075), (.050, .155, .125)); c = k.mix(k.math('MULTIPLY', k.ramp(n2, .5, .75), .35), c, (.14, .22, .15)); c = k.mix(k.math('MULTIPLY', k.math('SUBTRACT', 1, e_), .30), c, (.006, .020, .024)); k.l(c, k.b.inputs['Base Color']); k.l(k.bump(k.math('ADD', k.math('MULTIPLY', e_, .25), k.math('MULTIPLY', n2, .45)), .8, .05), k.b.inputs['Normal'])
+k = pbr('bump', (.05, .16, .14), .5, 0, .5, coat=.15); n = k.noise(3, 6, rough=.7); k.l(k.mix(k.ramp(n, .35, .65), (.028, .105, .100), (.115, .215, .150)), k.b.inputs['Base Color']); k.l(k.bump(k.noise(22, 5), .4, .01), k.b.inputs['Normal'])
+k = pbr('pad', (.42, .22, .17), .7, 0, .3, sub=.1); n = k.noise(1.4, 7, rough=.65); n2 = k.noise(9, 7, rough=.7); w = k.n('TexVoronoi'); w.inputs['Scale'].default_value = 2.6; w.feature = 'DISTANCE_TO_EDGE'; k.l(k.coord(), w.inputs['Vector']); e_ = k.ramp(w.outputs['Distance'], 0, .035); c = k.mix(k.ramp(n, .35, .65), (.34, .155, .125), (.50, .27, .20)); c = k.mix(k.math('MULTIPLY', k.math('SUBTRACT', 1, e_), .8), c, (.12, .045, .04)); k.l(c, k.b.inputs['Base Color']); k.l(k.bump(k.math('ADD', e_, k.math('MULTIPLY', n2, .5)), .7, .04), k.b.inputs['Normal'])
+k = pbr('claw', (.62, .50, .32), .32, 0, .5, coat=.35); mp = k.n('Mapping'); mp.inputs['Scale'].default_value = (5, .7, 5); k.l(k.coord(), mp.inputs[0]); n = k.noise(1.8, 7, mp.outputs[0], .7); k.l(k.mix(k.ramp(n, .30, .85), (.66, .52, .33), (.24, .15, .08)), k.b.inputs['Base Color']); k.l(k.bump(n, .45, .02), k.b.inputs['Normal'])
+stone('road', (.17, .165, .16), (.34, .33, .31), 1.6, bump=.7); stone('roadd', (.065, .060, .058), (.13, .12, .115), 2.4, bump=.9); pbr('paint', (.86, .84, .78), .7)
+# ---------------------------------------------------------------- the foot
+S0 = 5.98; TX = [(-2.35, -3.05), (-.80, -1.02), (.85, 1.10), (2.40, 3.10)]; TY = [-1.35, -2.35, -2.40, -1.40]
+def foot(p):
+    d = ell(p, (0, 2.5, 8.3), (3.05, 2.9, 2.5)); d = su(d, cap(p, (0, 2.9, 8.6), (.5, 3.6, 17.5), 2.45, 2.9), .9)
+    for (a, b), y in zip(TX, TY): d = su(d, cap(p, (a, 1.2, 7.55), (b, y, 7.0), 1.22, .98), .42); d = su(d, ell(p, (b*.98, y+.55, 7.72), (.62, .55, .42)), .30)
+    d = d+.055*fnoise(p, .9, 4, 4)+.030*np.sin(p[..., 2]*5.2+np.sin(p[..., 0]*1.4)*1.2)*np.clip((p[..., 2]-9.3)/1.5, 0, 1); return -su(-d, p[..., 2]-S0-.18-.02*fnoise(p, 1.5, 2, 2), .28)
+FT = sculpt('Foot', foot, (-4.4, -3.8, 5.8), (4.4, 6.8, 15.6), .062, 'hide')
+def pads(p):
+    d = ell(p, (0, 2.3, 6.35), (2.2, 1.9, .42))
+    for (a, b), y in zip(TX, TY): d = np.minimum(d, ell(p, (b*.985, y+.10, 6.35), (.80, .82, .40)))
+    d = su(d, ell(p, (-1.05, .15, 6.35), (.95, .62, .38)), .2); d = su(d, ell(p, (1.05, .15, 6.35), (.95, .62, .38)), .2); return -su(-(d+.02*fnoise(p, 2.2, 7, 3)), p[..., 2]-S0-.02, .10)
+sculpt('Pads', pads, (-4.4, -3.8, 5.7), (4.4, 4.8, 6.9), .042, 'pad')
+for (a, b), y in zip(TX, TY):   # claws: curved horn from a cuff of skin
+    dx = (b-a)*.55; C = spline([(b, y-.55, 7.10), (b+dx*.35, y-1.05, 7.16), (b+dx*.75, y-1.62, 6.88), (b+dx*1.0, y-1.98, 6.34)], 60); t = np.linspace(0, 1, 60); tube('Claw', C, .50*(1-t**1.7)**.8*(1+.02*np.sin(t*60))+.012, 'claw', None, 36, prof=lambda t_, an: 1+.10*np.abs(np.cos(an))); a_ = np.linspace(0, 2*pi, 60); tubes('Cuff', [([(b+dx*.12+.56*cos(x), y-.74+.05*sin(x*3), 7.12+.54*sin(x)) for x in a_], .13+.03*np.sin(a_*7))], 'bump', None, 14)
+# raised scales over the hide, bigger on the toes and up the shin
+pt = surface_points(5200, lambda r: ((lambda a, z: (V((9*cos(a), 2.5+9*sin(a), z)), V((-cos(a)+r.uniform(-.25, .25), -sin(a)+r.uniform(-.25, .25), r.uniform(-.30, .12))).normalized()))(r.uniform(pi, 2*pi) if r.random() < .8 else r.uniform(0, 2*pi), r.uniform(6.6, 15.5))), 3); v = [(cos(a_)*k_, sin(a_)*k_*.92, h_) for k_, h_ in ((1, -.10), (.93, .20), (.68, .44), (.32, .56)) for a_ in np.linspace(0, 2*pi, 12, endpoint=False)]; f = [(j_*12+i_, j_*12+(i_+1) % 12, (j_+1)*12+(i_+1) % 12, (j_+1)*12+i_) for j_ in range(3) for i_ in range(12)]+[(36+a_, 37+a_, 46-a_, 47-a_) for a_ in range(5)]; X, seen = [], []
+for p, n_, o in pt:
+    p = V(p)
+    if o.split('.')[0] != 'Foot' or p.z < 6.75: continue
+    r = (.085+.10*q.random()**2)*(1.25 if p.z < 8.6 else 1.); 
+    if any((p-s).length_squared < ((r+rr)*.88)**2 for s, rr in seen[-900:]): continue
+    seen.append((p.copy(), r)); z = V(n_).normalized(); x = z.orthogonal().normalized(); y_ = z.cross(x); X.append(np.column_stack([npa(x)*r, npa(y_)*r, npa(z)*r, npa(p-z*.02)]))
+stamp('Scales', v, f, npa(X), 'bump'); print('scales', len(X))
+# ---------------------------------------------------------------- the kid
+G = empty('Kid', (0, 0, .02), (0, 0, 6)); P = Person(G, dict(top='shirt', sleeve='shirt', fore='shirt', hand='skin', pants='navy', boot='shoe', sole='rubber', skin='skin'), hip=(0, 0, 2.12), chest=(0, 0, -4), head=(-2, 6, 10), hands=((-1.12, -.16, 5.72), (.86, -1.22, 3.12)), poles=((-1., .1, .2), (1.2, .1, -.9)), feet=((-.55, -.05, .5), (.55, .05, .5)), knees=((0, -1, 0), (.1, -1, 0)), toes=((-.12, -1, 0), (.2, -1, 0)), seed=8, clamp=True, hand=('palm', 'fist'), hand_dir=(((0, .05, 1.), (.1, -1., 0)), None), step=.016)
+eyes(P.HB, 'iris', tilt=.0, z=-.01, h=.115, w=.115, brow='hair', brow_tilt=.02); mouth(P.HB, z=-.33, w=.045, bend=.0, t=.02)
+for s in (-1, 1): plate_on_face('Lid', [(s*.235+x, z) for x, z in ((-.135, .035), (.135, .035), (.135, .150), (-.135, .150))][::1 if s > 0 else 1], 'skin', P.HB, d=.026)
+[tubes('Lid line', [([(s*.235+x, -.624, .035) for x in np.linspace(-.14, .14, 12)], .010)], 'lash', P.HB, 8) for s in (-1, 1)]; rbox('Plaster', (.10, .008, .030), 'plaster', P.HB, (-.34, -.606, -.20), .008, rot_=(0, 24, 0)); spiky(P.HB, 'hair', seed=5, up=.45, size=.8, back=.4, n=170)
+C_ = P.C
+# school shirt: collar, placket, buttons, tie, badge; shorts line; knees and socks
+for s in (-1, 1): mesh('Collar', [(s*.06, -.62, .94), (s*.50, -.50, 1.05), (s*.56, -.585, .78), (s*.24, -.665, .60)], [(0, 1, 2, 3) if s > 0 else (3, 2, 1, 0)], 'shirt', C_, False).modifiers.new('s', 'SOLIDIFY').thickness = .035
+tubes('Placket', [([(x, -.553, z) for z in np.linspace(.6, -.95, 30)], .008) for x in (-.085, .085)], 'shirt', C_, 6); rivets([(.0, -.558, z) for z in (.05, -.25, -.55, -.85)], [(0, -1, 0)]*4, .026, 'white', C_); rbox('Tie knot', (.075, .045, .070), 'stripe', C_, (0, -.61, .72), .03); mesh('Tie', [(-.06, -.62, .66), (.06, -.62, .66), (.115, -.60, -.10), (0, -.595, -.26), (-.115, -.60, -.10)], [(0, 4, 3, 2, 1)], 'stripe', C_, False).modifiers.new('s', 'SOLIDIFY').thickness = .03; [mesh('Tie band', [(-w, -.640+.012*(.6-z), z), (w, -.640+.012*(.6-z), z+.07), (w, -.640+.012*(.6-z), z+.12), (-w, -.640+.012*(.6-z), z+.05)], [(0, 1, 2, 3)], 'navy', C_, False) for z, w in ((.42, .072), (.20, .086), (-.02, .10))]
+tubes('Pocket', [([(.30, -.556, .30), (.30, -.556, -.02), (.47, -.556, -.10), (.64, -.556, -.02), (.64, -.556, .30), (.30, -.556, .30)], .010)], 'navy', C_, 6); rbox('Name tag', (.14, .012, .045), 'white', C_, (.47, -.566, .20), .01); rbox('Pencil', (.018, .018, .12), 'orange', C_, (.57, -.565, .36), .006); rbox('Belt', (1.03, .545, .075), 'shoe', C_, (0, 0, -.96), .03); rbox('Buckle', (.11, .03, .09), 'brass', C_, (0, -.56, -.96), .025)
+for l in P.lo: rim(.468, .468, -.74, .035, 'shirt', l, 5.)
+for i in (0, 1):
+    sh = P.sh[i]; rim(.505, .505, -.74, .045, 'navy', sh, 5.); rbox('Crease', (.010, .012, .34), 'navy', sh, (0, -.505, -.36), .006); f = P.ft[i]; [tubes('Lace', [([(-.17, -.52-.02*j, .14-.05*j), (0, -.56-.02*j, .165-.05*j), (.17, -.52-.02*j, .14-.05*j)], .016)], 'white', f, 6) for j in range(3)]
+# backpack
+for s in (-1, 1): drape('Strap', lambda u, v: (s*(.56+.05*sin(v*3))+(u-.5)*.17, float(np.interp(v, [0, .18, .3, .75, 1], [.45, .1, -.585, -.60, -.45])), float(np.interp(v, [0, .18, .3, .75, 1], [1.02, 1.07, .92, -.20, -.62]))), 6, 60, 'bag', C_, .05); rbox('Slider', (.105, .03, .05), 'brass', C_, (s*.60, -.635, -.06), .015)
+rbox('Backpack', (.80, .42, .92), 'bag', C_, (0, .98, .10), .22, sub=1); rbox('Pack pocket', (.10, .30, .40), 'bag', C_, (.86, .95, -.30), .08); rbox('Bottle', (.11, .11, .36), 'green', C_, (-.92, .95, -.10), .08)
+# juice box with bent straw, in the fist
+bpy.context.view_layer.update(); hp = P.ha[1].matrix_world.translation; J = empty('Juice', tuple(hp+V((-.05, -.30, .34))), (6, 0, 16)); rbox('Box', (.25, .18, .36), 'orange', J, (0, 0, 0), .02); rbox('Box band', (.253, .183, .09), 'white', J, (0, 0, .20), .02); text('JUICE', .145, 'green', (0, -.186, .155), font='ariblk.ttf', parent=J, depth=.004); o = sculpt('Fruit', lambda p: ell(p, (0, 0, 0), (.12, .02, .12)), (-.2, -.1, -.2), (.2, .1, .2), .012, 'stripe', J); o.location = (0, -.18, -.06); mw = P.HB.matrix_world@V((0, -.60, -.33)); jt = J.matrix_world@V((.08, 0, .34)); tubes('Straw', [(spline([tuple(jt), tuple(jt+V((0, 0, .30))), tuple(jt.lerp(mw, .55)+V((0, -.10, .16))), tuple(mw)], 40), .024)], 'straw', None, 10)
+# ---------------------------------------------------------------- broken road under his shoes, on a yellow studio floor
+def slab(cx, cy, a0, a1, r0, r1, tz, tilt, m='road'):
+    n_ = 5; am = (a0+a1)/2; top = [(r0*cos(a), r0*sin(a)) for a in np.linspace(a0, a1, n_)]+[(r1*cos(a)*q.uniform(.94, 1.06), r1*sin(a)*q.uniform(.94, 1.06)) for a in np.linspace(a1, a0, n_)]; c = npa(top).mean(0); th = .30; pts = [((x-c[0])*.955, (y-c[1])*.955, 0) for x, y in top]+[((x-c[0])*.90+q.uniform(-.03, .03), (y-c[1])*.90, -th*q.uniform(.8, 1.2)) for x, y in top]; N2 = len(top); f = [tuple(range(N2)), tuple(range(2*N2-1, N2-1, -1))]+[(i, i+N2, (i+1) % N2+N2, (i+1) % N2) for i in range(N2)]; o = mesh('Slab', pts, f, m, None, False); ax = V((-sin(am), cos(am), 0)); o.matrix_world = Matrix.Translation((c[0]+cx, c[1]+cy, tz))@Matrix.Rotation(D(tilt), 4, ax)@Matrix.Rotation(D(q.uniform(-4, 4)), 4, 'Z'); bv = o.modifiers.new('b', 'BEVEL'); bv.width = .022; bv.segments = 2; return o
+for ring, (r0, r1, n_, z, tl) in enumerate(((.15, 1.30, 6, -.03, 2), (1.34, 2.25, 11, .06, -13), (2.30, 3.25, 15, .20, -24), (3.30, 4.05, 21, .10, -12))):
+    off = q.random()
+    for i in range(n_): slab(0, .05, 2*pi*(i+off)/n_, 2*pi*(i+1+off)/n_, r0, r1*q.uniform(.96, 1.05), z+q.uniform(-.03, .05), tl*q.uniform(.6, 1.35), 'road')
+for _ in range(210): a = q.uniform(0, 6.3); r = 1.2+3.6*q.random()**.8; s = q.uniform(.03, .12)*(1.4 if q.random() < .1 else 1); o = rbox('Rubble', (s, s*q.uniform(.6, 1.1), s*q.uniform(.5, .9)), q.choice(('road', 'roadd')), None, (r*cos(a), r*sin(a)*.9, s*.5+(.24 if 1.6 < r < 3.2 else .02)), s*.22, rot_=(q.uniform(0, 90), q.uniform(0, 90), q.uniform(0, 180)))
+for _ in range(46): a = q.uniform(0, 6.3); r = q.uniform(1.9, 4.0); s = q.uniform(.04, .14); rbox('Lifted', (s, s*.8, s*.6), 'road', None, (r*cos(a), r*sin(a)*.7, q.uniform(.6, 2.6)), s*.2, rot_=(q.uniform(0, 90), q.uniform(0, 90), q.uniform(0, 180)))
+sculpt('Dirt', lambda p: ell(p, (0, 0, -.30), (3.9, 3.7, .26))+.05*fnoise(p, 2, 3, 3), (-4.2, -4.1, -.7), (4.2, 4.1, .2), .06, 'roadd')
+k = pbr('floor', YL, .75, 0, .25); pbr('floor2', (.90, .40, .022), .8, 0, .2); mesh('Floor', [(-60, -60, -.16), (60, -60, -.16), (60, 16, -.16), (-60, 16, -.16)], [(0, 1, 2, 3)], 'floor2', None, False)
+a = np.linspace(0, pi/2, 20); prof_ = [(16+8*sin(t), -.16+8*(1-cos(t))) for t in a]+[(24, 60)]; mesh('Cyc', [(x, y, z) for y, z in prof_ for x in (-60, 60)], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(len(prof_)-1)], 'floor', None)
+pbr('ink', (.016, .020, .032), .95, 0, .0); text('NOT TODAY', 1.62, 'ink', (0, -5.6, -.155), rot_=(0, 0, 0), font='impact.ttf', spacing=1.08) if False else None
+o = text('NOT TODAY', .86, 'ink', (.0, -14., .30), font='impact.ttf', depth=.02, spacing=1.12); o.visible_shadow = False
+world((1, .82, .58), .42); studio(.35); lamp('Key', (-9, -14, 13), (0, 0, 5.5), 4.0, 3500, (1, .90, .78)); lamp('Fill low', (5, -15, 2.0), (0, 0, 4.5), 5, 900, (1, .86, .62)); lamp('Rim', (9, 9, 9), (0, 0, 6), 3, 2200, (1, .90, .70)); lamp('Rim L', (-9, 7, 5), (0, 0, 4), 3, 1100, (1, .95, .88)); lamp('Face', (-1.5, -7, 3.6), (0, 0, 4.4), 1.2, 90, (1, .92, .84)); lamp('Backdrop', (0, 4, 16), (0, 22, 7), 6, 2300, (1, .95, .84))
+camera((0, -27, 3.0), (0, 0, 5.45), 56, fstop=16, focus=(0, -.5, 4.2)); shoot()

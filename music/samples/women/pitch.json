@@ -1,0 +1,110 @@
+{
+ "chorus-female-a#4.wav": {
+  "midi": 70.04,
+  "rms": 0.1865,
+  "peak_at": 0.141,
+  "dur": 8.29
+ },
+ "chorus-female-a#5.wav": {
+  "midi": 81.93,
+  "rms": 0.1516,
+  "peak_at": 0.637,
+  "dur": 8.21
+ },
+ "chorus-female-a4.wav": {
+  "midi": 68.96,
+  "rms": 0.2377,
+  "peak_at": 0.263,
+  "dur": 8.29
+ },
+ "chorus-female-a5.wav": {
+  "midi": 80.89,
+  "rms": 0.2063,
+  "peak_at": 0.6,
+  "dur": 8.26
+ },
+ "chorus-female-b4.wav": {
+  "midi": 71.05,
+  "rms": 0.2084,
+  "peak_at": 0.172,
+  "dur": 8.34
+ },
+ "chorus-female-b5.wav": {
+  "midi": 82.91,
+  "rms": 0.1287,
+  "peak_at": 0.231,
+  "dur": 8.3
+ },
+ "chorus-female-c#5.wav": {
+  "midi": 73.12,
+  "rms": 0.2015,
+  "peak_at": 0.181,
+  "dur": 8.27
+ },
+ "chorus-female-c5.wav": {
+  "midi": 72.14,
+  "rms": 0.2303,
+  "peak_at": 0.188,
+  "dur": 8.28
+ },
+ "chorus-female-c6.wav": {
+  "midi": 83.91,
+  "rms": 0.154,
+  "peak_at": 0.525,
+  "dur": 8.22
+ },
+ "chorus-female-d#5.wav": {
+  "midi": 75.03,
+  "rms": 0.2021,
+  "peak_at": 0.158,
+  "dur": 8.27
+ },
+ "chorus-female-d5.wav": {
+  "midi": 74.03,
+  "rms": 0.1814,
+  "peak_at": 0.206,
+  "dur": 8.32
+ },
+ "chorus-female-e5.wav": {
+  "midi": 75.9,
+  "rms": 0.2338,
+  "peak_at": 0.214,
+  "dur": 8.18
+ },
+ "chorus-female-f#5.wav": {
+  "midi": 77.98,
+  "rms": 0.2113,
+  "peak_at": 0.666,
+  "dur": 8.32
+ },
+ "chorus-female-f5.wav": {
+  "midi": 76.93,
+  "rms": 0.2104,
+  "peak_at": 0.158,
+  "dur": 8.33
+ },
+ "chorus-female-g#4.wav": {
+  "midi": 67.92,
+  "rms": 0.2049,
+  "peak_at": 0.175,
+  "dur": 8.34
+ },
+ "chorus-female-g#5.wav": {
+  "midi": 79.86,
+  "rms": 0.2033,
+  "peak_at": 0.734,
+  "dur": 8.17
+ },
+ "chorus-female-g4.wav": {
+  "midi": 66.84,
+  "rms": 0.1858,
+  "peak_at": 0.258,
+  "dur": 8.27
+ },
+ "chorus-female-g5.wav": {
+  "midi": 78.9,
+  "rms": 0.1898,
+  "peak_at": 0.363,
+  "dur": 8.23
+ }
+}
